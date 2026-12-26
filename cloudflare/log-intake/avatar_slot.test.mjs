@@ -18,7 +18,7 @@ const publicJwk = await crypto.subtle.exportKey('jwk', keys.publicKey);
 publicJwk.kid = 'avatar-test-key';
 publicJwk.alg = 'ES256';
 
-const vpsIssuer = 'https://sb.zangetsu.online/auth/v1';
+const vpsIssuer = 'https://sb.hutatsu.online/auth/v1';
 const vpsKeys = await crypto.subtle.generateKey(
   { name: 'ECDSA', namedCurve: 'P-256' }, true, ['sign', 'verify'],
 );
@@ -216,7 +216,7 @@ test('cannot delete another user’s photo or profile-picker artwork', async () 
   for (const url of [
     `${env.AVATAR_PUBLIC_BASE}/avatars/other-user/${id}.jpg`,
     `${env.AVATAR_LEGACY_PUBLIC_BASE}/avatars/other-user/${id}.jpg`,
-    `${env.AVATAR_PUBLIC_BASE}/profile-picker/zangetsu-sword.webp`,
+    `${env.AVATAR_PUBLIC_BASE}/profile-picker/hutatsu-sword.webp`,
   ]) {
     const response = await worker.fetch(deleteRequest(jwt, url), env);
     assert.equal(response.status, 400);

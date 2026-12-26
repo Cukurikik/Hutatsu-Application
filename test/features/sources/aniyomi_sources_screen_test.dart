@@ -4,16 +4,16 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:get_it/get_it.dart';
 import 'package:hive/hive.dart';
-import 'package:watch_app/core/aniyomi/aniyomi_extension_service.dart';
-import 'package:watch_app/core/aniyomi/aniyomi_provider.dart';
-import 'package:watch_app/core/aniyomi/aniyomi_repo.dart';
-import 'package:watch_app/core/app_mode.dart';
-import 'package:watch_app/core/hive/source_origin_store.dart';
-import 'package:watch_app/core/prefs/source_lang_prefs.dart';
-import 'package:watch_app/core/provider/provider_manager.dart';
-import 'package:watch_app/core/state/active_source_cubit.dart';
-import 'package:watch_app/features/sources/aniyomi_repo_tab.dart';
-import 'package:watch_app/features/sources/aniyomi_sources_screen.dart';
+import 'package:hutatsu/core/aniyomi/aniyomi_extension_service.dart';
+import 'package:hutatsu/core/aniyomi/aniyomi_provider.dart';
+import 'package:hutatsu/core/aniyomi/aniyomi_repo.dart';
+import 'package:hutatsu/core/app_mode.dart';
+import 'package:hutatsu/core/hive/source_origin_store.dart';
+import 'package:hutatsu/core/prefs/source_lang_prefs.dart';
+import 'package:hutatsu/core/provider/provider_manager.dart';
+import 'package:hutatsu/core/state/active_source_cubit.dart';
+import 'package:hutatsu/features/sources/aniyomi_repo_tab.dart';
+import 'package:hutatsu/features/sources/aniyomi_sources_screen.dart';
 
 const _one = 'https://raw.githubusercontent.com/alice/anime/repo';
 const _two = 'https://raw.githubusercontent.com/bob/anime/repo';
@@ -97,7 +97,7 @@ void main() {
   setUp(() async {
     TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
         .setMockMethodCallHandler(
-          const MethodChannel('zangetsu/aniyomi'),
+          const MethodChannel('hutatsu/aniyomi'),
           (_) async => false,
         );
     await Hive.box<dynamic>(AniyomiExtensionService.installedBoxName).clear();

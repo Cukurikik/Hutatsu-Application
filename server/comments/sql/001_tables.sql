@@ -20,7 +20,7 @@ create table if not exists comments_private.comments (
   id bigint generated always as identity primary key,
   user_key text not null,
   profile_id text not null,
-  app_id text not null default 'zangetsu',
+  app_id text not null default 'hutatsu',
   subject_key text not null check (char_length(subject_key) <= 120),
   parent_id bigint references comments_private.comments (id),
   body text not null check (char_length(body) between 1 and 500),
@@ -157,7 +157,7 @@ create table if not exists comments_private.blocked_names (
   exact boolean not null default false
 );
 insert into comments_private.blocked_names (name, exact) values
-  ('admin', false), ('moderator', false), ('staff', false), ('zangetsu', false),
+  ('admin', false), ('moderator', false), ('staff', false), ('hutatsu', false),
   ('support', false), ('owner', false), ('mod', true), ('captain', true), ('home', true)
 on conflict do nothing;
 

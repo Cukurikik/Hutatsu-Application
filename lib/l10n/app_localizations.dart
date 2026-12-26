@@ -786,7 +786,7 @@ abstract class AppLocalizations {
   /// No description provided for @logsShareSubject.
   ///
   /// In en, this message translates to:
-  /// **'Zangetsu logs'**
+  /// **'Hutatsu logs'**
   String get logsShareSubject;
 
   /// No description provided for @signInSubtitle.
@@ -936,7 +936,7 @@ abstract class AppLocalizations {
   /// No description provided for @presenceButtonLabelHint.
   ///
   /// In en, this message translates to:
-  /// **'Open in Zangetsu'**
+  /// **'Open in Hutatsu'**
   String get presenceButtonLabelHint;
 
   /// No description provided for @presenceShowWhenPaused.
@@ -2040,7 +2040,7 @@ abstract class AppLocalizations {
   /// No description provided for @bootErrorTitle.
   ///
   /// In en, this message translates to:
-  /// **'Zangetsu didn\'t finish starting'**
+  /// **'Hutatsu didn\'t finish starting'**
   String get bootErrorTitle;
 
   /// No description provided for @bootErrorBody.
@@ -2064,13 +2064,13 @@ abstract class AppLocalizations {
   /// No description provided for @resetAppDataBody.
   ///
   /// In en, this message translates to:
-  /// **'This clears what Zangetsu has saved on this device so it can start fresh.\n\nYour account and anything synced to the cloud are not touched — sign in again and your library comes back.'**
+  /// **'This clears what Hutatsu has saved on this device so it can start fresh.\n\nYour account and anything synced to the cloud are not touched — sign in again and your library comes back.'**
   String get resetAppDataBody;
 
   /// No description provided for @resetAppDataDone.
   ///
   /// In en, this message translates to:
-  /// **'Close Zangetsu completely and open it again.'**
+  /// **'Close Hutatsu completely and open it again.'**
   String get resetAppDataDone;
 
   /// No description provided for @detailsCopied.
@@ -2934,7 +2934,7 @@ abstract class AppLocalizations {
   /// No description provided for @inAppMiniPlayerSubtitle.
   ///
   /// In en, this message translates to:
-  /// **'Keep watching while browsing Zangetsu. Pinch to resize.'**
+  /// **'Keep watching while browsing Hutatsu. Pinch to resize.'**
   String get inAppMiniPlayerSubtitle;
 
   /// No description provided for @autoPictureInPicture.
@@ -3141,11 +3141,11 @@ abstract class AppLocalizations {
   /// **'Turn off Material You to pick a colour yourself'**
   String get turnOffMaterialYouToPickAColourYourself;
 
-  /// No description provided for @downloadsZangetsu.
+  /// No description provided for @downloadsHutatsu.
   ///
   /// In en, this message translates to:
-  /// **'Downloads › Zangetsu'**
-  String get downloadsZangetsu;
+  /// **'Downloads › Hutatsu'**
+  String get downloadsHutatsu;
 
   /// No description provided for @insideTheApp.
   ///
@@ -4558,11 +4558,11 @@ abstract class AppLocalizations {
   /// **'Have the app?'**
   String get haveTheApp;
 
-  /// No description provided for @openZangetsuOnYourNphoneAndScan.
+  /// No description provided for @openHutatsuOnYourNphoneAndScan.
   ///
   /// In en, this message translates to:
-  /// **'Open Zangetsu on your\\nphone and scan'**
-  String get openZangetsuOnYourNphoneAndScan;
+  /// **'Open Hutatsu on your\\nphone and scan'**
+  String get openHutatsuOnYourNphoneAndScan;
 
   /// No description provided for @noApp.
   ///
@@ -4672,11 +4672,11 @@ abstract class AppLocalizations {
   /// **'Sign in with your phone'**
   String get signInWithYourPhone;
 
-  /// No description provided for @onTheZangetsuAppOnYourPhoneOpenNPairATVAndEnterThisCodeOrScanTheQR.
+  /// No description provided for @onTheHutatsuAppOnYourPhoneOpenNPairATVAndEnterThisCodeOrScanTheQR.
   ///
   /// In en, this message translates to:
-  /// **'On the Zangetsu app on your phone, open\\n\"Pair a TV\" and enter this code — or scan the QR.'**
-  String get onTheZangetsuAppOnYourPhoneOpenNPairATVAndEnterThisCodeOrScanTheQR;
+  /// **'On the Hutatsu app on your phone, open\\n\"Pair a TV\" and enter this code — or scan the QR.'**
+  String get onTheHutatsuAppOnYourPhoneOpenNPairATVAndEnterThisCodeOrScanTheQR;
 
   /// No description provided for @signingIn.
   ///
@@ -4720,11 +4720,11 @@ abstract class AppLocalizations {
   /// **'Enter the code from your TV'**
   String get enterTheCodeFromYourTV;
 
-  /// No description provided for @openZangetsuOnYourTVAndSignInWithYourPhoneToSeeIt.
+  /// No description provided for @openHutatsuOnYourTVAndSignInWithYourPhoneToSeeIt.
   ///
   /// In en, this message translates to:
-  /// **'Open Zangetsu on your TV and sign in with your phone to see it.'**
-  String get openZangetsuOnYourTVAndSignInWithYourPhoneToSeeIt;
+  /// **'Open Hutatsu on your TV and sign in with your phone to see it.'**
+  String get openHutatsuOnYourTVAndSignInWithYourPhoneToSeeIt;
 
   /// No description provided for @abcd2345.
   ///
@@ -4798,11 +4798,11 @@ abstract class AppLocalizations {
   /// **'Restore complete'**
   String get restoreComplete;
 
-  /// No description provided for @reopenZangetsuToSeeRestoredLibrarySources.
+  /// No description provided for @reopenHutatsuToSeeRestoredLibrarySources.
   ///
   /// In en, this message translates to:
-  /// **'Reopen Zangetsu to see restored library & sources.'**
-  String get reopenZangetsuToSeeRestoredLibrarySources;
+  /// **'Reopen Hutatsu to see restored library & sources.'**
+  String get reopenHutatsuToSeeRestoredLibrarySources;
 
   /// No description provided for @saveToAFile.
   ///
@@ -5218,11 +5218,11 @@ abstract class AppLocalizations {
   /// **'No sources in this repo.'**
   String get noSourcesInThisRepo;
 
-  /// No description provided for @zangetsuProviders.
+  /// No description provided for @hutatsuProviders.
   ///
   /// In en, this message translates to:
-  /// **'Zangetsu providers'**
-  String get zangetsuProviders;
+  /// **'Hutatsu providers'**
+  String get hutatsuProviders;
 
   /// No description provided for @addRepo.
   ///
@@ -5410,11 +5410,11 @@ abstract class AppLocalizations {
   /// **'Open this source\'s own settings (e.g. server, language)'**
   String get openThisSourceSOwnSettingsEGServerLanguage;
 
-  /// No description provided for @addZangetsuRepo.
+  /// No description provided for @addHutatsuRepo.
   ///
   /// In en, this message translates to:
-  /// **'Add Zangetsu repo'**
-  String get addZangetsuRepo;
+  /// **'Add Hutatsu repo'**
+  String get addHutatsuRepo;
 
   /// No description provided for @theProviderWillBeRemovedFromYourInstalledSources.
   ///
@@ -7405,7 +7405,7 @@ abstract class AppLocalizations {
   /// No description provided for @appIconBlurb.
   ///
   /// In en, this message translates to:
-  /// **'The icon on your home screen. Zangetsu closes when you change it — Android has to swap the launcher entry.'**
+  /// **'The icon on your home screen. Hutatsu closes when you change it — Android has to swap the launcher entry.'**
   String get appIconBlurb;
 
   /// No description provided for @useTheIcon.
@@ -7417,7 +7417,7 @@ abstract class AppLocalizations {
   /// No description provided for @useTheIconBody.
   ///
   /// In en, this message translates to:
-  /// **'Zangetsu will close so Android can apply the new icon. Open it again from your home screen afterwards.\n\nIf you have Zangetsu in a folder or dock, you may need to add it again.'**
+  /// **'Hutatsu will close so Android can apply the new icon. Open it again from your home screen afterwards.\n\nIf you have Hutatsu in a folder or dock, you may need to add it again.'**
   String get useTheIconBody;
 
   /// No description provided for @animRise.
@@ -7546,11 +7546,11 @@ abstract class AppLocalizations {
   /// **'Cloud backup failed. Check you\'re online — if it keeps failing, the cloud backup store may not be set up yet.'**
   String get cloudBackupFailed;
 
-  /// No description provided for @savedToDownloadsZangetsu.
+  /// No description provided for @savedToDownloadsHutatsu.
   ///
   /// In en, this message translates to:
-  /// **'Saved to Downloads › Zangetsu'**
-  String get savedToDownloadsZangetsu;
+  /// **'Saved to Downloads › Hutatsu'**
+  String get savedToDownloadsHutatsu;
 
   /// No description provided for @restoreFailed.
   ///
@@ -7567,7 +7567,7 @@ abstract class AppLocalizations {
   /// No description provided for @backupScreenBlurb.
   ///
   /// In en, this message translates to:
-  /// **'Save your sources, list and settings — to a file on your device or to your Zangetsu account. Restoring only adds things back; it never deletes what you already have.'**
+  /// **'Save your sources, list and settings — to a file on your device or to your Hutatsu account. Restoring only adds things back; it never deletes what you already have.'**
   String get backupScreenBlurb;
 
   /// No description provided for @includeInTheBackup.
@@ -7681,7 +7681,7 @@ abstract class AppLocalizations {
   /// No description provided for @couldnTOpenInstaller.
   ///
   /// In en, this message translates to:
-  /// **'Couldn\'t open the installer. Enable \"Install unknown apps\" for Zangetsu in system settings, then try again.'**
+  /// **'Couldn\'t open the installer. Enable \"Install unknown apps\" for Hutatsu in system settings, then try again.'**
   String get couldnTOpenInstaller;
 
   /// No description provided for @downloadFailedCheckConnection.
@@ -7936,11 +7936,11 @@ abstract class AppLocalizations {
   /// **'LNReader'**
   String get lnreader;
 
-  /// No description provided for @zangetsu.
+  /// No description provided for @hutatsu.
   ///
   /// In en, this message translates to:
-  /// **'Zangetsu'**
-  String get zangetsu;
+  /// **'Hutatsu'**
+  String get hutatsu;
 
   /// No description provided for @cloudStream.
   ///
@@ -9883,7 +9883,7 @@ abstract class AppLocalizations {
   /// No description provided for @keepDownloadsPrivateSubtitle.
   ///
   /// In en, this message translates to:
-  /// **'New video downloads stay inside Zangetsu instead of the Downloads folder. They are deleted when you uninstall Zangetsu. Chapters and exports are unaffected.'**
+  /// **'New video downloads stay inside Hutatsu instead of the Downloads folder. They are deleted when you uninstall Hutatsu. Chapters and exports are unaffected.'**
   String get keepDownloadsPrivateSubtitle;
 
   /// No description provided for @mangaPageTranslationTitle.
@@ -10141,7 +10141,7 @@ abstract class AppLocalizations {
   /// No description provided for @mangaTranslationRestartRequiredMessage.
   ///
   /// In en, this message translates to:
-  /// **'Close and reopen Zangetsu to finish setting up on-device OCR, then try again.'**
+  /// **'Close and reopen Hutatsu to finish setting up on-device OCR, then try again.'**
   String get mangaTranslationRestartRequiredMessage;
 
   /// No description provided for @mangaTranslationSearchLanguages.
@@ -10825,7 +10825,7 @@ abstract class AppLocalizations {
   /// No description provided for @settingsAccountName.
   ///
   /// In en, this message translates to:
-  /// **'Zangetsu account'**
+  /// **'Hutatsu account'**
   String get settingsAccountName;
 
   /// No description provided for @settingsConnectedServices.
@@ -12787,7 +12787,7 @@ abstract class AppLocalizations {
   /// No description provided for @noDownloadsInFolder.
   ///
   /// In en, this message translates to:
-  /// **'No Zangetsu downloads found in this folder'**
+  /// **'No Hutatsu downloads found in this folder'**
   String get noDownloadsInFolder;
 
   /// No description provided for @couldNotReadFolder.
@@ -12799,13 +12799,13 @@ abstract class AppLocalizations {
   /// No description provided for @filesStayAfterUninstall.
   ///
   /// In en, this message translates to:
-  /// **'Files stay if you uninstall Zangetsu'**
+  /// **'Files stay if you uninstall Hutatsu'**
   String get filesStayAfterUninstall;
 
   /// No description provided for @uninstallDeletesDownloads.
   ///
   /// In en, this message translates to:
-  /// **'Uninstalling Zangetsu deletes downloads saved here.'**
+  /// **'Uninstalling Hutatsu deletes downloads saved here.'**
   String get uninstallDeletesDownloads;
 
   /// No description provided for @localTab.
@@ -12913,7 +12913,7 @@ abstract class AppLocalizations {
   /// No description provided for @oldDownloadsComeBack.
   ///
   /// In en, this message translates to:
-  /// **'If the folder already has Zangetsu downloads, they come back by themselves.'**
+  /// **'If the folder already has Hutatsu downloads, they come back by themselves.'**
   String get oldDownloadsComeBack;
 
   /// No description provided for @localVideos.

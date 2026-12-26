@@ -1,8 +1,8 @@
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:watch_app/core/models/episode.dart';
-import 'package:watch_app/features/player/tv_av_native_player.dart';
-import 'package:watch_app/l10n/l10n.dart';
+import 'package:hutatsu/core/models/episode.dart';
+import 'package:hutatsu/features/player/tv_av_native_player.dart';
+import 'package:hutatsu/l10n/l10n.dart';
 
 void main() {
   final en = lookupAppLocalizations(const Locale('en'));

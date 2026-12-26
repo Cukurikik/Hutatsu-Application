@@ -4,17 +4,17 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hive/hive.dart';
-import 'package:watch_app/core/announce/announcement.dart';
-import 'package:watch_app/core/app_mode.dart';
-import 'package:watch_app/core/di/injector.dart' show sl;
-import 'package:watch_app/core/notify/subscription_store.dart';
-import 'package:watch_app/core/supabase/auth_user.dart';
-import 'package:watch_app/features/auth/auth_cubit.dart';
-import 'package:watch_app/core/models/provider_info.dart';
-import 'package:watch_app/features/comments/comment_notifications.dart';
-import 'package:watch_app/features/comments/comments_subject.dart';
-import 'package:watch_app/features/notify/subscriptions_screen.dart';
-import 'package:watch_app/l10n/app_localizations.dart';
+import 'package:hutatsu/core/announce/announcement.dart';
+import 'package:hutatsu/core/app_mode.dart';
+import 'package:hutatsu/core/di/injector.dart' show sl;
+import 'package:hutatsu/core/notify/subscription_store.dart';
+import 'package:hutatsu/core/supabase/auth_user.dart';
+import 'package:hutatsu/features/auth/auth_cubit.dart';
+import 'package:hutatsu/core/models/provider_info.dart';
+import 'package:hutatsu/features/comments/comment_notifications.dart';
+import 'package:hutatsu/features/comments/comments_subject.dart';
+import 'package:hutatsu/features/notify/subscriptions_screen.dart';
+import 'package:hutatsu/l10n/app_localizations.dart';
 
 class _Auth extends Cubit<AuthState> implements AuthCubit {
   _Auth()

@@ -5,15 +5,15 @@ import 'package:dio/dio.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hive/hive.dart';
-import 'package:watch_app/core/debrid/torbox_api_client.dart';
-import 'package:watch_app/core/debrid/torbox_instant_service.dart';
-import 'package:watch_app/core/debrid/torbox_prefs.dart';
+import 'package:hutatsu/core/debrid/torbox_api_client.dart';
+import 'package:hutatsu/core/debrid/torbox_instant_service.dart';
+import 'package:hutatsu/core/debrid/torbox_prefs.dart';
 
-import 'package:watch_app/core/logging/app_logger.dart';
-import 'package:watch_app/core/stremio/stremio_link_session.dart';
-import 'package:watch_app/core/stremio/stremio_ref.dart';
-import 'package:watch_app/core/stremio/stremio_torbox.dart';
-import 'package:zangetsu_source_bridge/stremio.dart';
+import 'package:hutatsu/core/logging/app_logger.dart';
+import 'package:hutatsu/core/stremio/stremio_link_session.dart';
+import 'package:hutatsu/core/stremio/stremio_ref.dart';
+import 'package:hutatsu/core/stremio/stremio_torbox.dart';
+import 'package:hutatsu_source_bridge/stremio.dart';
 
 String _hash(int n) => n.toRadixString(16).padLeft(40, '0');
 

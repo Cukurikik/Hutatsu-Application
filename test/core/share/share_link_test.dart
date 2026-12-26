@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:watch_app/core/models/provider_info.dart';
-import 'package:watch_app/core/share/share_link.dart';
+import 'package:hutatsu/core/models/provider_info.dart';
+import 'package:hutatsu/core/share/share_link.dart';
 
 void main() {
   group('ShareLink.watchUrl', () {
@@ -11,7 +11,7 @@ void main() {
         title: 'One Piece',
         type: ProviderType.anime,
       );
-      expect(url, startsWith('https://zangetsu.online/open/'));
+      expect(url, startsWith('https://hutatsu.online/open/'));
       expect(url, contains('s=cs%3AhiAnime'));
       expect(url, contains('One+Piece'));
     });

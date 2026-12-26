@@ -3,13 +3,13 @@ import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:get_it/get_it.dart';
 import 'package:hive/hive.dart';
-import 'package:watch_app/core/backup/library_backup.dart';
-import 'package:watch_app/core/download/download_folder_importer.dart';
-import 'package:watch_app/core/download/download_prefs.dart';
-import 'package:watch_app/core/download/local_books.dart';
-import 'package:watch_app/core/mode/content_mode.dart';
-import 'package:watch_app/core/reading/read_store.dart';
-import 'package:watch_app/features/downloads/local_books_tab.dart';
+import 'package:hutatsu/core/backup/library_backup.dart';
+import 'package:hutatsu/core/download/download_folder_importer.dart';
+import 'package:hutatsu/core/download/download_prefs.dart';
+import 'package:hutatsu/core/download/local_books.dart';
+import 'package:hutatsu/core/mode/content_mode.dart';
+import 'package:hutatsu/core/reading/read_store.dart';
+import 'package:hutatsu/features/downloads/local_books_tab.dart';
 
 void main() {
   late List<ScannedFile> files;
@@ -46,7 +46,7 @@ void main() {
     );
     TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
         .setMockMethodCallHandler(
-          const MethodChannel('com.spyou.watch_app/device'),
+          const MethodChannel('com.hutatsu.app/device'),
           (call) async {
             if (call.method != 'deleteDocuments') return null;
             final uris = (call.arguments['uris'] as List).cast<String>();

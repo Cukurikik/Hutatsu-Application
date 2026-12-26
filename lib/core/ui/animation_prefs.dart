@@ -1,7 +1,7 @@
 import 'package:flutter/foundation.dart';
 import 'package:hive/hive.dart';
-import 'package:watch_app/core/hive/safe_box.dart';
-import 'package:watch_app/core/ui/performance_prefs.dart';
+import 'package:hutatsu/core/hive/safe_box.dart';
+import 'package:hutatsu/core/ui/performance_prefs.dart';
 
 /// How a list/grid card enters. [rise] is the default — the fade + lift that
 /// reads as motion without being showy; the other two are for people who want

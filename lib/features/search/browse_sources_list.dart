@@ -347,7 +347,7 @@ class _BrowseSourcesListState extends State<BrowseSourcesList>
 String _providerLogo(SearchEcosystem e) =>
     'assets/icon/providers/${e.name}.png';
 
-/// All / Zangetsu / CloudStream…: shows only that provider's sources.
+/// All / Hutatsu / CloudStream…: shows only that provider's sources.
 class _ProviderChips extends StatelessWidget {
   const _ProviderChips({
     required this.providers,
@@ -732,7 +732,7 @@ class _SourceListViewState extends State<_SourceListView> {
           : lang.isNotEmpty
           ? _langLabel(context, lang)
           // The app's own repo goes by the app's name.
-          : s.repo == null || s.repo == 'zangetsu-providers'
+          : s.repo == null || s.repo == 'hutatsu-providers'
           ? ecosystemOf(s.id).label
           : s.repo!,
       leading: _logo(s),

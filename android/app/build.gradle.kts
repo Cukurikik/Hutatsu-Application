@@ -28,22 +28,22 @@ if (hasReleaseKeystore) {
     keystoreProperties.load(FileInputStream(keystorePropertiesFile))
 }
 
-// Set ZANGETSU_NO_DISCORD=1 (CI nightly) when the proprietary Discord SDK is
+// Set HUTATSU_NO_DISCORD=1 (CI nightly) when the proprietary Discord SDK is
 // absent: the AAR require becomes a warning, the JNI lib is skipped, and a
 // no-op DiscordPresenceBridge (src/noDiscord) keeps MainActivity compiling.
 // Dart already treats the missing channel as "presence unavailable", so the
 // nightly behaves like a build with Discord disabled.
 val noDiscord =
-    System.getenv("ZANGETSU_NO_DISCORD") == "1" || project.hasProperty("noDiscord")
+    System.getenv("HUTATSU_NO_DISCORD") == "1" || project.hasProperty("noDiscord")
 
 // CI nightly identity: separate package + launcher name so the nightly
 // installs ALONGSIDE the release build instead of showing up as an "update"
 // that overwrites it for release users.
 val isNightly =
-    System.getenv("ZANGETSU_NIGHTLY") == "1" || project.hasProperty("nightly")
+    System.getenv("HUTATSU_NIGHTLY") == "1" || project.hasProperty("nightly")
 
 android {
-    namespace = "com.spyou.watch_app"
+    namespace = "com.hutatsu.app"
     compileSdk = flutter.compileSdkVersion
     ndkVersion = flutter.ndkVersion
 
@@ -63,13 +63,13 @@ android {
     }
 
     defaultConfig {
-        applicationId = "com.spyou.watch_app"
+        applicationId = "com.hutatsu.app"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         minSdk = flutter.minSdkVersion
         targetSdk = flutter.targetSdkVersion
         versionCode = flutter.versionCode
         versionName = flutter.versionName
-        resValue("string", "app_name", if (isNightly) "Zangetsu Nightly" else "Zangetsu")
+        resValue("string", "app_name", if (isNightly) "Hutatsu Nightly" else "Hutatsu")
         if (noDiscord) {
             externalNativeBuild {
                 cmake {
@@ -96,7 +96,7 @@ android {
     packaging {
         jniLibs {
             // Allow emulator ABIs for instrumentation tests without changing release outputs.
-            if (System.getenv("ZANGETSU_DOWNLOADS_EMULATOR") != "1") {
+            if (System.getenv("HUTATSU_DOWNLOADS_EMULATOR") != "1") {
                 excludes += listOf("**/x86/**", "**/x86_64/**")
             }
             // Piper voice engine: downloaded on first use (see PiperStore), so it
@@ -229,7 +229,7 @@ configurations.configureEach {
 }
 
 // nextlib (ExoPlayer's FFmpeg audio decoders) ships FFmpeg 6 as libavcodec.so,
-// libavutil.so, libswresample.so, libswscale.so. The spyou_mpv plugin ships FFmpeg 8
+// libavutil.so, libswresample.so, libswscale.so. The cukurikik_mpv plugin ships FFmpeg 8
 // under the very same names, and Android can load only one library per name. So the
 // nextlib copy is given its own names. Each new name is exactly as long as the old
 // one, so this is a plain byte replacement of the name strings inside the files
@@ -303,13 +303,13 @@ dependencies {
     implementation("com.google.zxing:core:3.5.3")
     androidTestImplementation("androidx.test:runner:1.6.2")
     androidTestImplementation("androidx.test.ext:junit:1.2.1")
-    if (System.getenv("ZANGETSU_DOWNLOADS_EMULATOR") == "1") {
+    if (System.getenv("HUTATSU_DOWNLOADS_EMULATOR") == "1") {
         debugImplementation("androidx.test:runner:1.6.2")
         debugImplementation("androidx.test.ext:junit:1.2.1")
     }
     val discordSdk = rootProject.file("discord-sdk/discord_partner_sdk.aar")
     if (noDiscord) {
-        logger.warn("ZANGETSU_NO_DISCORD: skipping proprietary Discord SDK.")
+        logger.warn("HUTATSU_NO_DISCORD: skipping proprietary Discord SDK.")
     } else {
         require(discordSdk.exists()) {
             "Discord SDK missing: run python3 tool/setup_discord_sdk.py /path/to/DiscordSocialSdk-1.10.19337.zip"

@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:watch_app/core/di/injector.dart';
-import 'package:watch_app/core/ui/nav_prefs.dart';
-import 'package:watch_app/features/home/home_screen.dart';
+import 'package:hutatsu/core/di/injector.dart';
+import 'package:hutatsu/core/ui/nav_prefs.dart';
+import 'package:hutatsu/features/home/home_screen.dart';
 
 /// The header download shortcut hides while Downloads sits on the dock —
 /// same rule as [HomeSearchAction]: never offer it twice.

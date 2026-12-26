@@ -5,20 +5,20 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hive/hive.dart';
-import 'package:watch_app/core/di/injector.dart';
-import 'package:watch_app/core/nuvio/nuvio_manager.dart';
-import 'package:watch_app/core/nuvio/nuvio_models.dart';
-import 'package:watch_app/core/playback/title_prefs.dart';
-import 'package:watch_app/core/provider/provider_manager.dart';
-import 'package:watch_app/core/repository/catalogue_repository.dart';
-import 'package:watch_app/core/repository/source_repository.dart';
-import 'package:watch_app/core/ui/source_switcher.dart';
-import 'package:watch_app/core/zmode/match_store.dart';
-import 'package:watch_app/core/zmode/source_matcher.dart';
-import 'package:watch_app/core/zmode/zmode_ids.dart';
-import 'package:watch_app/core/zmode/zmode_source_prefs.dart';
-import 'package:watch_app/features/detail/cubit/detail_cubit.dart';
-import 'package:watch_app/features/detail/wrong_title_sheet.dart';
+import 'package:hutatsu/core/di/injector.dart';
+import 'package:hutatsu/core/nuvio/nuvio_manager.dart';
+import 'package:hutatsu/core/nuvio/nuvio_models.dart';
+import 'package:hutatsu/core/playback/title_prefs.dart';
+import 'package:hutatsu/core/provider/provider_manager.dart';
+import 'package:hutatsu/core/repository/catalogue_repository.dart';
+import 'package:hutatsu/core/repository/source_repository.dart';
+import 'package:hutatsu/core/ui/source_switcher.dart';
+import 'package:hutatsu/core/zmode/match_store.dart';
+import 'package:hutatsu/core/zmode/source_matcher.dart';
+import 'package:hutatsu/core/zmode/zmode_ids.dart';
+import 'package:hutatsu/core/zmode/zmode_source_prefs.dart';
+import 'package:hutatsu/features/detail/cubit/detail_cubit.dart';
+import 'package:hutatsu/features/detail/wrong_title_sheet.dart';
 
 import '../../support/picker_deps.dart';
 
@@ -236,10 +236,10 @@ void main() {
     expect(find.text('Auto Resolve'), findsOneWidget);
   });
 
-  test('Nuvio rows get their own tab, not the Zangetsu one', () {
+  test('Nuvio rows get their own tab, not the Hutatsu one', () {
     const own = (id: 'js1', label: 'Own', repo: null, icon: null);
     final tabs = ecosystemTabs([own, extra]);
-    expect(tabs.map((t) => t.title), ['Zangetsu', 'Nuvio Plugins']);
+    expect(tabs.map((t) => t.title), ['Hutatsu', 'Nuvio Plugins']);
     expect(tabs.first.rows, [own]);
     expect(tabs.last.rows, [extra]);
   });

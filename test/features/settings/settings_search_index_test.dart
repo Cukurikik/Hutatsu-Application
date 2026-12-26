@@ -2,11 +2,11 @@ import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hive/hive.dart';
-import 'package:watch_app/core/playback/playback_prefs.dart';
-import 'package:watch_app/features/settings/settings_search_index.dart';
-import 'package:watch_app/features/settings/settings_hierarchy.dart';
-import 'package:watch_app/l10n/app_localizations_en.dart';
-import 'package:watch_app/l10n/app_localizations_fr.dart';
+import 'package:hutatsu/core/playback/playback_prefs.dart';
+import 'package:hutatsu/features/settings/settings_search_index.dart';
+import 'package:hutatsu/features/settings/settings_hierarchy.dart';
+import 'package:hutatsu/l10n/app_localizations_en.dart';
+import 'package:hutatsu/l10n/app_localizations_fr.dart';
 
 void main() {
   final en = AppLocalizationsEn();

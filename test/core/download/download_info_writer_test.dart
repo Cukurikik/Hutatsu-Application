@@ -1,11 +1,11 @@
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:watch_app/core/download/chapter_download.dart';
-import 'package:watch_app/core/download/download_info.dart';
-import 'package:watch_app/core/download/download_info_writer.dart';
-import 'package:watch_app/core/download/download_record.dart';
-import 'package:watch_app/core/mode/content_mode.dart';
+import 'package:hutatsu/core/download/chapter_download.dart';
+import 'package:hutatsu/core/download/download_info.dart';
+import 'package:hutatsu/core/download/download_info_writer.dart';
+import 'package:hutatsu/core/download/download_record.dart';
+import 'package:hutatsu/core/mode/content_mode.dart';
 
 DownloadRecord _rec(
   String id, {
@@ -25,11 +25,11 @@ DownloadRecord _rec(
   category: 'sub',
   quality: 'best',
   status: status,
-  filePath: path ?? '/storage/emulated/0/Download/Zangetsu/Show/$id.mp4',
+  filePath: path ?? '/storage/emulated/0/Download/Hutatsu/Show/$id.mp4',
   createdAt: 1,
 );
 
-const _dir = '/storage/emulated/0/Download/Zangetsu/Show/info';
+const _dir = '/storage/emulated/0/Download/Hutatsu/Show/info';
 
 void main() {
   late Directory tmp;
@@ -104,8 +104,8 @@ void main() {
 
   test('skips files Android deletes on uninstall', () async {
     for (final path in [
-      '/data/user/0/app/app_flutter/Zangetsu/Show/e1.mp4',
-      '/storage/emulated/0/Android/data/app/files/Zangetsu/Show/e1.mp4',
+      '/data/user/0/app/app_flutter/Hutatsu/Show/e1.mp4',
+      '/storage/emulated/0/Android/data/app/files/Hutatsu/Show/e1.mp4',
     ]) {
       await writer.writeVideo(_rec('e1', path: path));
     }
@@ -126,7 +126,7 @@ void main() {
         mode: ContentMode.novel,
         status: ChapterDownloadStatus.done,
         textPath:
-            '/storage/emulated/0/Download/Zangetsu/Show/Chapter 1/text.html',
+            '/storage/emulated/0/Download/Hutatsu/Show/Chapter 1/text.html',
       ),
     );
     expect(disk.keys.single, '$_dir/${DownloadInfo.fileNameFor('n|/1')}');

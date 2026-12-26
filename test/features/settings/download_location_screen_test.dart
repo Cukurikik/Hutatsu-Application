@@ -4,9 +4,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:get_it/get_it.dart';
 import 'package:hive/hive.dart';
-import 'package:watch_app/core/download/download_prefs.dart';
-import 'package:watch_app/core/download/download_manager.dart';
-import 'package:watch_app/features/settings/download_location_screen.dart';
+import 'package:hutatsu/core/download/download_prefs.dart';
+import 'package:hutatsu/core/download/download_manager.dart';
+import 'package:hutatsu/features/settings/download_location_screen.dart';
 
 class _DownloadManager extends Fake implements DownloadManager {
   @override
@@ -42,7 +42,7 @@ void main() {
     expect(find.text('Available drives'), findsNothing);
     await tester.tap(find.text('Reset to default'));
     await tester.pumpAndSettle();
-    expect(find.text('Downloads › Zangetsu'), findsOneWidget);
+    expect(find.text('Downloads › Hutatsu'), findsOneWidget);
     expect(find.text('Reset to default'), findsNothing);
   });
 
@@ -54,7 +54,7 @@ void main() {
     );
     await tester.pump();
 
-    expect(find.text('Downloads › Zangetsu'), findsOneWidget);
+    expect(find.text('Downloads › Hutatsu'), findsOneWidget);
     expect(find.text('Manga and novels'), findsOneWidget);
   });
 
@@ -66,7 +66,7 @@ void main() {
     await tester.pump();
 
     expect(find.text('Change'), findsOneWidget);
-    expect(find.text('Downloads › Zangetsu'), findsOneWidget);
+    expect(find.text('Downloads › Hutatsu'), findsOneWidget);
   });
 
   group('folderLabelFromUri', () {

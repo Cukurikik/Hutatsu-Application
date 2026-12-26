@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:watch_app/features/settings/settings_route.dart';
+import 'package:hutatsu/features/settings/settings_route.dart';
 
 void main() {
   testWidgets('settings page fades in and out, finishing on time', (

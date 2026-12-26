@@ -23,7 +23,7 @@ class HomeInAppMessaging extends StatefulWidget {
 
   static Future<void> suppressAtStartup() => _setHomeVisible(false);
 
-  static const _androidDisplay = MethodChannel('zangetsu/firebase_campaigns');
+  static const _androidDisplay = MethodChannel('hutatsu/firebase_campaigns');
 
   static Future<void> _setHomeVisible(bool visible) async {
     // Phones and tablets only: no Android TV, no Apple TV.

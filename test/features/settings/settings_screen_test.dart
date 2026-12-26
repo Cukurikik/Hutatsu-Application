@@ -9,31 +9,31 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:get_it/get_it.dart';
 import 'package:hive/hive.dart';
-import 'package:watch_app/core/anilist/anilist_service.dart';
-import 'package:watch_app/core/app_mode.dart';
-import 'package:watch_app/core/discord/discord_rpc.dart';
-import 'package:watch_app/core/download/download_prefs.dart';
-import 'package:watch_app/core/playback/playback_prefs.dart';
-import 'package:watch_app/core/playback/search_prefs.dart';
-import 'package:watch_app/core/network/source_proxy.dart';
-import 'package:watch_app/core/privacy/incognito_mode.dart';
-import 'package:watch_app/core/profiles/viewer_profile.dart';
-import 'package:watch_app/core/reading/manga_translation/manga_page_translation_models.dart';
-import 'package:watch_app/core/reading/reader_prefs.dart';
-import 'package:watch_app/core/torrent/torrent_prefs.dart';
-import 'package:watch_app/core/provider/provider_registry.dart';
-import 'package:watch_app/core/state/active_source_cubit.dart';
-import 'package:watch_app/core/supabase/supabase_service.dart';
-import 'package:watch_app/core/locale/locale_controller.dart';
-import 'package:watch_app/core/theme/theme_controller.dart';
-import 'package:watch_app/core/ui/settings_widgets.dart';
-import 'package:watch_app/features/settings/settings_scaffold.dart';
-import 'package:watch_app/core/tracker/mal_service.dart';
-import 'package:watch_app/core/tracker/simkl_service.dart';
-import 'package:watch_app/features/auth/auth_cubit.dart';
-import 'package:watch_app/features/profiles/viewer_profile_home_screen.dart';
-import 'package:watch_app/features/settings/settings_screen.dart';
-import 'package:watch_app/l10n/app_localizations.dart';
+import 'package:hutatsu/core/anilist/anilist_service.dart';
+import 'package:hutatsu/core/app_mode.dart';
+import 'package:hutatsu/core/discord/discord_rpc.dart';
+import 'package:hutatsu/core/download/download_prefs.dart';
+import 'package:hutatsu/core/playback/playback_prefs.dart';
+import 'package:hutatsu/core/playback/search_prefs.dart';
+import 'package:hutatsu/core/network/source_proxy.dart';
+import 'package:hutatsu/core/privacy/incognito_mode.dart';
+import 'package:hutatsu/core/profiles/viewer_profile.dart';
+import 'package:hutatsu/core/reading/manga_translation/manga_page_translation_models.dart';
+import 'package:hutatsu/core/reading/reader_prefs.dart';
+import 'package:hutatsu/core/torrent/torrent_prefs.dart';
+import 'package:hutatsu/core/provider/provider_registry.dart';
+import 'package:hutatsu/core/state/active_source_cubit.dart';
+import 'package:hutatsu/core/supabase/supabase_service.dart';
+import 'package:hutatsu/core/locale/locale_controller.dart';
+import 'package:hutatsu/core/theme/theme_controller.dart';
+import 'package:hutatsu/core/ui/settings_widgets.dart';
+import 'package:hutatsu/features/settings/settings_scaffold.dart';
+import 'package:hutatsu/core/tracker/mal_service.dart';
+import 'package:hutatsu/core/tracker/simkl_service.dart';
+import 'package:hutatsu/features/auth/auth_cubit.dart';
+import 'package:hutatsu/features/profiles/viewer_profile_home_screen.dart';
+import 'package:hutatsu/features/settings/settings_screen.dart';
+import 'package:hutatsu/l10n/app_localizations.dart';
 
 class _SignedOutAuthCubit extends AuthCubit {
   _SignedOutAuthCubit() : super(SupabaseService()) {
@@ -253,7 +253,7 @@ void main() {
       ),
       findsOneWidget,
     );
-    expect(find.text('Zangetsu account'), findsOneWidget);
+    expect(find.text('Hutatsu account'), findsOneWidget);
     expect(find.text('Sign in to sync'), findsNWidgets(2));
     expect(find.text('Switch'), findsNothing, reason: 'only one profile');
     // Notifications is Android-only (its sole entry), so its category is absent
@@ -376,7 +376,7 @@ void main() {
 
       await tester.pageBack();
       await tester.pumpAndSettle();
-      await tester.tap(find.text('Zangetsu account'));
+      await tester.tap(find.text('Hutatsu account'));
       await tester.pumpAndSettle();
 
       expect(find.text('Not signed in'), findsOneWidget);
@@ -482,7 +482,7 @@ void main() {
       ..unregister<ReaderPrefs>()
       ..registerSingleton<ReaderPrefs>(translationPrefs);
 
-    const translationChannel = MethodChannel('zangetsu/manga_translation');
+    const translationChannel = MethodChannel('hutatsu/manga_translation');
     final methodCalls = <String>[];
     tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(
       translationChannel,

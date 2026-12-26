@@ -18,7 +18,7 @@ typedef ScannedFile = ({String uri, String path, int size, int modified});
 /// What a chosen folder held. [other] is media this app has no info for.
 typedef ImportResult = ({int episodes, int chapters, int other});
 
-const _device = MethodChannel('com.spyou.watch_app/device');
+const _device = MethodChannel('com.hutatsu.app/device');
 
 /// Every file under a picked folder, with paths relative to it.
 Future<List<ScannedFile>> scanDocumentTree(String treeUri) async {
@@ -185,7 +185,7 @@ class DownloadFolderImporter {
       if (file == null) continue;
       final record = DownloadRecord.fromMap(info.record);
       final dir = await Directory(
-        '${(await documents()).path}/Zangetsu/'
+        '${(await documents()).path}/Hutatsu/'
         '${ChapterDownloadStore.safeName(record.showTitle)}/subs',
       ).create(recursive: true);
       final to = '${dir.path}/${s.file.split('/').last}';

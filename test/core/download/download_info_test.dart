@@ -1,10 +1,10 @@
 import 'dart:convert';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:watch_app/core/download/chapter_download.dart';
-import 'package:watch_app/core/download/download_info.dart';
-import 'package:watch_app/core/download/download_record.dart';
-import 'package:watch_app/core/mode/content_mode.dart';
+import 'package:hutatsu/core/download/chapter_download.dart';
+import 'package:hutatsu/core/download/download_info.dart';
+import 'package:hutatsu/core/download/download_record.dart';
+import 'package:hutatsu/core/mode/content_mode.dart';
 
 const _video = DownloadRecord(
   id: 'src_show_1',
@@ -24,7 +24,7 @@ const _video = DownloadRecord(
   status: DownloadStatus.done,
   progress: 1,
   bytesTotal: 99,
-  filePath: '/storage/emulated/0/Download/Zangetsu/Silver_Harbor/E1.mp4',
+  filePath: '/storage/emulated/0/Download/Hutatsu/Silver_Harbor/E1.mp4',
   supersededPath: '/old/path.mp4',
   error: 'boom',
   malId: 42,
@@ -34,7 +34,7 @@ const _video = DownloadRecord(
       label: 'English',
       path: '/private/en.vtt',
       publicPath:
-          '/storage/emulated/0/Download/Zangetsu/Silver_Harbor/E1.en.srt',
+          '/storage/emulated/0/Download/Hutatsu/Silver_Harbor/E1.en.srt',
       isDefault: true,
     ),
     OfflineSubtitle(lang: 'fr', path: '/private/fr.vtt'),
@@ -55,7 +55,7 @@ const _chapter = ChapterDownload(
   pageCount: 20,
   number: 1.5,
   archivePath:
-      '/storage/emulated/0/Download/Zangetsu/Paper Foxes/Chapter 1.cbz',
+      '/storage/emulated/0/Download/Hutatsu/Paper Foxes/Chapter 1.cbz',
   createdAt: 8,
 );
 
@@ -150,7 +150,7 @@ void main() {
     ));
     expect(
       DownloadInfo.locate(
-        '/storage/emulated/0/Download/Zangetsu/My Novel/Chapter 1/text.html',
+        '/storage/emulated/0/Download/Hutatsu/My Novel/Chapter 1/text.html',
         nested: true,
       ),
       (show: 'My Novel', media: 'Chapter 1/text.html'),

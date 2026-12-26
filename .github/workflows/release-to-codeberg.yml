@@ -14,7 +14,7 @@ permissions:
 
 jobs:
   copy:
-    if: github.repository == 'Spyou/Zangetsu'
+    if: github.repository == 'Cukurikik/Hutatsu'
     runs-on: ubuntu-latest
     timeout-minutes: 30
     env:

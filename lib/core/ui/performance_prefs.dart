@@ -1,6 +1,6 @@
 import 'package:flutter/foundation.dart';
 import 'package:hive/hive.dart';
-import 'package:watch_app/core/hive/safe_box.dart';
+import 'package:hutatsu/core/hive/safe_box.dart';
 
 /// One switch for slow phones: when on, the app drops glass blur, animations
 /// and page transitions. Off by default for everyone, including low-end

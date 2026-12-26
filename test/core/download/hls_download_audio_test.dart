@@ -3,8 +3,8 @@ import 'dart:typed_data';
 
 import 'package:dio/dio.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:watch_app/core/download/hls_downloader.dart';
-import 'package:watch_app/core/playback/hls.dart';
+import 'package:hutatsu/core/download/hls_downloader.dart';
+import 'package:hutatsu/core/playback/hls.dart';
 
 const _master = 'https://cdn.test/master.m3u8';
 

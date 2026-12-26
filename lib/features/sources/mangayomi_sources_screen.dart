@@ -18,7 +18,7 @@ import '../../core/ui/app_dialog.dart';
 import '../../core/ui/floating_glass_header.dart';
 import '../../core/ui/source_icon_tile.dart';
 import '../../core/ui/states.dart';
-import 'package:zangetsu_source_bridge/zangetsu_source_bridge.dart';
+import 'package:hutatsu_source_bridge/hutatsu_source_bridge.dart';
 
 import 'repo_sources_view.dart';
 import 'source_language_sheet.dart';
@@ -27,7 +27,7 @@ import 'sources_search_field.dart';
 
 import '../../core/models/source_pref.dart';
 import '../../l10n/l10n.dart';
-import 'package:watch_app/features/settings/settings_route.dart';
+import 'package:hutatsu/features/settings/settings_route.dart';
 
 part 'mangayomi_sources_screen_phone.dart';
 part 'mangayomi_sources_screen_tv.dart';

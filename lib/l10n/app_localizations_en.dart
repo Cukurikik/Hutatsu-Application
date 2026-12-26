@@ -349,7 +349,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get couldNotExportLogs => 'Could not export logs';
 
   @override
-  String get logsShareSubject => 'Zangetsu logs';
+  String get logsShareSubject => 'Hutatsu logs';
 
   @override
   String get signInSubtitle => 'Sync your list, history & continue watching';
@@ -424,7 +424,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get presenceButtonLabel => 'Button label';
 
   @override
-  String get presenceButtonLabelHint => 'Open in Zangetsu';
+  String get presenceButtonLabelHint => 'Open in Hutatsu';
 
   @override
   String get presenceShowWhenPaused => 'Show when paused';
@@ -1044,7 +1044,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get bootErrorTitle => 'Zangetsu didn\'t finish starting';
+  String get bootErrorTitle => 'Hutatsu didn\'t finish starting';
 
   @override
   String get bootErrorBody =>
@@ -1058,10 +1058,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get resetAppDataBody =>
-      'This clears what Zangetsu has saved on this device so it can start fresh.\n\nYour account and anything synced to the cloud are not touched — sign in again and your library comes back.';
+      'This clears what Hutatsu has saved on this device so it can start fresh.\n\nYour account and anything synced to the cloud are not touched — sign in again and your library comes back.';
 
   @override
-  String get resetAppDataDone => 'Close Zangetsu completely and open it again.';
+  String get resetAppDataDone => 'Close Hutatsu completely and open it again.';
 
   @override
   String get detailsCopied => 'Details copied — send them to us';
@@ -1517,7 +1517,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get inAppMiniPlayerSubtitle =>
-      'Keep watching while browsing Zangetsu. Pinch to resize.';
+      'Keep watching while browsing Hutatsu. Pinch to resize.';
 
   @override
   String get autoPictureInPicture => 'Auto picture-in-picture';
@@ -1631,7 +1631,7 @@ class AppLocalizationsEn extends AppLocalizations {
       'Turn off Material You to pick a colour yourself';
 
   @override
-  String get downloadsZangetsu => 'Downloads › Zangetsu';
+  String get downloadsHutatsu => 'Downloads › Hutatsu';
 
   @override
   String get insideTheApp => 'Inside the app';
@@ -2370,8 +2370,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get haveTheApp => 'Have the app?';
 
   @override
-  String get openZangetsuOnYourNphoneAndScan =>
-      'Open Zangetsu on your\\nphone and scan';
+  String get openHutatsuOnYourNphoneAndScan =>
+      'Open Hutatsu on your\\nphone and scan';
 
   @override
   String get noApp => 'No app?';
@@ -2429,8 +2429,8 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String
-  get onTheZangetsuAppOnYourPhoneOpenNPairATVAndEnterThisCodeOrScanTheQR =>
-      'On the Zangetsu app on your phone, open\\n\"Pair a TV\" and enter this code — or scan the QR.';
+  get onTheHutatsuAppOnYourPhoneOpenNPairATVAndEnterThisCodeOrScanTheQR =>
+      'On the Hutatsu app on your phone, open\\n\"Pair a TV\" and enter this code — or scan the QR.';
 
   @override
   String get signingIn => 'Signing in…';
@@ -2455,8 +2455,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get enterTheCodeFromYourTV => 'Enter the code from your TV';
 
   @override
-  String get openZangetsuOnYourTVAndSignInWithYourPhoneToSeeIt =>
-      'Open Zangetsu on your TV and sign in with your phone to see it.';
+  String get openHutatsuOnYourTVAndSignInWithYourPhoneToSeeIt =>
+      'Open Hutatsu on your TV and sign in with your phone to see it.';
 
   @override
   String get abcd2345 => 'ABCD 2345';
@@ -2499,8 +2499,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get restoreComplete => 'Restore complete';
 
   @override
-  String get reopenZangetsuToSeeRestoredLibrarySources =>
-      'Reopen Zangetsu to see restored library & sources.';
+  String get reopenHutatsuToSeeRestoredLibrarySources =>
+      'Reopen Hutatsu to see restored library & sources.';
 
   @override
   String get saveToAFile => 'Save to a file';
@@ -2721,7 +2721,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get noSourcesInThisRepo => 'No sources in this repo.';
 
   @override
-  String get zangetsuProviders => 'Zangetsu providers';
+  String get hutatsuProviders => 'Hutatsu providers';
 
   @override
   String get addRepo => 'Add repo';
@@ -2828,7 +2828,7 @@ class AppLocalizationsEn extends AppLocalizations {
       'Open this source\'s own settings (e.g. server, language)';
 
   @override
-  String get addZangetsuRepo => 'Add Zangetsu repo';
+  String get addHutatsuRepo => 'Add Hutatsu repo';
 
   @override
   String get theProviderWillBeRemovedFromYourInstalledSources =>
@@ -4070,7 +4070,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get appIconBlurb =>
-      'The icon on your home screen. Zangetsu closes when you change it — Android has to swap the launcher entry.';
+      'The icon on your home screen. Hutatsu closes when you change it — Android has to swap the launcher entry.';
 
   @override
   String useTheIcon(String label) {
@@ -4079,7 +4079,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get useTheIconBody =>
-      'Zangetsu will close so Android can apply the new icon. Open it again from your home screen afterwards.\n\nIf you have Zangetsu in a folder or dock, you may need to add it again.';
+      'Hutatsu will close so Android can apply the new icon. Open it again from your home screen afterwards.\n\nIf you have Hutatsu in a folder or dock, you may need to add it again.';
 
   @override
   String get animRise => 'Rise';
@@ -4159,7 +4159,7 @@ class AppLocalizationsEn extends AppLocalizations {
       'Cloud backup failed. Check you\'re online — if it keeps failing, the cloud backup store may not be set up yet.';
 
   @override
-  String get savedToDownloadsZangetsu => 'Saved to Downloads › Zangetsu';
+  String get savedToDownloadsHutatsu => 'Saved to Downloads › Hutatsu';
 
   @override
   String restoreFailed(String error) {
@@ -4172,7 +4172,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get backupScreenBlurb =>
-      'Save your sources, list and settings — to a file on your device or to your Zangetsu account. Restoring only adds things back; it never deletes what you already have.';
+      'Save your sources, list and settings — to a file on your device or to your Hutatsu account. Restoring only adds things back; it never deletes what you already have.';
 
   @override
   String get includeInTheBackup => 'Include in the backup';
@@ -4242,7 +4242,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get couldnTOpenInstaller =>
-      'Couldn\'t open the installer. Enable \"Install unknown apps\" for Zangetsu in system settings, then try again.';
+      'Couldn\'t open the installer. Enable \"Install unknown apps\" for Hutatsu in system settings, then try again.';
 
   @override
   String get downloadFailedCheckConnection =>
@@ -4405,7 +4405,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get lnreader => 'LNReader';
 
   @override
-  String get zangetsu => 'Zangetsu';
+  String get hutatsu => 'Hutatsu';
 
   @override
   String get cloudStream => 'CloudStream';
@@ -5680,7 +5680,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get keepDownloadsPrivateSubtitle =>
-      'New video downloads stay inside Zangetsu instead of the Downloads folder. They are deleted when you uninstall Zangetsu. Chapters and exports are unaffected.';
+      'New video downloads stay inside Hutatsu instead of the Downloads folder. They are deleted when you uninstall Hutatsu. Chapters and exports are unaffected.';
 
   @override
   String get mangaPageTranslationTitle => 'Translate page';
@@ -5821,7 +5821,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get mangaTranslationRestartRequiredMessage =>
-      'Close and reopen Zangetsu to finish setting up on-device OCR, then try again.';
+      'Close and reopen Hutatsu to finish setting up on-device OCR, then try again.';
 
   @override
   String get mangaTranslationSearchLanguages => 'Search languages';
@@ -6211,7 +6211,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get settingsProfiles => 'Profiles';
 
   @override
-  String get settingsAccountName => 'Zangetsu account';
+  String get settingsAccountName => 'Hutatsu account';
 
   @override
   String get settingsConnectedServices => 'Connected services';
@@ -7376,18 +7376,18 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get noDownloadsInFolder =>
-      'No Zangetsu downloads found in this folder';
+      'No Hutatsu downloads found in this folder';
 
   @override
   String get couldNotReadFolder =>
       'Couldn\'t read this folder. Try choosing it again.';
 
   @override
-  String get filesStayAfterUninstall => 'Files stay if you uninstall Zangetsu';
+  String get filesStayAfterUninstall => 'Files stay if you uninstall Hutatsu';
 
   @override
   String get uninstallDeletesDownloads =>
-      'Uninstalling Zangetsu deletes downloads saved here.';
+      'Uninstalling Hutatsu deletes downloads saved here.';
 
   @override
   String get localTab => 'Local';
@@ -7454,7 +7454,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get oldDownloadsComeBack =>
-      'If the folder already has Zangetsu downloads, they come back by themselves.';
+      'If the folder already has Hutatsu downloads, they come back by themselves.';
 
   @override
   String get localVideos => 'Videos';

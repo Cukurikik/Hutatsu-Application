@@ -61,7 +61,7 @@ import '../settings/streaming_services_screen.dart';
 import '../sources/aniyomi_repo_tab.dart' show kAniyomiReposBoxName;
 import '../sources/providers_hub_screen.dart';
 import '../sources/source_picker_row_actions.dart';
-import '../sources/zangetsu_sources_screen.dart';
+import '../sources/hutatsu_sources_screen.dart';
 import '../update/update_dialog.dart';
 import 'continue_opening.dart';
 import 'continue_section.dart';
@@ -830,7 +830,7 @@ class _HomeViewState extends State<_HomeView>
       routedPlayer(sl<PlaybackPrefs>().externalPlayerPackage) ==
           PlaybackPrefs.androidPlayerId;
 
-  // The Continue Watching widget opens zangetsu://resume?s=<source>&id=<show>.
+  // The Continue Watching widget opens hutatsu://resume?s=<source>&id=<show>.
   // Handled here because this is where Home's own resume lives, so a widget
   // tap runs the very same path as tapping the card.
   static bool _widgetInitialHandled = false;
@@ -855,7 +855,7 @@ class _HomeViewState extends State<_HomeView>
   }
 
   void _onWidgetLink(Uri uri) {
-    if (uri.scheme != 'zangetsu' || uri.host != 'resume' || !mounted) return;
+    if (uri.scheme != 'hutatsu' || uri.host != 'resume' || !mounted) return;
     // The launch link can arrive on both the stream and getInitialLink.
     final now = DateTime.now();
     if (_lastWidgetLink == '$uri' &&
@@ -1962,7 +1962,7 @@ class _HomeViewState extends State<_HomeView>
                         return FloatingGlassHeaderBar(
                           scrollProgress: progress,
                           leading: FloatingGlassCircleButton(
-                            tooltip: 'Zangetsu',
+                            tooltip: 'Hutatsu',
                             scrollProgress: progress,
                             onPressed: () => _openHomeCataloguePicker(),
                             child: ClipOval(
@@ -2109,7 +2109,7 @@ class HomeSourceSwitcherSlot extends StatelessWidget {
                 onInstallSources: () => Navigator.of(context).push(
                   MaterialPageRoute<void>(
                     builder: (_) =>
-                        const ZangetsuSourcesScreen(openToRepos: true),
+                        const HutatsuSourcesScreen(openToRepos: true),
                   ),
                 ),
               ),

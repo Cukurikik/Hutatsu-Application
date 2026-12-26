@@ -9,8 +9,8 @@ import uuid
 import xml.etree.ElementTree as ET
 
 
-BASE_URL = "https://sync.zangetsu.online"
-PACKAGE = "com.spyou.watch_app.vpstest"
+BASE_URL = "https://sync.hutatsu.online"
+PACKAGE = "com.hutatsu.app.vpstest"
 ROUTES = ("reading_history", "profile_reading_history", "viewer_profiles", "backups")
 
 

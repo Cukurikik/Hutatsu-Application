@@ -3,7 +3,7 @@ import 'dart:async';
 import 'dart:io';
 
 import 'package:flutter/material.dart';
-import 'package:zangetsu_source_bridge/stremio.dart';
+import 'package:hutatsu_source_bridge/stremio.dart';
 
 import '../../core/app_mode.dart';
 import '../../core/debrid/torbox_api_client.dart';
@@ -24,8 +24,8 @@ import '../../l10n/l10n.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_text.dart';
 
-import 'package:watch_app/core/ui/sized_cached_image.dart';
-import 'package:watch_app/core/cache/app_image_cache.dart';
+import 'package:hutatsu/core/ui/sized_cached_image.dart';
+import 'package:hutatsu/core/cache/app_image_cache.dart';
 
 export '../../core/nuvio/nuvio_stremio_query.dart' show StremioNuvioHints;
 export '../../core/nuvio/nuvio_stremio_links.dart' show nuvioLinksAvailable;

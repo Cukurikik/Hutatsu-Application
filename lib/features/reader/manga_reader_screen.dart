@@ -66,7 +66,7 @@ part 'manga_reader_helpers.dart';
 part 'manga_reader_page_pill.dart';
 
 /// Image reader for manga chapters — the paged/webtoon counterpart of
-/// [package:watch_app/features/reader/novel_reader_screen.dart]'s text
+/// [package:hutatsu/features/reader/novel_reader_screen.dart]'s text
 /// reader. Phone-only (no TV twin, no TV focus handling needed).
 class MangaReaderScreen extends StatefulWidget {
   const MangaReaderScreen({
@@ -4823,7 +4823,7 @@ class _MangaReaderScreenState extends State<MangaReaderScreen>
         headers: page.headers ?? const {},
       );
       final bytes = await file.readAsBytes();
-      final name = 'Zangetsu_${DateTime.now().millisecondsSinceEpoch}';
+      final name = 'Hutatsu_${DateTime.now().millisecondsSinceEpoch}';
       try {
         await Gal.putImageBytes(bytes, name: name);
       } on GalException {

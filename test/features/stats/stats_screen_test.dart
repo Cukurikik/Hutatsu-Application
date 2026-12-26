@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:get_it/get_it.dart';
-import 'package:watch_app/features/stats/stats_screen.dart';
+import 'package:hutatsu/features/stats/stats_screen.dart';
 
 void main() {
   testWidgets('a profile with nothing finished still draws both tabs', (

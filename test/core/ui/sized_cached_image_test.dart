@@ -1,7 +1,7 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:watch_app/core/ui/sized_cached_image.dart';
+import 'package:hutatsu/core/ui/sized_cached_image.dart';
 
 void main() {
   int? w(BoxConstraints c, [double dpr = 3]) =>

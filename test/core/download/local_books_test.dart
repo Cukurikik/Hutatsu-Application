@@ -4,13 +4,13 @@ import 'dart:typed_data';
 import 'package:archive/archive.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hive/hive.dart';
-import 'package:watch_app/core/download/cbz_image.dart';
-import 'package:watch_app/core/download/document_cache.dart';
-import 'package:watch_app/core/download/download_folder_importer.dart';
-import 'package:watch_app/core/download/download_prefs.dart';
-import 'package:watch_app/core/download/local_books.dart';
-import 'package:watch_app/core/download/natural_compare.dart';
-import 'package:watch_app/core/mode/content_mode.dart';
+import 'package:hutatsu/core/download/cbz_image.dart';
+import 'package:hutatsu/core/download/document_cache.dart';
+import 'package:hutatsu/core/download/download_folder_importer.dart';
+import 'package:hutatsu/core/download/download_prefs.dart';
+import 'package:hutatsu/core/download/local_books.dart';
+import 'package:hutatsu/core/download/natural_compare.dart';
+import 'package:hutatsu/core/mode/content_mode.dart';
 
 void main() {
   late Directory temp;
@@ -123,10 +123,10 @@ void main() {
   });
 
   test("a download isn't listed again", () async {
-    paths = ['Zangetsu/Show/Ch 1.cbz', 'Zangetsu/Show/Ch 2.cbz'];
+    paths = ['Hutatsu/Show/Ch 1.cbz', 'Hutatsu/Show/Ch 2.cbz'];
     downloaded = [
-      '/storage/emulated/0/Books/Zangetsu/Show/Ch 1.cbz',
-      uriOf('Zangetsu/Show/Ch 2.cbz'),
+      '/storage/emulated/0/Books/Hutatsu/Show/Ch 1.cbz',
+      uriOf('Hutatsu/Show/Ch 2.cbz'),
     ];
     expect(await manga(), isEmpty);
   });

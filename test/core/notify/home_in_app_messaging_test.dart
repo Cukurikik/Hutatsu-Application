@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:watch_app/core/notify/home_in_app_messaging.dart';
+import 'package:hutatsu/core/notify/home_in_app_messaging.dart';
 
 void main() {
   testWidgets('enables messaging only when Home is selected and uncovered', (

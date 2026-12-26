@@ -5,13 +5,13 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:watch_app/core/app_mode.dart';
-import 'package:watch_app/core/di/injector.dart' show sl;
-import 'package:watch_app/core/mangayomi/mangayomi_manager.dart';
-import 'package:watch_app/core/models/source_pref.dart';
-import 'package:watch_app/core/state/active_source_cubit.dart';
-import 'package:watch_app/features/sources/mangayomi_sources_screen.dart';
-import 'package:zangetsu_source_bridge/zangetsu_source_bridge.dart';
+import 'package:hutatsu/core/app_mode.dart';
+import 'package:hutatsu/core/di/injector.dart' show sl;
+import 'package:hutatsu/core/mangayomi/mangayomi_manager.dart';
+import 'package:hutatsu/core/models/source_pref.dart';
+import 'package:hutatsu/core/state/active_source_cubit.dart';
+import 'package:hutatsu/features/sources/mangayomi_sources_screen.dart';
+import 'package:hutatsu_source_bridge/hutatsu_source_bridge.dart';
 
 MangayomiSource source(
   Uri repository,

@@ -2,8 +2,8 @@ import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hive_flutter/hive_flutter.dart';
-import 'package:watch_app/core/profiles/profile_local_data.dart';
-import 'package:watch_app/core/profiles/profile_scope.dart';
+import 'package:hutatsu/core/profiles/profile_local_data.dart';
+import 'package:hutatsu/core/profiles/profile_scope.dart';
 
 /// Opens the boxes the way the app does: most as Box<Map>, two untyped.
 Future<void> openProductionBoxes() async {

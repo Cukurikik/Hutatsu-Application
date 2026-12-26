@@ -1,8 +1,8 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:watch_app/core/models/episode.dart';
-import 'package:watch_app/core/models/episode_title.dart';
-import 'package:watch_app/features/player/phone_playback_launch.dart';
-import 'package:watch_app/features/player/tv_native_player.dart';
+import 'package:hutatsu/core/models/episode.dart';
+import 'package:hutatsu/core/models/episode_title.dart';
+import 'package:hutatsu/features/player/phone_playback_launch.dart';
+import 'package:hutatsu/features/player/tv_native_player.dart';
 
 void main() {
   test(

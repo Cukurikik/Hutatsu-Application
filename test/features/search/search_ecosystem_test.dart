@@ -1,7 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:watch_app/core/models/media_item.dart';
-import 'package:watch_app/core/models/provider_info.dart';
-import 'package:watch_app/features/search/bloc/search_state.dart';
+import 'package:hutatsu/core/models/media_item.dart';
+import 'package:hutatsu/core/models/provider_info.dart';
+import 'package:hutatsu/features/search/bloc/search_state.dart';
 
 MediaItem _item(String sourceId, {String title = 'Demon Slayer'}) => MediaItem(
   id: 'id-$sourceId',
@@ -35,13 +35,13 @@ void main() {
       expect(ecosystemOf('mg:repo:0:0:17'), SearchEcosystem.mangayomi);
     });
 
-    test('maps anything else to Zangetsu', () {
-      expect(ecosystemOf('allanime'), SearchEcosystem.zangetsu);
-      expect(ecosystemOf('netmirror'), SearchEcosystem.zangetsu);
-      // No colon → not an Aniyomi/CloudStream id, so it stays Zangetsu.
-      expect(ecosystemOf('anilist'), SearchEcosystem.zangetsu);
-      expect(ecosystemOf('csfd'), SearchEcosystem.zangetsu);
-      expect(ecosystemOf(''), SearchEcosystem.zangetsu);
+    test('maps anything else to Hutatsu', () {
+      expect(ecosystemOf('allanime'), SearchEcosystem.hutatsu);
+      expect(ecosystemOf('netmirror'), SearchEcosystem.hutatsu);
+      // No colon → not an Aniyomi/CloudStream id, so it stays Hutatsu.
+      expect(ecosystemOf('anilist'), SearchEcosystem.hutatsu);
+      expect(ecosystemOf('csfd'), SearchEcosystem.hutatsu);
+      expect(ecosystemOf(''), SearchEcosystem.hutatsu);
     });
 
     test('never returns the All sentinel', () {
@@ -56,10 +56,10 @@ void main() {
       expect(ecosystemTabsFor(const []), [SearchEcosystem.all]);
     });
 
-    test('only Zangetsu sources → All + Zangetsu (no CS/Ani tabs)', () {
+    test('only Hutatsu sources → All + Hutatsu (no CS/Ani tabs)', () {
       expect(ecosystemTabsFor(const ['allanime', 'netmirror']), [
         SearchEcosystem.all,
-        SearchEcosystem.zangetsu,
+        SearchEcosystem.hutatsu,
       ]);
     });
 
@@ -67,7 +67,7 @@ void main() {
       final tabs = ecosystemTabsFor(const ['allanime', 'cs:AnimePahe']);
       expect(tabs, [
         SearchEcosystem.all,
-        SearchEcosystem.zangetsu,
+        SearchEcosystem.hutatsu,
         SearchEcosystem.cloudstream,
       ]);
       expect(tabs, isNot(contains(SearchEcosystem.aniyomi)));
@@ -88,7 +88,7 @@ void main() {
         ]),
         [
         SearchEcosystem.all,
-        SearchEcosystem.zangetsu,
+        SearchEcosystem.hutatsu,
         SearchEcosystem.cloudstream,
         SearchEcosystem.aniyomi,
           SearchEcosystem.mangayomi,
@@ -101,14 +101,14 @@ void main() {
         ecosystemTabsFor(const ['ani:2', 'ani:1', 'cs:b', 'cs:a', 'zjs']),
         [
           SearchEcosystem.all,
-          SearchEcosystem.zangetsu,
+          SearchEcosystem.hutatsu,
           SearchEcosystem.cloudstream,
           SearchEcosystem.aniyomi,
         ],
       );
     });
 
-    test('only an Aniyomi source → All + Aniyomi (no Zangetsu/CS tabs)', () {
+    test('only an Aniyomi source → All + Aniyomi (no Hutatsu/CS tabs)', () {
       expect(ecosystemTabsFor(const ['ani:1']), [
         SearchEcosystem.all,
         SearchEcosystem.aniyomi,
@@ -118,7 +118,7 @@ void main() {
 
   group('SearchState group filtering by ecosystem', () {
     final groups = [
-      _group('allanime', arrival: 0), // Zangetsu
+      _group('allanime', arrival: 0), // Hutatsu
       _group('cs:AnimePahe', arrival: 1), // CloudStream
       _group('ani:1', arrival: 2), // Aniyomi
     ];
@@ -142,8 +142,8 @@ void main() {
       expect(base.visibleResults, hasLength(3));
     });
 
-    test('Zangetsu tab shows only Zangetsu groups', () {
-      final s = base.copyWith(ecosystem: SearchEcosystem.zangetsu);
+    test('Hutatsu tab shows only Hutatsu groups', () {
+      final s = base.copyWith(ecosystem: SearchEcosystem.hutatsu);
       expect(s.sortedVisibleGroups.map((g) => g.sourceId), ['allanime']);
       expect(s.visibleGroups.map((g) => g.sourceId), ['allanime']);
       expect(s.visibleResults.map((i) => i.sourceId), ['allanime']);

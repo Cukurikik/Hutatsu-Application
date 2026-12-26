@@ -145,7 +145,7 @@ class SourceProxy {
     if (!Platform.isAndroid) return;
     final c = _config;
     try {
-      await const MethodChannel('zangetsu/cloudstream').invokeMethod(
+      await const MethodChannel('hutatsu/cloudstream').invokeMethod(
         'setSourceProxy',
         c == null
             ? <String, Object?>{}

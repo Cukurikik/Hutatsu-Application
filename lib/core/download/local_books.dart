@@ -95,7 +95,7 @@ class LocalBookLibrary {
              keep: 4,
            );
 
-  static const _device = MethodChannel('com.spyou.watch_app/device');
+  static const _device = MethodChannel('com.hutatsu.app/device');
 
   static String sourceIdOf(ContentMode mode) => 'local:${mode.name}';
 

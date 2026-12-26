@@ -1,13 +1,13 @@
-sync.zangetsu.online {
+sync.hutatsu.online {
 	@authRouting path /auth-routing/v1.json /auth-templates/recovery.html
 	handle @authRouting {
-		root * /opt/zangetsu-sync/public
+		root * /opt/hutatsu-sync/public
 		header Cache-Control "no-store"
 		file_server
 	}
 	@statsArt path /stats-art/*
 	handle @statsArt {
-		root * /opt/zangetsu-sync/public
+		root * /opt/hutatsu-sync/public
 		header Cache-Control "public, max-age=86400"
 		file_server
 	}
@@ -39,7 +39,7 @@ sync.zangetsu.online {
 	}
 }
 
-sb.zangetsu.online {
+sb.hutatsu.online {
 	@admin path /auth/v1/admin /auth/v1/admin/*
 	handle @admin {
 		respond "Not found" 404

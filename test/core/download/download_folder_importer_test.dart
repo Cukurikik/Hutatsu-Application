@@ -2,13 +2,13 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:watch_app/core/download/chapter_download.dart';
-import 'package:watch_app/core/download/chapter_download_store.dart';
-import 'package:watch_app/core/download/download_folder_importer.dart';
-import 'package:watch_app/core/download/download_info.dart';
-import 'package:watch_app/core/download/download_manager.dart';
-import 'package:watch_app/core/download/download_record.dart';
-import 'package:watch_app/core/mode/content_mode.dart';
+import 'package:hutatsu/core/download/chapter_download.dart';
+import 'package:hutatsu/core/download/chapter_download_store.dart';
+import 'package:hutatsu/core/download/download_folder_importer.dart';
+import 'package:hutatsu/core/download/download_info.dart';
+import 'package:hutatsu/core/download/download_manager.dart';
+import 'package:hutatsu/core/download/download_record.dart';
+import 'package:hutatsu/core/mode/content_mode.dart';
 
 class _Videos extends Fake implements DownloadManager {
   final records = <String, DownloadRecord>{};
@@ -54,7 +54,7 @@ DownloadRecord _video(String id, {String quality = 'best'}) => DownloadRecord(
       lang: 'en',
       label: 'English',
       path: '/x/en.srt',
-      publicPath: '/Download/Zangetsu/Show/e1.en.srt',
+      publicPath: '/Download/Hutatsu/Show/e1.en.srt',
       isDefault: true,
     ),
   ],
@@ -165,8 +165,8 @@ void main() {
     expect(chapters.records['n1']!.pagePaths, [uri('Show/n1/img_0.jpg')]);
   });
 
-  test('works from Zangetsu, its parent and a single show folder', () async {
-    for (final root in ['', 'Zangetsu/']) {
+  test('works from Hutatsu, its parent and a single show folder', () async {
+    for (final root in ['', 'Hutatsu/']) {
       tree.clear();
       videos.records.clear();
       addVideo('e1', root: root);
@@ -174,7 +174,7 @@ void main() {
     }
     tree = {
       for (final e in tree.entries)
-        e.key.replaceFirst('Zangetsu/Show/', ''): e.value,
+        e.key.replaceFirst('Hutatsu/Show/', ''): e.value,
     };
     videos.records.clear();
     expect((await importer.importFrom('t')).episodes, 1);

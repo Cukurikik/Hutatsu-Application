@@ -7,9 +7,9 @@ import 'package:get_it/get_it.dart';
 import 'package:hive/hive.dart';
 import 'package:path_provider_platform_interface/path_provider_platform_interface.dart';
 import 'package:plugin_platform_interface/plugin_platform_interface.dart';
-import 'package:watch_app/core/playback/playback_prefs.dart';
-import 'package:watch_app/core/playback/subtitle_download_service.dart';
-import 'package:watch_app/core/playback/subtitle_search_service.dart';
+import 'package:hutatsu/core/playback/playback_prefs.dart';
+import 'package:hutatsu/core/playback/subtitle_download_service.dart';
+import 'package:hutatsu/core/playback/subtitle_search_service.dart';
 
 /// A Dio that answers by host and records every request.
 Dio _fakeDio(

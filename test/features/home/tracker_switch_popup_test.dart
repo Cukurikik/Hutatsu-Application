@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:watch_app/core/tracker/tracker.dart';
-import 'package:watch_app/features/home/tracker_switch_popup.dart';
+import 'package:hutatsu/core/tracker/tracker.dart';
+import 'package:hutatsu/features/home/tracker_switch_popup.dart';
 
 class _FakeTracker extends ChangeNotifier implements Tracker {
   _FakeTracker(this._name, {this.viewerName, this.viewerAvatar});
@@ -69,7 +69,7 @@ void main() {
           picked = tracker;
         },
       );
-      expect(find.text('Zangetsu List'), findsOneWidget);
+      expect(find.text('Hutatsu List'), findsOneWidget);
       expect(find.text('AniList'), findsOneWidget);
       expect(find.text('MAL'), findsOneWidget);
 
@@ -94,7 +94,7 @@ void main() {
           picked = tracker;
         },
       );
-      await t.tap(find.text('Zangetsu List'));
+      await t.tap(find.text('Hutatsu List'));
       await t.pumpAndSettle();
       expect(fired, isTrue);
       expect(picked, isNull);

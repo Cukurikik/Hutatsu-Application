@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:watch_app/features/comments/comments_cubit.dart';
-import 'package:watch_app/features/comments/comments_gate.dart';
-import 'package:watch_app/features/comments/comments_models.dart';
+import 'package:hutatsu/features/comments/comments_cubit.dart';
+import 'package:hutatsu/features/comments/comments_gate.dart';
+import 'package:hutatsu/features/comments/comments_models.dart';
 
 import 'comments_cubit_test.dart';
 

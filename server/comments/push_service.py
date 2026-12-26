@@ -116,7 +116,7 @@ MODERATION = {
     'hidden': ('A moderator hid your comment', 'It is hidden for now.'),
     'ai_hidden': ('Your comment is hidden', 'It is waiting for a review.'),
     'reported': ('Your comment is hidden', 'Enough people reported it. A moderator will review it.'),
-    'banned': ('Commenting is turned off for you', 'Open Zangetsu for details.'),
+    'banned': ('Commenting is turned off for you', 'Open Hutatsu for details.'),
     'unbanned': ('You can comment again', 'Your restriction was lifted.'),
     'promoted': ('You are now a moderator', 'Thanks for helping out.'),
 }
@@ -131,7 +131,7 @@ def compose(group):
         title = 'Your comment reached %s upvotes' % last['detail']
         body = last['preview'] or 'Tap to see it'
     elif kind == 'moderation':
-        title, body = MODERATION.get(last['detail'], ('Update on your comments', 'Open Zangetsu for details.'))
+        title, body = MODERATION.get(last['detail'], ('Update on your comments', 'Open Hutatsu for details.'))
     elif len(group) == 1:
         title = '%s replied to you' % last['actor_name']
         body = last['preview'] or 'Tap to read it'

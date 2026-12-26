@@ -1,8 +1,8 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:watch_app/core/debrid/torbox_stream_formatter.dart';
-import 'package:watch_app/core/stremio/stremio_link_session.dart';
-import 'package:watch_app/core/stremio/stremio_ref.dart';
-import 'package:zangetsu_source_bridge/stremio.dart';
+import 'package:hutatsu/core/debrid/torbox_stream_formatter.dart';
+import 'package:hutatsu/core/stremio/stremio_link_session.dart';
+import 'package:hutatsu/core/stremio/stremio_ref.dart';
+import 'package:hutatsu_source_bridge/stremio.dart';
 
 const _choice = StremioLinkChoice(
   installationId: 'fixture',

@@ -3,7 +3,7 @@ import 'dart:io';
 
 import 'package:dio/dio.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:watch_app/core/download/hls_downloader.dart';
+import 'package:hutatsu/core/download/hls_downloader.dart';
 
 Future<ProcessResult> command(String executable, List<String> args) async {
   final result = await Process.run(executable, args);

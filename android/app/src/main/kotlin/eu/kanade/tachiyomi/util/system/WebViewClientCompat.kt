@@ -11,7 +11,7 @@ import android.webkit.WebViewClient
 @Suppress("OverridingDeprecatedMember")
 abstract class WebViewClientCompat : WebViewClient() {
     override fun onReceivedHttpAuthRequest(view: WebView, handler: android.webkit.HttpAuthHandler, host: String?, realm: String?) {
-        if (!com.spyou.watch_app.cloudstream.SourceHttpProxy.answerProxyAuth(handler, host)) super.onReceivedHttpAuthRequest(view, handler, host, realm)
+        if (!com.hutatsu.app.cloudstream.SourceHttpProxy.answerProxyAuth(handler, host)) super.onReceivedHttpAuthRequest(view, handler, host, realm)
     }
 
 

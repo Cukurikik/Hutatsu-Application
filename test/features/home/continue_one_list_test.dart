@@ -3,14 +3,14 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hive/hive.dart';
-import 'package:watch_app/core/app_mode.dart';
-import 'package:watch_app/core/di/injector.dart';
-import 'package:watch_app/core/playback/watch_history.dart';
-import 'package:watch_app/core/ui/animation_prefs.dart';
-import 'package:watch_app/core/ui/disintegrating_poster.dart';
-import 'package:watch_app/core/ui/continue_card.dart';
-import 'package:watch_app/features/home/continue_opening.dart';
-import 'package:watch_app/features/home/continue_section.dart';
+import 'package:hutatsu/core/app_mode.dart';
+import 'package:hutatsu/core/di/injector.dart';
+import 'package:hutatsu/core/playback/watch_history.dart';
+import 'package:hutatsu/core/ui/animation_prefs.dart';
+import 'package:hutatsu/core/ui/disintegrating_poster.dart';
+import 'package:hutatsu/core/ui/continue_card.dart';
+import 'package:hutatsu/features/home/continue_opening.dart';
+import 'package:hutatsu/features/home/continue_section.dart';
 
 HistoryEntry _row(String title, String showUrl) => HistoryEntry(
   sourceId: showUrl.startsWith('zm://') ? 'zm' : 'cs:HDHub4U',

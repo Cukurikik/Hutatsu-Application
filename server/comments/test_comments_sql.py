@@ -477,7 +477,7 @@ class CommentsSqlTest(Base):
         a, b = self.user(name='ana'), self.user()
         s = self.subject()
         self.post(a, s)
-        self.call(a, "update sync_api.viewer_profiles set name = 'Zangetsu Team' where user_key = '%s'" % a)
+        self.call(a, "update sync_api.viewer_profiles set name = 'Hutatsu Team' where user_key = '%s'" % a)
         self.assertEqual(self.listing(b, s)['items'][0]['author']['name'], self.names[a])
 
     def test_hidden_characters_and_newline_walls_are_cleaned(self):

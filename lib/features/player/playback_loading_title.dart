@@ -21,7 +21,7 @@ Map<String, String>? playbackArtworkHeaders(
       : null;
 }
 
-/// Startup screen content: the Zangetsu mark breathing slowly, the
+/// Startup screen content: the Hutatsu mark breathing slowly, the
 /// status line under it and a speed line under that. One widget for every
 /// player path so mpv and the Flutter TV launch look the same.
 ///

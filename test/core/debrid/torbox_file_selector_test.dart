@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:watch_app/core/debrid/torbox_api_client.dart';
-import 'package:watch_app/core/debrid/torbox_file_selector.dart';
+import 'package:hutatsu/core/debrid/torbox_api_client.dart';
+import 'package:hutatsu/core/debrid/torbox_file_selector.dart';
 
 void main() {
   const video = TorboxFile(17, 'Season/Show.S01E01.mkv', 300);

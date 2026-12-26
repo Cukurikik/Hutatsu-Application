@@ -11,8 +11,8 @@ import '../../core/theme/app_text.dart';
 import '../../l10n/l10n.dart';
 import '../../core/ui/app_dialog.dart';
 import '../../core/ui/settings_widgets.dart';
-import 'package:watch_app/core/ui/sized_cached_image.dart';
-import 'package:watch_app/core/cache/app_image_cache.dart';
+import 'package:hutatsu/core/ui/sized_cached_image.dart';
+import 'package:hutatsu/core/cache/app_image_cache.dart';
 
 /// Connect Discord (OAuth in the external browser — no token scraping) and
 /// toggle Rich Presence. Presence shows what you're watching/browsing on your

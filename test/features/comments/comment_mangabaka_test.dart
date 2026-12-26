@@ -2,9 +2,9 @@ import 'dart:typed_data';
 
 import 'package:dio/dio.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:watch_app/core/models/provider_info.dart';
-import 'package:watch_app/features/comments/comment_mangabaka.dart';
-import 'package:watch_app/features/comments/comments_subject.dart';
+import 'package:hutatsu/core/models/provider_info.dart';
+import 'package:hutatsu/features/comments/comment_mangabaka.dart';
+import 'package:hutatsu/features/comments/comments_subject.dart';
 
 Map<String, dynamic> row(
   int id,

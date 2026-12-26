@@ -32,9 +32,9 @@ class DownloadService {
 
   DownloadService._();
 
-  static const _android = MethodChannel('zangetsu/hls_service');
-  static const _worker = MethodChannel('zangetsu/hls_worker');
-  static const _iosHls = MethodChannel('zangetsu/ios_hls');
+  static const _android = MethodChannel('hutatsu/hls_service');
+  static const _worker = MethodChannel('hutatsu/hls_worker');
+  static const _iosHls = MethodChannel('hutatsu/ios_hls');
   static Directory? _workerDocuments;
   static Future<Directory> _documents() async =>
       _workerDocuments ?? await getApplicationDocumentsDirectory();
@@ -100,8 +100,8 @@ class DownloadService {
     unawaited(_android.invokeMethod<void>('observe', data));
   }
 
-  static const String channelId = 'zangetsu_downloads';
-  static const String sharedDir = 'Zangetsu';
+  static const String channelId = 'hutatsu_downloads';
+  static const String sharedDir = 'Hutatsu';
   static const String resultsDirName = '.results';
 
   /// Configure the service once at app start (does not start it).
@@ -130,7 +130,7 @@ class DownloadService {
           autoStartOnBoot: false,
           // Leave notificationChannelId null so the plugin creates + uses its own
           // default channel (it only auto-creates one when this is null).
-          initialNotificationTitle: 'Zangetsu',
+          initialNotificationTitle: 'Hutatsu',
           initialNotificationContent: 'Preparing downloads…',
           foregroundServiceTypes: [AndroidForegroundType.dataSync],
         ),
@@ -221,7 +221,7 @@ Future<void> _runDownloadWorker({
 }) async {
   final dio = Dio(
     BaseOptions(
-      headers: {'User-Agent': 'Mozilla/5.0 (Zangetsu) Chrome/120.0'},
+      headers: {'User-Agent': 'Mozilla/5.0 (Hutatsu) Chrome/120.0'},
       connectTimeout: const Duration(seconds: 20),
       receiveTimeout: const Duration(seconds: 60),
     ),
@@ -829,7 +829,7 @@ Future<bool> _transferIos({
           'identity': identity.toString(),
           'urls': urls,
           'headers': {
-            'User-Agent': 'Mozilla/5.0 (Zangetsu) Chrome/120.0',
+            'User-Agent': 'Mozilla/5.0 (Hutatsu) Chrome/120.0',
             ...headers,
           },
           'output': output.substring(docs.path.length + 1),

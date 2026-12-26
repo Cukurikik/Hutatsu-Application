@@ -4,15 +4,15 @@ import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hive/hive.dart';
-import 'package:watch_app/core/app_mode.dart';
-import 'package:watch_app/core/di/injector.dart';
-import 'package:watch_app/core/mihon/mihon_manager.dart';
-import 'package:watch_app/core/nuvio/nuvio_manager.dart';
-import 'package:watch_app/core/nuvio/nuvio_models.dart';
-import 'package:watch_app/core/nuvio/nuvio_provider.dart';
-import 'package:watch_app/core/nuvio/nuvio_runtime.dart';
-import 'package:watch_app/features/sources/nuvio_sources_screen.dart';
-import 'package:watch_app/features/sources/providers_hub_screen.dart';
+import 'package:hutatsu/core/app_mode.dart';
+import 'package:hutatsu/core/di/injector.dart';
+import 'package:hutatsu/core/mihon/mihon_manager.dart';
+import 'package:hutatsu/core/nuvio/nuvio_manager.dart';
+import 'package:hutatsu/core/nuvio/nuvio_models.dart';
+import 'package:hutatsu/core/nuvio/nuvio_provider.dart';
+import 'package:hutatsu/core/nuvio/nuvio_runtime.dart';
+import 'package:hutatsu/features/sources/nuvio_sources_screen.dart';
+import 'package:hutatsu/features/sources/providers_hub_screen.dart';
 
 import '../../support/picker_deps.dart';
 

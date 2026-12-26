@@ -3,7 +3,7 @@ import Flutter
 import UIKit
 
 /// Scrub-preview frames on iOS: URL + time in, JPEG bytes out. Answers the same two
-/// channels Android does ("zangetsu/seek_preview" for files, "zangetsu/keyframe_thumbs"
+/// channels Android does ("hutatsu/seek_preview" for files, "hutatsu/keyframe_thumbs"
 /// for streams), both through AVAssetImageGenerator. It only reads formats AVFoundation
 /// knows (mp4, mov, HLS); anything else (mkv, ...) returns nil and the player shows the
 /// plain time bubble instead.
@@ -22,7 +22,7 @@ final class SeekPreviewBridge {
   private let ciContext = CIContext()
 
   init(messenger: FlutterBinaryMessenger) {
-    for name in ["zangetsu/seek_preview", "zangetsu/keyframe_thumbs"] {
+    for name in ["hutatsu/seek_preview", "hutatsu/keyframe_thumbs"] {
       FlutterMethodChannel(name: name, binaryMessenger: messenger)
         .setMethodCallHandler { [weak self] call, result in self?.handle(call, result: result) }
     }

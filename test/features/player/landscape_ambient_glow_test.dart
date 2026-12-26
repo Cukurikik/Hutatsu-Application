@@ -4,8 +4,8 @@ import 'dart:typed_data';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:watch_app/features/player/landscape_ambient_glow.dart';
-import 'package:watch_app/features/player/watch_page_info.dart';
+import 'package:hutatsu/features/player/landscape_ambient_glow.dart';
+import 'package:hutatsu/features/player/watch_page_info.dart';
 
 AmbientEdgeColors _edges({
   required Color left,

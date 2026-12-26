@@ -61,7 +61,7 @@ import '../auth/auth_screens.dart';
 import '../detail/detail_screen.dart';
 import '../player/episode_player_route.dart';
 import '../player/player_screen.dart';
-import '../sources/zangetsu_sources_screen.dart';
+import '../sources/hutatsu_sources_screen.dart';
 import 'search_screen_tv.dart';
 import 'see_all_screen.dart';
 import '../search/bloc/search_bloc.dart';
@@ -383,7 +383,7 @@ class _SearchViewState extends State<_SearchView>
   late final TextEditingController _controller;
   final _focusNode = FocusNode();
 
-  static const _voiceChannel = MethodChannel('zangetsu/phone_voice_search');
+  static const _voiceChannel = MethodChannel('hutatsu/phone_voice_search');
   static final _voiceArtwork = VoiceSearchArtwork();
 
   /// Hidden until Android reports a recogniser, so non-Android and boxes
@@ -1863,7 +1863,7 @@ class _SearchViewState extends State<_SearchView>
     );
   }
 
-  // ── Ecosystem tabs (All · Zangetsu · CloudStream · Aniyomi) ────────────────
+  // ── Ecosystem tabs (All · Hutatsu · CloudStream · Aniyomi) ────────────────
   /// Real [TabBar]/[TabController] pair — same treatment as the History
   /// screen's tabs (`history_screen.dart:321`): sliding rounded accent
   /// underline + label-colour crossfade instead of a static border, so

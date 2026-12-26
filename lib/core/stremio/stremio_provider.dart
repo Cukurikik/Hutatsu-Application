@@ -16,7 +16,7 @@ import 'stremio_ref.dart';
 import 'stremio_stream_mapping.dart';
 import 'stremio_torbox.dart';
 
-import 'package:zangetsu_source_bridge/stremio.dart';
+import 'package:hutatsu_source_bridge/stremio.dart';
 
 /// Retains only catalogues that failed, while accepting genuinely empty results.
 List<HomeSection> retainFailedStremioRows(

@@ -18,7 +18,7 @@ import 'aniyomi_repo_tab.dart' show kAniyomiReposBoxName;
 import 'bloc/sources_state.dart';
 import 'mihon_repo_tab.dart' show kMihonReposBoxName;
 
-enum SourceProvider { zangetsu, cloudStream, aniyomi, mihon, mangayomi }
+enum SourceProvider { hutatsu, cloudStream, aniyomi, mihon, mangayomi }
 
 /// One installed source with a newer version, as far as the last check knows.
 class ProviderUpdate {
@@ -35,12 +35,12 @@ class ProviderUpdate {
 
 /// Every update waiting, over all providers. Fetches nothing.
 List<ProviderUpdate> pendingProviderUpdates() => [
-  ..._zangetsu(),
+  ..._hutatsu(),
   if (Platform.isAndroid) ...[..._cloudStream(), ..._aniyomi(), ..._mihon()],
   ..._mangayomi(),
 ];
 
-Iterable<ProviderUpdate> _zangetsu() {
+Iterable<ProviderUpdate> _hutatsu() {
   final registry = sl<ProviderRegistry>();
   final repos = sl<ProviderReposRegistry>();
   final tracked = repos.getAll();
@@ -55,7 +55,7 @@ Iterable<ProviderUpdate> _zangetsu() {
           ProviderRegistry.providerKey(repo.url, source.id),
         ))
           ProviderUpdate(
-            SourceProvider.zangetsu,
+            SourceProvider.hutatsu,
             ProviderRegistry.providerKey(repo.url, source.id),
             () => registry.install(
               sourceId: source.id,

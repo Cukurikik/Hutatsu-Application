@@ -20,17 +20,17 @@ Future<Uri?> Function() pickDownloadFolder = () =>
     ? pickFolderIos()
     : FileDownloader().uri.pickDirectory(
         // Android opens at the top of storage otherwise, where no folder can
-        // be used and Zangetsu is hard to find.
+        // be used and Hutatsu is hard to find.
         startLocationUri: defaultTargetPlatform == TargetPlatform.android
-            ? _zangetsuFolder
+            ? _hutatsuFolder
             : null,
         persistedUriPermission: true,
       );
 
-/// Downloads/Zangetsu, where downloads go unless another folder was chosen.
-final Uri _zangetsuFolder = Uri.parse(
+/// Downloads/Hutatsu, where downloads go unless another folder was chosen.
+final Uri _hutatsuFolder = Uri.parse(
   'content://com.android.externalstorage.documents/document/'
-  'primary%3ADownload%2FZangetsu',
+  'primary%3ADownload%2FHutatsu',
 );
 
 /// True while a chosen folder is being read.

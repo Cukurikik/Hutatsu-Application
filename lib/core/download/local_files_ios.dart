@@ -6,7 +6,7 @@ import '../mode/content_mode.dart';
 import 'download_prefs.dart';
 import 'local_videos.dart';
 
-const _device = MethodChannel('com.spyou.watch_app/device');
+const _device = MethodChannel('com.hutatsu.app/device');
 
 /// Asks for a folder in Files. Null when the user backed out.
 Future<Uri?> pickFolderIos() async {
@@ -34,12 +34,12 @@ bool inPickedFolderIos(String path) =>
 /// Whether a missing download was really deleted from a picked folder. It
 /// wasn't if the folder can't be opened right now, or the file is in iCloud.
 Future<bool> deletedFromPickedFolder(String path) async {
-  final at = path.lastIndexOf('/Zangetsu/');
+  final at = path.lastIndexOf('/Hutatsu/');
   if (at < 0) return false;
   final picked = path.substring(0, at);
-  // Either the folder around Zangetsu was picked, or Zangetsu itself.
+  // Either the folder around Hutatsu was picked, or Hutatsu itself.
   if (!await Directory(picked).exists() &&
-      !await Directory('$picked/Zangetsu').exists()) {
+      !await Directory('$picked/Hutatsu').exists()) {
     return false;
   }
   final file = File(path);

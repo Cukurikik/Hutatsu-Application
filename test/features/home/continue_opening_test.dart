@@ -2,11 +2,11 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:watch_app/core/models/episode.dart';
-import 'package:watch_app/core/playback/watch_history.dart';
-import 'package:watch_app/features/home/continue_opening.dart';
-import 'package:watch_app/features/player/episode_loading_card.dart';
-import 'package:watch_app/l10n/app_localizations.dart';
+import 'package:hutatsu/core/models/episode.dart';
+import 'package:hutatsu/core/playback/watch_history.dart';
+import 'package:hutatsu/features/home/continue_opening.dart';
+import 'package:hutatsu/features/player/episode_loading_card.dart';
+import 'package:hutatsu/l10n/app_localizations.dart';
 
 const _from = Rect.fromLTWH(16, 480, 190, 107);
 const _list = [

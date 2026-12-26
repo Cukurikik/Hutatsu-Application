@@ -9,7 +9,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter/foundation.dart';
 import 'package:hive_flutter/hive_flutter.dart';
 import 'package:path_provider/path_provider.dart';
-import 'package:watch_app/core/hive/safe_box.dart';
+import 'package:hutatsu/core/hive/safe_box.dart';
 
 import '../di/injector.dart';
 import '../logging/app_logger.dart';
@@ -31,13 +31,13 @@ import 'local_files_ios.dart';
 /// once every page is on disk, so a run that dies can't leave a half chapter
 /// reading as complete. Publishing puts it where the "Saving to" line on the
 /// Downloads screen says it goes:
-///   `Zangetsu/<Show>/<Chapter>.cbz` (manga — a zip of the pages)
-///   `Zangetsu/<Show>/<Chapter>/text.html` (novel)
+///   `Hutatsu/<Show>/<Chapter>.cbz` (manga — a zip of the pages)
+///   `Hutatsu/<Show>/<Chapter>/text.html` (novel)
 ///
 /// Manga is packed into a `.cbz` rather than left as loose images for two
 /// reasons: the gallery scanner picks up loose pages and floods the user's
 /// photos with them, and any comic reader can open a cbz.
-/// under the shared Downloads folder, or without the `Zangetsu/` part under the
+/// under the shared Downloads folder, or without the `Hutatsu/` part under the
 /// folder or drive the user chose. From Android 10 the app can't write to
 /// shared storage directly, so files go in through the system and the resulting
 /// paths (or `content://` documents) are recorded on the chapter.
@@ -234,7 +234,7 @@ class ChapterDownloadStore {
     try {
       if (isUriPath(path)) {
         return await const MethodChannel(
-              'com.spyou.watch_app/device',
+              'com.hutatsu.app/device',
             ).invokeMethod<bool>('documentExists', {'uri': path}) ==
             false;
       }
@@ -384,7 +384,7 @@ class ChapterDownloadStore {
       ..sort((a, b) => a.path.compareTo(b.path));
     if (files.isEmpty) return d;
 
-    final show = 'Zangetsu/${safeName(d.showTitle)}';
+    final show = 'Hutatsu/${safeName(d.showTitle)}';
     final chapter = safeName(d.chapterTitle);
     // Manga leaves as one archive; a novel is a single html file already.
     final packed = d.mode == ContentMode.novel
@@ -509,7 +509,7 @@ class ChapterDownloadStore {
     File file,
     String tree,
     List<String> folders,
-  ) => const MethodChannel('com.spyou.watch_app/device').invokeMethod<String>(
+  ) => const MethodChannel('com.hutatsu.app/device').invokeMethod<String>(
     'moveIntoTree',
     {
       'localPath': file.path,

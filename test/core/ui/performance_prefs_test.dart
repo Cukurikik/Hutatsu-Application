@@ -1,8 +1,8 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:watch_app/core/theme/app_theme.dart';
-import 'package:watch_app/core/ui/animation_prefs.dart';
-import 'package:watch_app/core/ui/performance_prefs.dart';
+import 'package:hutatsu/core/theme/app_theme.dart';
+import 'package:hutatsu/core/ui/animation_prefs.dart';
+import 'package:hutatsu/core/ui/performance_prefs.dart';
 
 void main() {
   tearDown(() => PerformancePrefs.enabled = false);

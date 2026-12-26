@@ -2,17 +2,17 @@ import 'dart:convert';
 
 import 'package:crypto/crypto.dart' as crypto;
 import 'package:hive/hive.dart';
-import 'package:watch_app/core/hive/safe_box.dart';
+import 'package:hutatsu/core/hive/safe_box.dart';
 
 /// Whether a stored download path is a SAF content:// URI (vs a plain file
 /// path). Used to route delete through UriUtils instead of dart:io File.
 bool isUriPath(String path) => path.startsWith('content://');
 
-/// [subDir], which starts with Zangetsu, inside a picked folder. Picking the
-/// Zangetsu folder itself doesn't put a second one in it.
+/// [subDir], which starts with Hutatsu, inside a picked folder. Picking the
+/// Hutatsu folder itself doesn't put a second one in it.
 String pathInFolder(String folder, String subDir) =>
-    folder.endsWith('/Zangetsu') && subDir.startsWith('Zangetsu/')
-    ? '$folder/${subDir.substring('Zangetsu/'.length)}'
+    folder.endsWith('/Hutatsu') && subDir.startsWith('Hutatsu/')
+    ? '$folder/${subDir.substring('Hutatsu/'.length)}'
     : '$folder/$subDir';
 
 /// What to tell the user their downloads are going to. Private storage has a
@@ -25,7 +25,7 @@ String downloadDestinationLabel({
 }) =>
     keepPrivate ? 'Private (app storage)' : (locationLabel ?? publicFallback);
 
-/// Persists the user's chosen download folder (a SAF tree URI). Null = the default Downloads/Zangetsu location.
+/// Persists the user's chosen download folder (a SAF tree URI). Null = the default Downloads/Hutatsu location.
 class DownloadPrefs {
   static const String boxName = 'download_prefs';
 

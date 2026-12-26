@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:watch_app/core/stats/activity_log.dart';
-import 'package:watch_app/core/stats/stats_model.dart';
+import 'package:hutatsu/core/stats/activity_log.dart';
+import 'package:hutatsu/core/stats/stats_model.dart';
 
 // Wednesday 2026-12-16.
 final _today = DateTime(2026, 12, 16, 20);

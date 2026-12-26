@@ -665,7 +665,7 @@ Future<bool> launchPhonePlayback({
   );
 }
 
-/// Drives [PhonePlayerActivity] over `zangetsu/phone_player`.
+/// Drives [PhonePlayerActivity] over `hutatsu/phone_player`.
 ///
 /// Resolution and persistence stay in Dart; the Activity is only a player.
 /// Only one player is on screen at a time, so plain statics hold the session.
@@ -691,7 +691,7 @@ class PhoneNativePlayer {
     return [ordinal, title].where((piece) => piece.isNotEmpty).join(' • ');
   }
 
-  static const _ch = MethodChannel('zangetsu/phone_player');
+  static const _ch = MethodChannel('hutatsu/phone_player');
   // Which engine the native screen uses: libmpv (the "mpv" choice) or ExoPlayer.
   static bool _mpvEngine = false;
 
@@ -1629,7 +1629,7 @@ class PhoneNativePlayer {
           entranceReady: frame.future,
           entranceAnimated: args?['morphed'] != true,
           video: AndroidView(
-            viewType: 'zangetsu/phone_player_dock',
+            viewType: 'hutatsu/phone_player_dock',
             creationParams: session,
             creationParamsCodec: const StandardMessageCodec(),
           ),

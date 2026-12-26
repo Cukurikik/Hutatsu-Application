@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:watch_app/core/download/local_videos.dart';
+import 'package:hutatsu/core/download/local_videos.dart';
 
 Map<String, Object?> _row(int id, String path, {int size = 10}) => {
   'uri': 'content://media/external/video/media/$id',
@@ -41,13 +41,13 @@ void main() {
   test('leaves out what is already in Episodes', () async {
     final folders = await _library(
       [
-        _row(1, '/storage/emulated/0/Download/Zangetsu/Show/1.mp4'),
+        _row(1, '/storage/emulated/0/Download/Hutatsu/Show/1.mp4'),
         _row(2, '/storage/emulated/0/Movies/Show/2.mp4'),
         _row(3, '/storage/1A2B-3C4D/Show/3.mp4'),
         _row(4, '/storage/emulated/0/Movies/Show/mine.mp4'),
       ],
       downloaded: [
-        '/storage/emulated/0/Download/Zangetsu/Show/1.mp4',
+        '/storage/emulated/0/Download/Hutatsu/Show/1.mp4',
         'content://com.android.externalstorage.documents/tree/'
             'primary%3AMovies/document/primary%3AMovies%2FShow%2F2.mp4',
         'content://com.android.externalstorage.documents/tree/'

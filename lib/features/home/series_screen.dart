@@ -18,7 +18,7 @@ import '../../l10n/l10n.dart';
 import '../detail/detail_screen.dart';
 import '../player/episode_player_route.dart';
 import '../player/player_screen.dart';
-import 'package:watch_app/core/ui/sized_cached_image.dart';
+import 'package:hutatsu/core/ui/sized_cached_image.dart';
 
 /// A grouped series: its members in hand order, each still a normal title
 /// you can open on its own Detail screen. Rename, reorder, remove a member,

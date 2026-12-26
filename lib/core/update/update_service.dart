@@ -1,5 +1,5 @@
 import 'dart:io';
-import 'package:watch_app/core/hive/safe_box.dart';
+import 'package:hutatsu/core/hive/safe_box.dart';
 
 import 'package:device_info_plus/device_info_plus.dart';
 import 'package:dio/dio.dart';
@@ -45,16 +45,16 @@ class UpdateInfo {
 /// the latest tag to the running build, downloads the matching APK and hands it
 /// to the Android package installer. The repo is public, so no token is needed.
 class UpdateService {
-  static const String _repo = 'Spyou/Zangetsu';
+  static const String _repo = 'Cukurikik/Hutatsu';
   // GitHub first, Codeberg as a backup if GitHub is unreachable. Both return
   // the same release JSON shape (Forgejo mirrors GitHub's API).
   static const List<String> _latestUrls = [
     'https://api.github.com/repos/$_repo/releases/latest',
-    'https://codeberg.org/api/v1/repos/VIP-Potato/Zangetsu/releases/latest',
+    'https://codeberg.org/api/v1/repos/VIP-Potato/Hutatsu/releases/latest',
   ];
   static const List<String> _releasesUrls = [
     'https://api.github.com/repos/$_repo/releases?per_page=10',
-    'https://codeberg.org/api/v1/repos/VIP-Potato/Zangetsu/releases?limit=10',
+    'https://codeberg.org/api/v1/repos/VIP-Potato/Hutatsu/releases?limit=10',
   ];
   static const String _boxName = 'updates';
   static const String _skipKey = 'skippedVersion';
@@ -171,7 +171,7 @@ class UpdateService {
     void Function(double progress)? onProgress,
   }) async {
     final dir = await getTemporaryDirectory();
-    final path = '${dir.path}/zangetsu-update.apk';
+    final path = '${dir.path}/hutatsu-update.apk';
     final file = File(path);
     if (await file.exists()) await file.delete(); // drop any stale partial
     await _dio.download(

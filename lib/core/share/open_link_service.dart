@@ -19,8 +19,8 @@ import 'local_video_link.dart';
 import 'pair_link.dart';
 import 'share_link.dart';
 
-/// Listens for incoming share links (`zangetsu://open?…`) and pairing links
-/// (`zangetsu://pair?…` or `https://zangetsu.online/pair/?…`) and opens the
+/// Listens for incoming share links (`hutatsu://open?…`) and pairing links
+/// (`hutatsu://pair?…` or `https://hutatsu.online/pair/?…`) and opens the
 /// matching screen. Tracker OAuth listeners share the same [AppLinks] stream
 /// and ignore anything they don't own.
 class OpenLinkService {
@@ -51,18 +51,18 @@ class OpenLinkService {
   }
 
   void _route(Uri uri) {
-    if (uri.scheme == 'zangetsu-remote' && uri.host == 'remote') {
+    if (uri.scheme == 'hutatsu-remote' && uri.host == 'remote') {
       _openRemote(uri);
       return;
     }
     // A local video handed over from a file manager / Downloads ("Open with").
-    // Checked first because it's the one case that can't be a zangetsu:// or
+    // Checked first because it's the one case that can't be a hutatsu:// or
     // https:// link, so it can never shadow the handlers below.
     if (LocalVideoLink.matches(uri)) {
       _openLocalVideo(uri);
       return;
     }
-    // zangetsu://pair?code=… (TV QR) or HTTPS /pair/?code=… (web share /
+    // hutatsu://pair?code=… (TV QR) or HTTPS /pair/?code=… (web share /
     // landing page). Same payload either way.
     final pair = PairLink.parse(uri);
     if (pair != null) {
@@ -82,7 +82,7 @@ class OpenLinkService {
     _open(item);
   }
 
-  /// Handles a `zangetsu-remote://remote…` pairing link (the TV's QR code):
+  /// Handles a `hutatsu-remote://remote…` pairing link (the TV's QR code):
   /// opens the companion screen and pairs [RemoteSession] with it. Retries
   /// every 250 ms (up to ~7.5 s) while the root Navigator is not built yet.
   void _openRemote(Uri uri, [int attempt = 0]) {

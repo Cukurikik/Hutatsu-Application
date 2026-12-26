@@ -76,7 +76,7 @@ class DownloadInfoWriter {
 
   static bool _survivesUninstall(String path) =>
       path.startsWith('content://') ||
-      (path.contains('/Zangetsu/') &&
+      (path.contains('/Hutatsu/') &&
           !path.startsWith('/data/') &&
           !path.contains('/Containers/Data/') && // the app's own, on iPhone
           !path.contains('/Android/data/'));
@@ -209,7 +209,7 @@ class DownloadInfoWriter {
 
   // ── Device ────────────────────────────────────────────────────────────────
 
-  static const _device = MethodChannel('com.spyou.watch_app/device');
+  static const _device = MethodChannel('com.hutatsu.app/device');
 
   static Future<bool> _deviceExists(String path) async {
     if (!isUriPath(path)) return File(path).exists();
@@ -254,11 +254,11 @@ class DownloadInfoWriter {
     if (!isUriPath(mediaPath)) {
       // The media itself can be anywhere on old Android, but only the shared
       // Downloads folder is writable for us now.
-      if (!mediaPath.contains('/Zangetsu/$show/')) return false;
+      if (!mediaPath.contains('/Hutatsu/$show/')) return false;
       final saved = await FileDownloader().moveFileToSharedStorage(
         staged.path,
         SharedStorage.downloads,
-        directory: 'Zangetsu/$show/${DownloadInfo.folder}',
+        directory: 'Hutatsu/$show/${DownloadInfo.folder}',
         mimeType: mime,
       );
       return saved != null;

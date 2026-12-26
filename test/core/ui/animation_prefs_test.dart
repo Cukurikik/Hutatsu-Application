@@ -3,8 +3,8 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hive/hive.dart';
-import 'package:watch_app/features/settings/settings_scaffold.dart';
-import 'package:watch_app/core/ui/animation_prefs.dart';
+import 'package:hutatsu/features/settings/settings_scaffold.dart';
+import 'package:hutatsu/core/ui/animation_prefs.dart';
 
 void main() {
   test(

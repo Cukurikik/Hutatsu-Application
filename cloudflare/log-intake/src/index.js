@@ -1,5 +1,5 @@
 /**
- * Zangetsu log intake.
+ * Hutatsu log intake.
  *
  * The app posts a gzipped diagnostic log here when someone taps "Send report".
  * The Worker attaches it to a Discord message — so the report can be read by
@@ -32,8 +32,8 @@ const BUILD = 'ctx-11';
 const JWKS_URLS = new Map([
   ['https://eogwzrlfoercfwcfwlmv.supabase.co/auth/v1',
     'https://eogwzrlfoercfwcfwlmv.supabase.co/auth/v1/.well-known/jwks.json'],
-  ['https://sb.zangetsu.online/auth/v1',
-    'https://sb.zangetsu.online/auth/v1/.well-known/jwks.json'],
+  ['https://sb.hutatsu.online/auth/v1',
+    'https://sb.hutatsu.online/auth/v1/.well-known/jwks.json'],
 ]);
 const cachedJwks = new Map();
 const AVATAR_MAX_BYTES = 1024 * 1024;
@@ -532,7 +532,7 @@ async function notify(
   payload.append(
     'payload_json',
     JSON.stringify({
-      username: 'Zangetsu logs',
+      username: 'Hutatsu logs',
       // The note is user-supplied — never let a report ping the channel.
       allowed_mentions: { parse: [] },
       content: lines.join('\n'),

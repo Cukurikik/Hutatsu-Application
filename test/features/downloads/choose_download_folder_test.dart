@@ -6,21 +6,21 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:get_it/get_it.dart';
 import 'package:hive/hive.dart';
-import 'package:watch_app/core/app_mode.dart';
-import 'package:watch_app/core/download/chapter_download.dart';
-import 'package:watch_app/core/download/chapter_download_store.dart';
-import 'package:watch_app/core/download/chapter_downloader.dart';
-import 'package:watch_app/core/download/download_folder_importer.dart';
-import 'package:watch_app/core/download/download_manager.dart';
-import 'package:watch_app/core/download/download_prefs.dart';
-import 'package:watch_app/core/download/download_record.dart';
-import 'package:watch_app/core/playback/resume_store.dart';
-import 'package:watch_app/core/reading/read_store.dart';
-import 'package:watch_app/core/repository/catalogue_repository.dart';
-import 'package:watch_app/features/downloads/choose_download_folder.dart';
-import 'package:watch_app/features/downloads/downloads_screen.dart';
-import 'package:watch_app/features/settings/download_location_screen.dart';
-import 'package:watch_app/l10n/l10n.dart';
+import 'package:hutatsu/core/app_mode.dart';
+import 'package:hutatsu/core/download/chapter_download.dart';
+import 'package:hutatsu/core/download/chapter_download_store.dart';
+import 'package:hutatsu/core/download/chapter_downloader.dart';
+import 'package:hutatsu/core/download/download_folder_importer.dart';
+import 'package:hutatsu/core/download/download_manager.dart';
+import 'package:hutatsu/core/download/download_prefs.dart';
+import 'package:hutatsu/core/download/download_record.dart';
+import 'package:hutatsu/core/playback/resume_store.dart';
+import 'package:hutatsu/core/reading/read_store.dart';
+import 'package:hutatsu/core/repository/catalogue_repository.dart';
+import 'package:hutatsu/features/downloads/choose_download_folder.dart';
+import 'package:hutatsu/features/downloads/downloads_screen.dart';
+import 'package:hutatsu/features/settings/download_location_screen.dart';
+import 'package:hutatsu/l10n/l10n.dart';
 
 class _Repo extends Fake implements CatalogueRepository {}
 
@@ -78,7 +78,7 @@ DownloadRecord _record(
 
 const _folder =
     'content://com.android.externalstorage.documents/tree/'
-    'primary%3ADownload%2FZangetsu';
+    'primary%3ADownload%2FHutatsu';
 
 void main() {
   late Directory directory;
@@ -174,7 +174,7 @@ void main() {
     await open(tester, const DownloadsScreen(showBack: false));
     await choose(tester);
     expect(
-      find.text('No Zangetsu downloads found in this folder'),
+      find.text('No Hutatsu downloads found in this folder'),
       findsOneWidget,
     );
     await settleToast(tester);
@@ -207,7 +207,7 @@ void main() {
     await tester.pumpWidget(const SizedBox());
     await open(tester, const DownloadLocationScreen());
     expect(
-      find.textContaining('Uninstalling Zangetsu deletes downloads'),
+      find.textContaining('Uninstalling Hutatsu deletes downloads'),
       findsOneWidget,
     );
   });
@@ -220,7 +220,7 @@ void main() {
       await open(tester, const DownloadLocationScreen());
       expect(find.text('Inside the app'), findsOneWidget);
       expect(
-        find.textContaining('Uninstalling Zangetsu deletes downloads'),
+        find.textContaining('Uninstalling Hutatsu deletes downloads'),
         findsOneWidget,
       );
 

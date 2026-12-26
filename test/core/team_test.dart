@@ -1,10 +1,10 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:watch_app/core/ui/team_section.dart';
+import 'package:hutatsu/core/ui/team_section.dart';
 
 void main() {
   test('parseCommunity drops core team, ghost + bots, tags Contributor', () {
     final json = [
-      {'login': 'Spyou', 'html_url': 'h1', 'type': 'User'},
+      {'login': 'Cukurikik', 'html_url': 'h1', 'type': 'User'},
       {'login': 'Ombryal', 'html_url': 'ho', 'type': 'User'},
       {'login': 'chatgptkrylor', 'html_url': 'h2', 'type': 'User'},
       {'login': 'dependabot[bot]', 'html_url': 'h3', 'type': 'Bot'},
@@ -21,17 +21,17 @@ void main() {
 
   test('parseCommunity is empty when only the core team has contributed', () {
     final json = [
-      {'login': 'Spyou', 'type': 'User'},
+      {'login': 'Cukurikik', 'type': 'User'},
       {'login': 'Ombryal', 'type': 'User'},
       {'login': 'chatgptkrylor', 'type': 'User'},
     ];
     expect(parseCommunity(json), isEmpty);
   });
 
-  test('the core team lists Spyou, NeighborhoodNerd and Ombryal (dual role)',
+  test('the core team lists Cukurikik, NeighborhoodNerd and Ombryal (dual role)',
       () {
     expect(kCoreTeam.map((m) => m.name), [
-      'Spyou',
+      'Cukurikik',
       'NeighborhoodNerd',
       'Ombryal',
     ]);

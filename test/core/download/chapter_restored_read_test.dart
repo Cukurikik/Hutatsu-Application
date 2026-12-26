@@ -4,11 +4,11 @@ import 'dart:io';
 import 'package:archive/archive.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hive/hive.dart';
-import 'package:watch_app/core/download/cbz_image.dart';
-import 'package:watch_app/core/download/chapter_download.dart';
-import 'package:watch_app/core/download/chapter_download_store.dart';
-import 'package:watch_app/core/download/document_cache.dart';
-import 'package:watch_app/core/mode/content_mode.dart';
+import 'package:hutatsu/core/download/cbz_image.dart';
+import 'package:hutatsu/core/download/chapter_download.dart';
+import 'package:hutatsu/core/download/chapter_download_store.dart';
+import 'package:hutatsu/core/download/document_cache.dart';
+import 'package:hutatsu/core/mode/content_mode.dart';
 
 String _uri(String path) =>
     'content://docs/tree/t/document/${Uri.encodeComponent('primary:$path')}';

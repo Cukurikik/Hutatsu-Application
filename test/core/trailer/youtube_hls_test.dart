@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:watch_app/core/trailer/youtube_hls.dart';
+import 'package:hutatsu/core/trailer/youtube_hls.dart';
 
 const _master = '''
 #EXTM3U

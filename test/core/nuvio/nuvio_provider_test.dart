@@ -2,12 +2,12 @@ import 'dart:async';
 
 import 'package:dio/dio.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:watch_app/core/models/episode.dart';
-import 'package:watch_app/core/models/video_source.dart';
-import 'package:watch_app/core/nuvio/nuvio_manager.dart';
-import 'package:watch_app/core/nuvio/nuvio_models.dart';
-import 'package:watch_app/core/nuvio/nuvio_provider.dart';
-import 'package:watch_app/core/nuvio/nuvio_runtime.dart';
+import 'package:hutatsu/core/models/episode.dart';
+import 'package:hutatsu/core/models/video_source.dart';
+import 'package:hutatsu/core/nuvio/nuvio_manager.dart';
+import 'package:hutatsu/core/nuvio/nuvio_models.dart';
+import 'package:hutatsu/core/nuvio/nuvio_provider.dart';
+import 'package:hutatsu/core/nuvio/nuvio_runtime.dart';
 
 const stream = NuvioStream(url: 'https://video.test/one.m3u8', title: 'Link');
 const other = NuvioStream(url: 'https://video.test/two.mp4', title: 'Other');

@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:liquid_glass_widgets/liquid_glass_widgets.dart';
-import 'package:watch_app/core/theme/app_colors.dart';
-import 'package:watch_app/core/ui/floating_glass_header.dart';
-import 'package:watch_app/core/ui/glass_prefs.dart';
-import 'package:watch_app/core/ui/settings_widgets.dart';
+import 'package:hutatsu/core/theme/app_colors.dart';
+import 'package:hutatsu/core/ui/floating_glass_header.dart';
+import 'package:hutatsu/core/ui/glass_prefs.dart';
+import 'package:hutatsu/core/ui/settings_widgets.dart';
 
 void main() {
   testWidgets(

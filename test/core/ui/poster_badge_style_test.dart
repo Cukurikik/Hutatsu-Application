@@ -4,10 +4,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:get_it/get_it.dart';
 import 'package:hive/hive.dart';
-import 'package:watch_app/core/playback/playback_prefs.dart';
-import 'package:watch_app/core/theme/app_colors.dart';
-import 'package:watch_app/core/ui/continue_card.dart';
-import 'package:watch_app/core/ui/poster_card.dart';
+import 'package:hutatsu/core/playback/playback_prefs.dart';
+import 'package:hutatsu/core/theme/app_colors.dart';
+import 'package:hutatsu/core/ui/continue_card.dart';
+import 'package:hutatsu/core/ui/poster_card.dart';
 
 Widget _poster({bool showTopBadges = true}) => MaterialApp(
   home: Scaffold(

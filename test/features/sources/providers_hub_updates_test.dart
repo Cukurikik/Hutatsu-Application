@@ -4,17 +4,17 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:get_it/get_it.dart';
-import 'package:watch_app/core/app_mode.dart';
-import 'package:watch_app/core/mangayomi/mangayomi_manager.dart';
-import 'package:watch_app/core/mihon/mihon_manager.dart';
-import 'package:watch_app/core/provider/cloudstream_provider.dart';
-import 'package:watch_app/core/provider/provider_manager.dart';
-import 'package:watch_app/core/provider/provider_registry.dart';
-import 'package:watch_app/core/provider/provider_repo_registry.dart';
-import 'package:watch_app/core/ui/global_messenger.dart';
-import 'package:watch_app/features/sources/provider_updates.dart';
-import 'package:watch_app/features/sources/providers_hub_screen.dart';
-import 'package:zangetsu_source_bridge/zangetsu_source_bridge.dart';
+import 'package:hutatsu/core/app_mode.dart';
+import 'package:hutatsu/core/mangayomi/mangayomi_manager.dart';
+import 'package:hutatsu/core/mihon/mihon_manager.dart';
+import 'package:hutatsu/core/provider/cloudstream_provider.dart';
+import 'package:hutatsu/core/provider/provider_manager.dart';
+import 'package:hutatsu/core/provider/provider_registry.dart';
+import 'package:hutatsu/core/provider/provider_repo_registry.dart';
+import 'package:hutatsu/core/ui/global_messenger.dart';
+import 'package:hutatsu/features/sources/provider_updates.dart';
+import 'package:hutatsu/features/sources/providers_hub_screen.dart';
+import 'package:hutatsu_source_bridge/hutatsu_source_bridge.dart';
 
 const _repo = 'https://r.test/index.json';
 

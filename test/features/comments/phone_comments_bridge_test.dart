@@ -1,7 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:watch_app/features/comments/comments_cubit.dart';
-import 'package:watch_app/features/comments/comments_models.dart';
-import 'package:watch_app/features/comments/phone_comments_bridge.dart';
+import 'package:hutatsu/features/comments/comments_cubit.dart';
+import 'package:hutatsu/features/comments/comments_models.dart';
+import 'package:hutatsu/features/comments/phone_comments_bridge.dart';
 
 import 'comments_cubit_test.dart' show FakeApi, make;
 

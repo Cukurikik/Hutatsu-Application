@@ -2,7 +2,7 @@ import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 
-import 'package:watch_app/core/hive/safe_box.dart';
+import 'package:hutatsu/core/hive/safe_box.dart';
 import 'package:background_downloader/background_downloader.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/foundation.dart';
@@ -66,7 +66,7 @@ class DownloadManager extends ChangeNotifier {
   final Map<String, ({int bytes, double speed})> liveStats = {};
 
   static const String boxName = 'downloads';
-  static const String _sharedDir = 'Zangetsu';
+  static const String _sharedDir = 'Hutatsu';
 
   /// When a source clearly supplies both cuts, keep only the selected one.
   /// Single-cut and unlabelled lists stay untouched; language tracks on a
@@ -237,7 +237,7 @@ class DownloadManager extends ChangeNotifier {
       error: const TaskNotification('Download failed', '{filename}'),
       progressBar: true,
       groupNotificationId: Platform.isAndroid
-          ? 'zangetsu-direct-downloads'
+          ? 'hutatsu-direct-downloads'
           : '',
     );
     _sub = dl.updates.listen(_onUpdate);
@@ -1094,7 +1094,7 @@ class DownloadManager extends ChangeNotifier {
 
   /// Native TS→MP4 remux channel (Android only). See MainActivity + TsRemuxer.
   static const MethodChannel _downloadChannel = MethodChannel(
-    'zangetsu/download',
+    'hutatsu/download',
   );
 
   /// Remux the concatenated-TS file at [input] into a real MP4 at [output] via
@@ -1736,7 +1736,7 @@ class DownloadManager extends ChangeNotifier {
     }
     // Delete the actual media file on disk. Two cases:
     //  • SAF custom folder → a content:// URI, removed via UriUtils.
-    //  • Default download (public Download/Zangetsu) → a plain file path the
+    //  • Default download (public Download/Hutatsu) → a plain file path the
     //    app owns. Previously ONLY the content:// case was handled, so default
     //    downloads left the file on disk (the "still in the folder" bug). Delete
     //    it directly; if scoped storage blocks the raw delete, fall back to the
@@ -1766,7 +1766,7 @@ class DownloadManager extends ChangeNotifier {
   }
 
   static const MethodChannel _deviceChannel = MethodChannel(
-    'com.spyou.watch_app/device',
+    'com.hutatsu.app/device',
   );
 
   /// Does a SAF `content://` download still exist? Checked natively via
@@ -2141,7 +2141,7 @@ class DownloadManager extends ChangeNotifier {
 
   /// Delete a downloaded media file. Two cases:
   ///  • SAF custom folder → a content:// URI, removed via UriUtils.
-  ///  • Default download (public Download/Zangetsu) → a plain file path the
+  ///  • Default download (public Download/Hutatsu) → a plain file path the
   ///    app owns. Previously ONLY the content:// case was handled, so default
   ///    downloads left the file on disk (the "still in the folder" bug). Delete
   ///    it directly; if scoped storage blocks the raw delete, fall back to the
@@ -2225,7 +2225,7 @@ class DownloadManager extends ChangeNotifier {
     }
   }
 
-  static const _iosActivity = MethodChannel('zangetsu/download_activity');
+  static const _iosActivity = MethodChannel('hutatsu/download_activity');
   final _iosActivityAt = <String, int>{};
 
   Future<void> _observeIosActivity(DownloadRecord rec) async {

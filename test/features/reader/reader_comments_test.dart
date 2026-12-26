@@ -1,14 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:watch_app/core/di/injector.dart';
-import 'package:watch_app/core/profiles/viewer_profile.dart';
-import 'package:watch_app/core/supabase/auth_user.dart';
-import 'package:watch_app/features/auth/auth_cubit.dart';
-import 'package:watch_app/features/comments/comments_api.dart';
-import 'package:watch_app/features/comments/comments_cubit.dart';
-import 'package:watch_app/features/comments/comments_models.dart';
-import 'package:watch_app/features/reader/reader_comments.dart';
+import 'package:hutatsu/core/di/injector.dart';
+import 'package:hutatsu/core/profiles/viewer_profile.dart';
+import 'package:hutatsu/core/supabase/auth_user.dart';
+import 'package:hutatsu/features/auth/auth_cubit.dart';
+import 'package:hutatsu/features/comments/comments_api.dart';
+import 'package:hutatsu/features/comments/comments_cubit.dart';
+import 'package:hutatsu/features/comments/comments_models.dart';
+import 'package:hutatsu/features/reader/reader_comments.dart';
 
 import '../comments/comments_cubit_test.dart' show FakeApi, make;
 

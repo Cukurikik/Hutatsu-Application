@@ -588,7 +588,7 @@ class _ModerationPageState extends State<_ModerationPage>
                     child: Text(t.$2),
                   ),
                 ),
-              if (widget.staff) const Tab(text: 'Zangetsu Staff'),
+              if (widget.staff) const Tab(text: 'Hutatsu Staff'),
             ],
           ),
           Expanded(

@@ -1,9 +1,9 @@
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:watch_app/core/mangayomi/mangayomi_manager.dart';
-import 'package:watch_app/core/mangayomi/mangayomi_provider.dart';
-import 'package:zangetsu_source_bridge/zangetsu_source_bridge.dart';
+import 'package:hutatsu/core/mangayomi/mangayomi_manager.dart';
+import 'package:hutatsu/core/mangayomi/mangayomi_provider.dart';
+import 'package:hutatsu_source_bridge/hutatsu_source_bridge.dart';
 
 class _FakeManager extends MangayomiManager {
   _FakeManager(this.worker)

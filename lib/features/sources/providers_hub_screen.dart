@@ -27,9 +27,9 @@ import 'mangayomi_sources_screen.dart';
 import 'mihon_sources_screen.dart';
 import 'nuvio_sources_screen.dart';
 import 'provider_updates.dart';
-import 'zangetsu_sources_screen.dart';
+import 'hutatsu_sources_screen.dart';
 import '../../l10n/l10n.dart';
-import 'package:watch_app/features/settings/settings_route.dart';
+import 'package:hutatsu/features/settings/settings_route.dart';
 
 // CloudStream/Aniyomi don't have a dedicated brand color in AppColors, so we
 // keep small local tints here — same "@ ~15%" recipe as AppColors.accentSoft.
@@ -79,7 +79,7 @@ class _HubPhoneView extends StatelessWidget {
   final void Function(Widget screen) open;
 
   // Recounts when something is installed, enabled or updated while the page is
-  // open. The Zangetsu registry can't be listened to, but only its own screen
+  // open. The Hutatsu registry can't be listened to, but only its own screen
   // and Update all change it, and both rebuild this.
   @override
   Widget build(BuildContext context) => ListenableBuilder(
@@ -156,11 +156,11 @@ class _HubPhoneView extends StatelessWidget {
         l10n.modeStreaming,
         [
           row(
-            l10n.zangetsu,
-            'zangetsu',
-            const ZangetsuSourcesScreen(),
+            l10n.hutatsu,
+            'hutatsu',
+            const HutatsuSourcesScreen(),
             sources: sl<ProviderRegistry>().getAll().length,
-            provider: SourceProvider.zangetsu,
+            provider: SourceProvider.hutatsu,
           ),
           if (android) ...[
             row(
@@ -452,7 +452,7 @@ class _HubTvViewState extends State<_HubTvView> {
   }
 
   Widget _body(BuildContext context, MangayomiManager? mangayomi) {
-    final zangetsuCount = sl<ProviderRegistry>().getAll().length;
+    final hutatsuCount = sl<ProviderRegistry>().getAll().length;
     final showCs = Platform.isAndroid;
     final showAniyomi = Platform.isAndroid;
     final mangayomiCount = mangayomi?.installed.length ?? 0;
@@ -561,10 +561,10 @@ class _HubTvViewState extends State<_HubTvView> {
                       ),
                     row(
                       icon: Icons.dns_rounded,
-                      title: context.l10n.zangetsuProviders,
-                      subtitle: '$zangetsuCount installed',
+                      title: context.l10n.hutatsuProviders,
+                      subtitle: '$hutatsuCount installed',
                       tint: AppColors.accent,
-                      onTap: () => _open(const ZangetsuSourcesScreen()),
+                      onTap: () => _open(const HutatsuSourcesScreen()),
                     ),
                     if (sl.isRegistered<NuvioManager>())
                       row(

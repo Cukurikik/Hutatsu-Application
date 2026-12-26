@@ -6,7 +6,7 @@ import 'package:dio/dio.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
-import 'package:watch_app/core/network/source_proxy.dart';
+import 'package:hutatsu/core/network/source_proxy.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();

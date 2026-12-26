@@ -3,11 +3,11 @@ import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:get_it/get_it.dart';
 import 'package:hive/hive.dart';
-import 'package:watch_app/core/download/download_prefs.dart';
-import 'package:watch_app/core/download/local_videos.dart';
-import 'package:watch_app/core/playback/resume_store.dart';
-import 'package:watch_app/core/share/local_video_link.dart';
-import 'package:watch_app/features/downloads/local_videos_tab.dart';
+import 'package:hutatsu/core/download/download_prefs.dart';
+import 'package:hutatsu/core/download/local_videos.dart';
+import 'package:hutatsu/core/playback/resume_store.dart';
+import 'package:hutatsu/core/share/local_video_link.dart';
+import 'package:hutatsu/features/downloads/local_videos_tab.dart';
 
 void main() {
   late LocalVideoAccess access;
@@ -130,7 +130,7 @@ void main() {
     final calls = <Map>[];
     TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
         .setMockMethodCallHandler(
-          const MethodChannel('com.spyou.watch_app/device'),
+          const MethodChannel('com.hutatsu.app/device'),
           (call) async {
             if (call.method != 'deleteVideos') return null;
             calls.add(call.arguments as Map);

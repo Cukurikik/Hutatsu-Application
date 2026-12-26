@@ -7,17 +7,17 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:get_it/get_it.dart';
 import 'package:hive/hive.dart';
-import 'package:watch_app/core/models/home_section.dart';
-import 'package:watch_app/core/models/media_item.dart';
-import 'package:watch_app/core/models/provider_info.dart';
-import 'package:watch_app/core/playback/playback_prefs.dart';
-import 'package:watch_app/core/tv/tv_poster_tile.dart';
-import 'package:watch_app/core/ui/continue_card.dart';
-import 'package:watch_app/core/ui/poster_card.dart';
-import 'package:watch_app/core/ui/poster_palette.dart';
-import 'package:watch_app/core/ui/settings_widgets.dart';
-import 'package:watch_app/features/home/home_screen_tv.dart';
-import 'package:watch_app/features/settings/poster_card_settings_screen.dart';
+import 'package:hutatsu/core/models/home_section.dart';
+import 'package:hutatsu/core/models/media_item.dart';
+import 'package:hutatsu/core/models/provider_info.dart';
+import 'package:hutatsu/core/playback/playback_prefs.dart';
+import 'package:hutatsu/core/tv/tv_poster_tile.dart';
+import 'package:hutatsu/core/ui/continue_card.dart';
+import 'package:hutatsu/core/ui/poster_card.dart';
+import 'package:hutatsu/core/ui/poster_palette.dart';
+import 'package:hutatsu/core/ui/settings_widgets.dart';
+import 'package:hutatsu/features/home/home_screen_tv.dart';
+import 'package:hutatsu/features/settings/poster_card_settings_screen.dart';
 
 Finder get _artImage => find.descendant(
   of: find.byType(ClipRSuperellipse),

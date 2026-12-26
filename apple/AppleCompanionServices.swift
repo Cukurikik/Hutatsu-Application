@@ -10,14 +10,14 @@ import ActivityKit
 
 /// Shared by iOS and tvOS. Transport/authentication live in Dart; this bridge
 /// owns Keychain, Bonjour and (on iPhone/iPad) camera presentation.
-/// Dart talks to it over the `zangetsu/apple_companion` method channel; every
+/// Dart talks to it over the `hutatsu/apple_companion` method channel; every
 /// call is handled on the main thread and answers exactly once.
 final class AppleCompanionServices: NSObject, NetServiceBrowserDelegate, NetServiceDelegate {
     /// Keeps the registered bridge alive; the channel handler alone does not own it.
     private static var retained: AppleCompanionServices?
     /// Active Bonjour browser while a phone-side `discover` call is running.
     private var browser: NetServiceBrowser?
-    /// The TV's advertised `_zangetsu-remote._tcp` service, if published.
+    /// The TV's advertised `_hutatsu-remote._tcp` service, if published.
     private var published: NetService?
     /// Services found during discovery, retained until their addresses resolve.
     private var services: [NetService] = []
@@ -38,13 +38,13 @@ final class AppleCompanionServices: NSObject, NetServiceBrowserDelegate, NetServ
                          player: ((String, [String: Any], @escaping FlutterResult) -> Void)? = nil) {
         let service = AppleCompanionServices(presenter: presenter, player: player)
         retained = service
-        let channel = FlutterMethodChannel(name: "zangetsu/apple_companion", binaryMessenger: messenger)
+        let channel = FlutterMethodChannel(name: "hutatsu/apple_companion", binaryMessenger: messenger)
         channel.setMethodCallHandler { [service] call, result in service.handle(call, result) }
     }
     /// Keychain lookup for the single saved pairing record (device-only, not synced).
     private var keyQuery: [String: Any] {
         [kSecClass as String: kSecClassGenericPassword,
-         kSecAttrService as String: "zangetsu.companion", kSecAttrAccount as String: "pairing"]
+         kSecAttrService as String: "hutatsu.companion", kSecAttrAccount as String: "pairing"]
     }
     /// Dispatches Keychain, discovery, scanning and optional activity/player platform operations.
     /// Methods: `remoteSnapshot` (iOS Live Activity), `readStore`/`writeStore` (pairing JSON),
@@ -63,12 +63,12 @@ final class AppleCompanionServices: NSObject, NetServiceBrowserDelegate, NetServ
                             await activity.end(nil, dismissalPolicy: .immediate)
                         }
                     } else if ActivityAuthorizationInfo().areActivitiesEnabled {
-                        let snapshot = RemoteActivityAttributes.ContentState(title: state["title"] as? String ?? "Zangetsu",
+                        let snapshot = RemoteActivityAttributes.ContentState(title: state["title"] as? String ?? "Hutatsu",
                             episode: state["episodeLabel"] as? String ?? "TV remote", playing: state["playing"] as? Bool == true)
                         let content = ActivityContent(state: snapshot, staleDate: Date().addingTimeInterval(120))
                         if let existing { await existing.update(content) }
                         else if UIApplication.shared.applicationState == .active {
-                            _ = try? Activity.request(attributes: RemoteActivityAttributes(name: "Zangetsu TV remote"), content: content, pushType: nil)
+                            _ = try? Activity.request(attributes: RemoteActivityAttributes(name: "Hutatsu TV remote"), content: content, pushType: nil)
                         }
                     }
                 }
@@ -98,14 +98,14 @@ final class AppleCompanionServices: NSObject, NetServiceBrowserDelegate, NetServ
             guard discoveryResult == nil else { result(FlutterError(code: "busy", message: "Already looking for TVs", details: nil)); return }
             discoveryResult = result; found = []; services = []
             browser = NetServiceBrowser(); browser?.delegate = self
-            browser?.searchForServices(ofType: "_zangetsu-remote._tcp.", inDomain: "local.")
+            browser?.searchForServices(ofType: "_hutatsu-remote._tcp.", inDomain: "local.")
             DispatchQueue.main.asyncAfter(deadline: .now() + 5) { [weak self] in self?.finishDiscovery() }
         case "publish":
             guard let args = call.arguments as? [String: Any], let port = args["port"] as? Int else {
                 result(FlutterError(code: "arguments", message: "Port required", details: nil)); return
             }
             published?.stop()
-            let service = NetService(domain: "local.", type: "_zangetsu-remote._tcp.", name: "Zangetsu Apple TV", port: Int32(port))
+            let service = NetService(domain: "local.", type: "_hutatsu-remote._tcp.", name: "Hutatsu Apple TV", port: Int32(port))
             if let id = args["deviceId"] as? String { service.setTXTRecord(NetService.data(fromTXTRecord: ["deviceId": Data(id.utf8)])) }
             published = service; service.publish(); result(nil)
         case "unpublish": published?.stop(); published = nil; result(nil)
@@ -118,7 +118,7 @@ final class AppleCompanionServices: NSObject, NetServiceBrowserDelegate, NetServ
                 DispatchQueue.main.async {
                     guard allowed else { result(FlutterError(code: "camera", message: "Allow camera access in Settings to scan the TV QR.", details: nil)); return }
                     let vc = self?.presenter ?? UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }.flatMap(\.windows).first(where: \.isKeyWindow)?.rootViewController
-                    guard var host = vc else { result(FlutterError(code: "camera", message: "Open Zangetsu to scan", details: nil)); return }
+                    guard var host = vc else { result(FlutterError(code: "camera", message: "Open Hutatsu to scan", details: nil)); return }
                     while let next = host.presentedViewController { host = next }
                     host.present(CompanionQRScanner(result: result), animated: true)
                 }
@@ -147,7 +147,7 @@ final class AppleCompanionServices: NSObject, NetServiceBrowserDelegate, NetServ
         discoveryResult = nil
         browser.stop(); self.browser = nil
         services.forEach { $0.stop() }; services = []
-        done(FlutterError(code: "localNetwork", message: "Allow Local Network for Zangetsu in iPhone Settings > Privacy & Security > Local Network, then try again.", details: nil))
+        done(FlutterError(code: "localNetwork", message: "Allow Local Network for Hutatsu in iPhone Settings > Privacy & Security > Local Network, then try again.", details: nil))
     }
     /// Extracts reachable IPv4 endpoints and advertised receiver identity from Bonjour.
     func netServiceDidResolveAddress(_ sender: NetService) {
@@ -176,7 +176,7 @@ final class AppleCompanionServices: NSObject, NetServiceBrowserDelegate, NetServ
 private final class CompanionQRScanner: UIViewController, AVCaptureMetadataOutputObjectsDelegate, UIAdaptivePresentationControllerDelegate {
     private let session = AVCaptureSession()
     /// Serial queue for blocking capture-session setup and start/stop calls.
-    private let queue = DispatchQueue(label: "zangetsu.qr.camera")
+    private let queue = DispatchQueue(label: "hutatsu.qr.camera")
     /// Pending `scanPairing` result; cleared once answered so it fires only once.
     private var result: FlutterResult?
     private var preview: AVCaptureVideoPreviewLayer?
@@ -220,7 +220,7 @@ private final class CompanionQRScanner: UIViewController, AVCaptureMetadataOutpu
     /// Accepts only the companion remote QR scheme; unrelated codes leave scanning active.
     func metadataOutput(_ output: AVCaptureMetadataOutput, didOutput objects: [AVMetadataObject], from connection: AVCaptureConnection) {
         guard let raw = (objects.first as? AVMetadataMachineReadableCodeObject)?.stringValue,
-              let url = URL(string: raw), url.scheme == "zangetsu-remote", url.host == "remote" else { return }
+              let url = URL(string: raw), url.scheme == "hutatsu-remote", url.host == "remote" else { return }
         finish(raw)
     }
 }

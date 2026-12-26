@@ -1,7 +1,7 @@
 /// Single source of truth for the product name. Final rename = one
 /// find/replace on the token `WATCH_APP` across the repo, plus a bundle-id
 /// rename (`flutter pub run rename` or manual android/ios edits).
-const String kAppName = 'Zangetsu';
+const String kAppName = 'Hutatsu';
 
 /// Running app version shown in Settings/About. Populated from the real build
 /// (PackageInfo) at boot so it never goes stale; this literal is just the
@@ -17,7 +17,7 @@ String kAppBuild = '';
 
 /// Stable application id embedded in default provider-repo manifests and
 /// checked by the repo guard so a manga-only (Sozo) repo can't be added.
-const String kAppId = 'watch_app';
+const String kAppId = 'hutatsu';
 
 /// Manifest schema version this app speaks. Repos below this are rejected.
 const int kManifestSchemaVersion = 2;
@@ -37,18 +37,18 @@ const String kDiscordInviteUrl = 'https://discord.gg/hey6vz9kg6';
 /// Only the public URL lives here. The Discord webhook stays on the Worker:
 /// this app is open source and its APK is public, so anything put in the app
 /// can be read straight back out of it.
-const String kLogIntakeUrl = 'https://zangetsu-logs.log-intake.workers.dev';
+const String kLogIntakeUrl = 'https://hutatsu-logs.log-intake.workers.dev';
 
 /// Public R2 manifest for the rotating profile-picker backdrops. The manifest
 /// contains up to three image filenames stored beside it in this bucket.
 const String kProfilePickerArtworkManifestUrl =
-    'https://avatars.zangetsu.online/profile-picker/manifest.json';
+    'https://avatars.hutatsu.online/profile-picker/manifest.json';
 
 /// Developer announcements feed (a plain JSON file in the public app repo).
 /// The app READS this on launch to show in-app announcements — never writes.
 /// Edit + push that file to broadcast a message to every user.
 const String kAnnouncementsUrl =
-    'https://raw.githubusercontent.com/Spyou/Zangetsu/main/announcements.json';
+    'https://raw.githubusercontent.com/Cukurikik/Hutatsu/main/announcements.json';
 
 /// TMDB API key for movie/TV trailer lookups (TrailerService). Anime trailers
 /// use AniList and need no key. Supply via `--dart-define=TMDB_API_KEY=...`,

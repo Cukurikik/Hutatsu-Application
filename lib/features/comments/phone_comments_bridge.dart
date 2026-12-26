@@ -297,7 +297,7 @@ class PhoneCommentsBridge {
 }
 
 /// The Telegram bot people tap to verify. Set when the bot is created.
-const kCommentsTelegramBotName = 'ZangetsuVerifyBot';
+const kCommentsTelegramBotName = 'HutatsuVerifyBot';
 
 final _gifSearches = <String, (DateTime, List<Map<String, Object?>>)>{};
 

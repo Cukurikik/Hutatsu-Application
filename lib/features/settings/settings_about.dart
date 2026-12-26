@@ -13,10 +13,10 @@ class AboutSettingsScreen extends StatefulWidget {
 }
 
 class _AboutSettingsScreenState extends State<AboutSettingsScreen> {
-  static const String _websiteUrl = 'https://zangetsu.online';
+  static const String _websiteUrl = 'https://hutatsu.online';
   static const String _telegramUrl = 'https://t.me/+9mQlsdvDlo83Mjk1';
   static const String _discordUrl = kDiscordInviteUrl;
-  static const String _githubUrl = 'https://github.com/Spyou/Zangetsu';
+  static const String _githubUrl = 'https://github.com/Cukurikik/Hutatsu-Application';
 
   final UpdateService _updateService = UpdateService();
   bool _betaUpdates = false;
@@ -78,7 +78,7 @@ class _AboutSettingsScreenState extends State<AboutSettingsScreen> {
                 icon: Icons.language_rounded,
                 searchId: 'website',
                 title: context.l10n.website,
-                subtitle: 'zangetsu.online',
+                subtitle: 'hutatsu.online',
                 onTap: () => _open(_websiteUrl),
               ),
               SettingsTile(
@@ -250,7 +250,7 @@ class _DeveloperRow extends StatelessWidget {
         clipBehavior: Clip.antiAlias,
         child: InkWell(
           onTap: () async {
-            final uri = Uri.parse('https://github.com/spyou');
+            final uri = Uri.parse('https://github.com/cukurikik');
             if (!await launchUrl(uri, mode: LaunchMode.externalApplication)) {
               await launchUrl(uri, mode: LaunchMode.platformDefault);
             }
@@ -260,8 +260,8 @@ class _DeveloperRow extends StatelessWidget {
             child: Row(
               children: [
                 const TeamAvatar(
-                  url: 'https://github.com/spyou.png?size=200',
-                  name: 'Spyou',
+                  url: 'https://github.com/cukurikik.png?size=200',
+                  name: 'Cukurikik',
                   size: 46,
                 ),
                 const SizedBox(width: 14),
@@ -270,7 +270,7 @@ class _DeveloperRow extends StatelessWidget {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        'Spyou',
+                        'Cukurikik',
                         style: AppText.headline.copyWith(
                           color: mobile
                               ? scheme.onSurface

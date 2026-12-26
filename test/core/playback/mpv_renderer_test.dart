@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:watch_app/core/playback/mpv_renderer.dart';
+import 'package:hutatsu/core/playback/mpv_renderer.dart';
 
 String pick({
   String choice = 'auto',

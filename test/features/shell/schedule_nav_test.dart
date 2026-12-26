@@ -9,59 +9,59 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hive/hive.dart';
 import 'package:liquid_glass_widgets/liquid_glass_widgets.dart';
-import 'package:watch_app/core/ui/nav_prefs.dart';
-import 'package:watch_app/features/home/home_catalogue_prefs.dart';
-import 'package:watch_app/features/schedule/schedule_screen.dart';
-import 'package:watch_app/features/home/search_screen.dart';
-import 'package:watch_app/features/shell/mode_bar.dart';
-import 'package:watch_app/core/ui/dock_visibility.dart';
-import 'package:watch_app/core/ui/frosted_surface.dart';
-import 'package:watch_app/core/anilist/anilist_service.dart';
-import 'package:watch_app/core/announce/announcement.dart';
-import 'package:watch_app/core/announce/announcement_service.dart';
-import 'package:watch_app/core/app_mode.dart';
-import 'package:watch_app/core/di/injector.dart';
-import 'package:watch_app/core/download/download_manager.dart';
-import 'package:watch_app/core/download/download_prefs.dart';
-import 'package:watch_app/core/mode/content_mode.dart';
-import 'package:watch_app/core/mode/content_mode_cubit.dart';
-import 'package:watch_app/core/models/home_section.dart';
-import 'package:watch_app/core/models/media_item.dart';
-import 'package:watch_app/core/playback/list_status_store.dart';
-import 'package:watch_app/core/playback/my_list.dart';
-import 'package:watch_app/core/playback/playback_prefs.dart';
-import 'package:watch_app/core/playback/search_history.dart';
-import 'package:watch_app/core/playback/search_prefs.dart';
-import 'package:watch_app/core/playback/search_source_prefs.dart';
-import 'package:watch_app/core/profiles/profile_shell_scope.dart';
-import 'package:watch_app/core/profiles/viewer_profile.dart';
-import 'package:watch_app/features/profiles/viewer_profiles_screen.dart';
-import 'package:watch_app/features/home/my_list_screen.dart';
-import 'package:watch_app/core/provider/cloudstream_provider.dart';
-import 'package:watch_app/core/provider/provider_manager.dart';
-import 'package:watch_app/core/provider/provider_registry.dart';
-import 'package:watch_app/core/repository/catalogue_repository.dart';
-import 'package:watch_app/core/repository/source_repository.dart';
-import 'package:watch_app/core/schedule/airing_service.dart';
-import 'package:watch_app/core/schedule/coming_soon_service.dart';
-import 'package:watch_app/core/schedule/schedule_models.dart';
-import 'package:watch_app/core/search/title_suggestion_service.dart';
-import 'package:watch_app/core/state/active_source_cubit.dart';
-import 'package:watch_app/core/supabase/supabase_service.dart';
-import 'package:watch_app/core/theme/app_colors.dart';
-import 'package:watch_app/core/theme/theme_controller.dart';
-import 'package:watch_app/core/tracker/mal_service.dart';
-import 'package:watch_app/core/tracker/simkl_service.dart';
-import 'package:watch_app/core/tracker/tracker_hub.dart';
-import 'package:watch_app/core/download/chapter_download_store.dart';
-import 'package:watch_app/core/zmode/metadata_repository.dart';
-import 'package:watch_app/core/zmode/zmode_prefs.dart';
-import 'package:watch_app/features/auth/auth_cubit.dart';
-import 'package:watch_app/features/home/cubit/home_cubit.dart';
-import 'package:watch_app/features/home/home_screen.dart';
-import 'package:watch_app/features/shell/root_shell.dart';
-import 'package:watch_app/features/shell/root_shell_tv.dart';
-import 'package:watch_app/features/settings/settings_screen.dart';
+import 'package:hutatsu/core/ui/nav_prefs.dart';
+import 'package:hutatsu/features/home/home_catalogue_prefs.dart';
+import 'package:hutatsu/features/schedule/schedule_screen.dart';
+import 'package:hutatsu/features/home/search_screen.dart';
+import 'package:hutatsu/features/shell/mode_bar.dart';
+import 'package:hutatsu/core/ui/dock_visibility.dart';
+import 'package:hutatsu/core/ui/frosted_surface.dart';
+import 'package:hutatsu/core/anilist/anilist_service.dart';
+import 'package:hutatsu/core/announce/announcement.dart';
+import 'package:hutatsu/core/announce/announcement_service.dart';
+import 'package:hutatsu/core/app_mode.dart';
+import 'package:hutatsu/core/di/injector.dart';
+import 'package:hutatsu/core/download/download_manager.dart';
+import 'package:hutatsu/core/download/download_prefs.dart';
+import 'package:hutatsu/core/mode/content_mode.dart';
+import 'package:hutatsu/core/mode/content_mode_cubit.dart';
+import 'package:hutatsu/core/models/home_section.dart';
+import 'package:hutatsu/core/models/media_item.dart';
+import 'package:hutatsu/core/playback/list_status_store.dart';
+import 'package:hutatsu/core/playback/my_list.dart';
+import 'package:hutatsu/core/playback/playback_prefs.dart';
+import 'package:hutatsu/core/playback/search_history.dart';
+import 'package:hutatsu/core/playback/search_prefs.dart';
+import 'package:hutatsu/core/playback/search_source_prefs.dart';
+import 'package:hutatsu/core/profiles/profile_shell_scope.dart';
+import 'package:hutatsu/core/profiles/viewer_profile.dart';
+import 'package:hutatsu/features/profiles/viewer_profiles_screen.dart';
+import 'package:hutatsu/features/home/my_list_screen.dart';
+import 'package:hutatsu/core/provider/cloudstream_provider.dart';
+import 'package:hutatsu/core/provider/provider_manager.dart';
+import 'package:hutatsu/core/provider/provider_registry.dart';
+import 'package:hutatsu/core/repository/catalogue_repository.dart';
+import 'package:hutatsu/core/repository/source_repository.dart';
+import 'package:hutatsu/core/schedule/airing_service.dart';
+import 'package:hutatsu/core/schedule/coming_soon_service.dart';
+import 'package:hutatsu/core/schedule/schedule_models.dart';
+import 'package:hutatsu/core/search/title_suggestion_service.dart';
+import 'package:hutatsu/core/state/active_source_cubit.dart';
+import 'package:hutatsu/core/supabase/supabase_service.dart';
+import 'package:hutatsu/core/theme/app_colors.dart';
+import 'package:hutatsu/core/theme/theme_controller.dart';
+import 'package:hutatsu/core/tracker/mal_service.dart';
+import 'package:hutatsu/core/tracker/simkl_service.dart';
+import 'package:hutatsu/core/tracker/tracker_hub.dart';
+import 'package:hutatsu/core/download/chapter_download_store.dart';
+import 'package:hutatsu/core/zmode/metadata_repository.dart';
+import 'package:hutatsu/core/zmode/zmode_prefs.dart';
+import 'package:hutatsu/features/auth/auth_cubit.dart';
+import 'package:hutatsu/features/home/cubit/home_cubit.dart';
+import 'package:hutatsu/features/home/home_screen.dart';
+import 'package:hutatsu/features/shell/root_shell.dart';
+import 'package:hutatsu/features/shell/root_shell_tv.dart';
+import 'package:hutatsu/features/settings/settings_screen.dart';
 
 // ── Minimal fakes (same shape as root_shell_tv_test.dart's harness) ────────
 
@@ -347,7 +347,7 @@ void main() {
     // Home's launch sequence shows a one-time community sheet backed by the
     // 'app_flags' Hive box. Init Hive + mark it seen so that path no-ops
     // (mirrors production, where Hive is initialized before runApp).
-    Hive.init('${Directory.systemTemp.path}/zangetsu_nav_test_hive');
+    Hive.init('${Directory.systemTemp.path}/hutatsu_nav_test_hive');
     await ViewerProfileStore.init();
     final flags = await Hive.openBox('app_flags');
     await flags.put('communitySheetSeen', true);
@@ -802,7 +802,7 @@ void main() {
       findsOneWidget,
     );
     expect(
-      find.descendant(of: sheet, matching: find.text('Zangetsu')),
+      find.descendant(of: sheet, matching: find.text('Hutatsu')),
       findsOneWidget,
     );
     expect(

@@ -4,11 +4,11 @@ import 'dart:io';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hive/hive.dart';
-import 'package:watch_app/core/aniyomi/aniyomi_extension_service.dart';
-import 'package:watch_app/core/aniyomi/aniyomi_provider.dart';
-import 'package:watch_app/core/aniyomi/aniyomi_repo.dart';
-import 'package:watch_app/core/hive/source_origin_store.dart';
-import 'package:watch_app/core/provider/provider_manager.dart';
+import 'package:hutatsu/core/aniyomi/aniyomi_extension_service.dart';
+import 'package:hutatsu/core/aniyomi/aniyomi_provider.dart';
+import 'package:hutatsu/core/aniyomi/aniyomi_repo.dart';
+import 'package:hutatsu/core/hive/source_origin_store.dart';
+import 'package:hutatsu/core/provider/provider_manager.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
@@ -16,7 +16,7 @@ void main() {
   late Directory tempDir;
   late AniyomiManager manager;
 
-  const channel = MethodChannel('zangetsu/aniyomi');
+  const channel = MethodChannel('hutatsu/aniyomi');
 
   setUp(() async {
     tempDir = await Directory.systemTemp.createTemp('aniyomi_install_test_');

@@ -3,17 +3,17 @@ import 'dart:async';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:watch_app/core/di/injector.dart';
-import 'package:watch_app/core/models/video_source.dart';
-import 'package:watch_app/core/nuvio/nuvio_manager.dart';
-import 'package:watch_app/core/nuvio/nuvio_models.dart';
-import 'package:watch_app/core/nuvio/nuvio_provider.dart';
-import 'package:watch_app/core/nuvio/nuvio_runtime.dart';
-import 'package:watch_app/core/stremio/stremio_link_session.dart';
-import 'package:watch_app/core/stremio/stremio_manager.dart';
-import 'package:watch_app/core/stremio/stremio_ref.dart';
-import 'package:watch_app/features/detail/stremio_episode_links_sheet.dart';
-import 'package:zangetsu_source_bridge/stremio.dart';
+import 'package:hutatsu/core/di/injector.dart';
+import 'package:hutatsu/core/models/video_source.dart';
+import 'package:hutatsu/core/nuvio/nuvio_manager.dart';
+import 'package:hutatsu/core/nuvio/nuvio_models.dart';
+import 'package:hutatsu/core/nuvio/nuvio_provider.dart';
+import 'package:hutatsu/core/nuvio/nuvio_runtime.dart';
+import 'package:hutatsu/core/stremio/stremio_link_session.dart';
+import 'package:hutatsu/core/stremio/stremio_manager.dart';
+import 'package:hutatsu/core/stremio/stremio_ref.dart';
+import 'package:hutatsu/features/detail/stremio_episode_links_sheet.dart';
+import 'package:hutatsu_source_bridge/stremio.dart';
 
 const ref = StremioRef(
   installationId: 'addon',

@@ -2,7 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:watch_app/core/ui/ink_slash.dart';
+import 'package:hutatsu/core/ui/ink_slash.dart';
 
 final _ink = find.byWidgetPredicate(
   (w) => w is CustomPaint && w.painter is InkSlashPainter,

@@ -26,7 +26,7 @@
     <!-- Soft black pool in the middle so the mark reads over any artwork. It
          fills the overlay and never grows past half its short side, so nothing
          clips it into a hard edge. -->
-    <com.spyou.watch_app.LoadingFadeView
+    <com.hutatsu.app.LoadingFadeView
         android:layout_width="match_parent"
         android:layout_height="match_parent" />
 
@@ -40,7 +40,7 @@
         android:paddingStart="32dp"
         android:paddingEnd="32dp">
 
-        <com.spyou.watch_app.PlaybackTitlePulse
+        <com.hutatsu.app.PlaybackTitlePulse
             android:id="@+id/loading_title_pulse"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -48,12 +48,12 @@
 
             <!-- The app's mark, fading in and breathing slowly (PlaybackTitlePulse).
                  The show's own title and logo are not drawn here any more. -->
-            <com.spyou.watch_app.ZangetsuMarkView
+            <com.hutatsu.app.HutatsuMarkView
                 android:id="@+id/loading_mark"
                 android:layout_width="@dimen/phone_player_loading_mark_size"
                 android:layout_height="@dimen/phone_player_loading_mark_size"
                 android:layout_gravity="center" />
-        </com.spyou.watch_app.PlaybackTitlePulse>
+        </com.hutatsu.app.PlaybackTitlePulse>
 
         <TextView
             android:id="@+id/loading_episode"

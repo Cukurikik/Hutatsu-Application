@@ -1,11 +1,11 @@
 import 'dart:async';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:watch_app/core/torrent/torrent_service.dart';
+import 'package:hutatsu/core/torrent/torrent_service.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
-  const channel = MethodChannel('com.spyou.watch_app/torrent');
+  const channel = MethodChannel('com.hutatsu.app/torrent');
   final calls = <MethodCall>[];
 
   setUp(() {
@@ -123,7 +123,7 @@ void main() {
   test(
     'replacing an event listener cannot disconnect the new listener',
     () async {
-      const eventChannel = MethodChannel('com.spyou.watch_app/torrent/events');
+      const eventChannel = MethodChannel('com.hutatsu.app/torrent/events');
       final eventCalls = <String>[];
       final messenger =
           TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;

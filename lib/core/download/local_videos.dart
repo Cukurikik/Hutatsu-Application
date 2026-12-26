@@ -68,7 +68,7 @@ class LocalVideoLibrary {
        _query = query ?? (() => _device.invokeMethod('localVideos')),
        access = access ?? _deviceAccess;
 
-  static const _device = MethodChannel('com.spyou.watch_app/device');
+  static const _device = MethodChannel('com.hutatsu.app/device');
 
   /// Paths of the videos in Episodes, which aren't listed twice.
   final Iterable<String> Function() _downloaded;

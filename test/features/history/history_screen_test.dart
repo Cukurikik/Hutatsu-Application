@@ -2,17 +2,17 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:watch_app/core/app_mode.dart';
-import 'package:watch_app/core/di/injector.dart';
-import 'package:watch_app/core/models/provider_info.dart';
-import 'package:watch_app/core/playback/my_list.dart';
-import 'package:watch_app/core/playback/watch_history.dart';
-import 'package:watch_app/core/reading/read_history.dart';
-import 'package:watch_app/core/repository/catalogue_repository.dart';
-import 'package:watch_app/core/theme/app_colors.dart';
-import 'package:watch_app/core/ui/dock_visibility.dart';
-import 'package:watch_app/features/history/history_screen.dart';
-import 'package:watch_app/l10n/l10n.dart';
+import 'package:hutatsu/core/app_mode.dart';
+import 'package:hutatsu/core/di/injector.dart';
+import 'package:hutatsu/core/models/provider_info.dart';
+import 'package:hutatsu/core/playback/my_list.dart';
+import 'package:hutatsu/core/playback/watch_history.dart';
+import 'package:hutatsu/core/reading/read_history.dart';
+import 'package:hutatsu/core/repository/catalogue_repository.dart';
+import 'package:hutatsu/core/theme/app_colors.dart';
+import 'package:hutatsu/core/ui/dock_visibility.dart';
+import 'package:hutatsu/features/history/history_screen.dart';
+import 'package:hutatsu/l10n/l10n.dart';
 
 class _Watch implements WatchHistory {
   _Watch(this.entries);

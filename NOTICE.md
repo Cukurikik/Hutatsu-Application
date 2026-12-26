@@ -1,5 +1,5 @@
-Zangetsu
-Copyright (C) 2026 Krishna Vishwakarma (https://github.com/Spyou)
+Hutatsu
+Copyright (C) 2026 ANDIKA (https://github.com/Cukurikik)
 
 This program is free software: you can redistribute it and/or modify it under
 the terms of the GNU General Public License version 3.0 (GPL-3.0) as published
@@ -46,8 +46,8 @@ Rubik (The Rubik Project Authors), SIL Open Font License 1.1
   episode card. License: https://openfontlicense.org
 
 Android video engine
-  spyou_mpv (Krishna Vishwakarma), GPL-3.0
-  https://github.com/Spyou/Spyou-MPV
+  cukurikik_mpv (ANDIKA), GPL-3.0
+  https://github.com/Cukurikik/Cukurikik-MPV
   mpv, GPL-2.0-or-later, https://mpv.io
   FFmpeg, built --enable-gpl --enable-version3, GPL-3.0-or-later, https://ffmpeg.org
   mpv-android-lib (JNI wrapper around libmpv), MIT
@@ -68,10 +68,10 @@ Nuvio Mobile (NuvioMedia)
 CloudStream (recloudstream)
   https://github.com/recloudstream/cloudstream
   License: GPL-3.0
-  Zangetsu bundles the CloudStream `library` artifact and includes app-internal
+  Hutatsu bundles the CloudStream `library` artifact and includes app-internal
   compatibility classes under the `com.lagradost.cloudstream3` namespace so that
   CloudStream `.cs3` extensions load and run against it. Because CloudStream is
-  licensed under GPL-3.0 (copyleft), Zangetsu as a combined work is likewise
+  licensed under GPL-3.0 (copyleft), Hutatsu as a combined work is likewise
   licensed under GPL-3.0.
 
 Aniyomi / Tachiyomi
@@ -81,7 +81,7 @@ Aniyomi / Tachiyomi
   https://github.com/mihonapp/mihon           (Mihon manga-source runtime)
   License: Apache-2.0
   Portions of the Android extension-loading code (files under
-  android/app/src/main/kotlin/com/spyou/watch_app/aniyomi/) are derived from
+  android/app/src/main/kotlin/com/hutatsu/app/aniyomi/) are derived from
   Aniyomi/Tachiyomi and retain their original Apache-2.0 headers.
 
   The vendored extension runtime under
@@ -145,7 +145,7 @@ Runtime-loaded voice-search GIF (not bundled)
 Runtime-loaded Zoro voice-search GIF (not bundled)
   Source: https://media1.tenor.com/m/9Y5b3kVpNzsAAAAC/zoro-baron-omatsuri.gif
   Transparent redraw hosted at:
-  https://avatars.zangetsu.online/voice-search/zoro-hearing-bf88c2298404.gif
+  https://avatars.hutatsu.online/voice-search/zoro-hearing-bf88c2298404.gif
   Fetched when selected for phone voice search and cached on the device.
   Not included in the repository or app package.
 
@@ -165,7 +165,7 @@ Reporting a concern
 
 If you believe this project incorporates third-party code, assets, or content
 without proper attribution or in violation of its license, please open an
-issue or contact Spyou directly (https://github.com/Spyou) so it can be
+issue or contact Cukurikik directly (https://github.com/Cukurikik) so it can be
 corrected or removed.
 
 Phone remote additions

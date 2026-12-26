@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:watch_app/core/models/episode.dart';
-import 'package:watch_app/features/player/episode_loading_card.dart';
-import 'package:watch_app/l10n/app_localizations.dart';
+import 'package:hutatsu/core/models/episode.dart';
+import 'package:hutatsu/features/player/episode_loading_card.dart';
+import 'package:hutatsu/l10n/app_localizations.dart';
 
 const _info = EpisodeCardInfo(
   number: '8',

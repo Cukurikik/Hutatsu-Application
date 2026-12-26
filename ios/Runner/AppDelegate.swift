@@ -1,7 +1,7 @@
 import Flutter
 import UIKit
 import ActivityKit
-import zangetsu_ios_hls
+import hutatsu_ios_hls
 
 @main
 @objc class AppDelegate: FlutterAppDelegate, FlutterImplicitEngineDelegate {
@@ -19,7 +19,7 @@ import zangetsu_ios_hls
     if #available(iOS 16.2, *) {
       NotificationCenter.default.addObserver(
         self, selector: #selector(nativeDownloadActivity(_:)),
-        name: Notification.Name("zangetsu.nativeDownloadActivity"), object: nil
+        name: Notification.Name("hutatsu.nativeDownloadActivity"), object: nil
       )
     }
     return super.application(application, didFinishLaunchingWithOptions: launchOptions)
@@ -30,7 +30,7 @@ import zangetsu_ios_hls
     handleEventsForBackgroundURLSession identifier: String,
     completionHandler: @escaping () -> Void
   ) {
-    if ZangetsuIosHlsPlugin.handleBackgroundEvents(identifier, completion: completionHandler) {
+    if HutatsuIosHlsPlugin.handleBackgroundEvents(identifier, completion: completionHandler) {
       return
     }
     super.application(
@@ -58,7 +58,7 @@ import zangetsu_ios_hls
       GeneratedPluginRegistrant.register(with: engineBridge.pluginRegistry)
     }
     if let registrar = engineBridge.pluginRegistry.registrar(forPlugin: "DownloadActivity") {
-      let channel = FlutterMethodChannel(name: "zangetsu/download_activity", binaryMessenger: registrar.messenger())
+      let channel = FlutterMethodChannel(name: "hutatsu/download_activity", binaryMessenger: registrar.messenger())
       channel.setMethodCallHandler { call, result in
         guard call.method == "observe" else { result(FlutterMethodNotImplemented); return }
         if #available(iOS 16.2, *), let data = call.arguments as? [String: Any] {
@@ -89,7 +89,7 @@ import zangetsu_ios_hls
 
     if let registrar = engineBridge.pluginRegistry.registrar(forPlugin: "MangayomiCloudflareBridge") {
       let channel = FlutterMethodChannel(
-        name: "zangetsu/mihon",
+        name: "hutatsu/mihon",
         binaryMessenger: registrar.messenger()
       )
       let bridge = MangayomiCloudflareBridge()
@@ -101,7 +101,7 @@ import zangetsu_ios_hls
 
     if let registrar = engineBridge.pluginRegistry.registrar(forPlugin: "MangaTranslationBridge") {
       let channel = FlutterMethodChannel(
-        name: "zangetsu/manga_translation",
+        name: "hutatsu/manga_translation",
         binaryMessenger: registrar.messenger()
       )
       let bridge = MangaTranslationBridge()
@@ -116,7 +116,7 @@ import zangetsu_ios_hls
     // its own request if this channel throws, so nothing regresses.
     if let registrar = engineBridge.pluginRegistry.registrar(forPlugin: "NovelHttp") {
       let channel = FlutterMethodChannel(
-        name: "zangetsu/novel_http",
+        name: "hutatsu/novel_http",
         binaryMessenger: registrar.messenger()
       )
       channel.setMethodCallHandler { call, result in
@@ -193,7 +193,7 @@ final class DownloadActivityCoordinator {
     if native && ["downloading", "finalizing"].contains(status) { nativeIds.insert(id) }
     let old = last[id]?.0
     let state = DownloadActivityAttributes.ContentState(
-      title: data["title"] as? String ?? old?.title ?? "Zangetsu",
+      title: data["title"] as? String ?? old?.title ?? "Hutatsu",
       subtitle: data["subtitle"] as? String ?? old?.subtitle ?? "",
       status: status, progress: (data["progress"] as? NSNumber)?.doubleValue
     )

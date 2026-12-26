@@ -15,7 +15,7 @@ import '../../core/models/person.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_text.dart';
 import '../../core/ui/states.dart';
-import 'package:watch_app/core/ui/sized_cached_image.dart';
+import 'package:hutatsu/core/ui/sized_cached_image.dart';
 
 part 'person_page_tv.dart';
 

@@ -2,9 +2,9 @@ import 'dart:async';
 
 import 'package:flutter/foundation.dart' show debugPrint;
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:watch_app/core/hive/safe_box.dart';
+import 'package:hutatsu/core/hive/safe_box.dart';
 import 'package:hive/hive.dart';
-import 'package:watch_app/core/nuvio/nuvio_models.dart' show isNuvioId;
+import 'package:hutatsu/core/nuvio/nuvio_models.dart' show isNuvioId;
 
 /// Holds the id of the currently-active content source (e.g. 'allanime',
 /// 'netmirror_pv') and **persists** it so the user's pick survives restarts.

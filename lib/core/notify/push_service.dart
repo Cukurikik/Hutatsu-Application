@@ -68,7 +68,7 @@ class PushService {
       if (n != null && !_isComment(m)) {
         NotificationService.instance.showMessage(
           id: m.hashCode & 0x7fffffff,
-          title: n.title ?? 'Zangetsu',
+          title: n.title ?? 'Hutatsu',
           body: n.body ?? '',
           imageUrl: n.android?.imageUrl,
         );
@@ -168,7 +168,7 @@ class PushService {
       unawaited(store.saveNew(
         Announcement(
           id: id,
-          title: n.title ?? 'Zangetsu',
+          title: n.title ?? 'Hutatsu',
           body: n.body ?? '',
           actionLabel: link != null ? 'Open' : null,
           actionUrl: link,

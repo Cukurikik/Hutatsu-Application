@@ -190,7 +190,7 @@ class TorboxApiClient {
     return (email: _string(data['email']), plan: _int(data['plan']));
   }
 
-  Future<TorboxDeviceAuth> startDeviceAuth({String app = 'Zangetsu'}) async {
+  Future<TorboxDeviceAuth> startDeviceAuth({String app = 'Hutatsu'}) async {
     final response = await _request(
       'user/auth/device/start',
       query: {'app': app},

@@ -19,28 +19,28 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:get_it/get_it.dart';
 import 'package:hive/hive.dart';
-import 'package:watch_app/core/anilist/anilist_service.dart';
-import 'package:watch_app/core/app_mode.dart';
-import 'package:watch_app/core/download/download_prefs.dart';
-import 'package:watch_app/core/locale/locale_controller.dart';
-import 'package:watch_app/core/playback/playback_prefs.dart';
-import 'package:watch_app/core/playback/search_prefs.dart';
-import 'package:watch_app/core/profiles/viewer_profile.dart';
-import 'package:watch_app/core/provider/provider_registry.dart';
-import 'package:watch_app/core/reading/reader_prefs.dart';
-import 'package:watch_app/core/state/active_source_cubit.dart';
-import 'package:watch_app/core/supabase/auth_user.dart';
-import 'package:watch_app/core/supabase/supabase_service.dart';
-import 'package:watch_app/core/theme/theme_controller.dart';
-import 'package:watch_app/core/torrent/torrent_prefs.dart';
-import 'package:watch_app/core/tracker/mal_service.dart';
-import 'package:watch_app/core/tracker/simkl_service.dart';
-import 'package:watch_app/core/tv/tv_back_button.dart';
-import 'package:watch_app/core/tv/tv_focusable.dart';
-import 'package:watch_app/core/tv/tv_list_focusable.dart';
-import 'package:watch_app/features/auth/auth_cubit.dart';
-import 'package:watch_app/features/settings/settings_screen.dart';
-import 'package:watch_app/l10n/app_localizations.dart';
+import 'package:hutatsu/core/anilist/anilist_service.dart';
+import 'package:hutatsu/core/app_mode.dart';
+import 'package:hutatsu/core/download/download_prefs.dart';
+import 'package:hutatsu/core/locale/locale_controller.dart';
+import 'package:hutatsu/core/playback/playback_prefs.dart';
+import 'package:hutatsu/core/playback/search_prefs.dart';
+import 'package:hutatsu/core/profiles/viewer_profile.dart';
+import 'package:hutatsu/core/provider/provider_registry.dart';
+import 'package:hutatsu/core/reading/reader_prefs.dart';
+import 'package:hutatsu/core/state/active_source_cubit.dart';
+import 'package:hutatsu/core/supabase/auth_user.dart';
+import 'package:hutatsu/core/supabase/supabase_service.dart';
+import 'package:hutatsu/core/theme/theme_controller.dart';
+import 'package:hutatsu/core/torrent/torrent_prefs.dart';
+import 'package:hutatsu/core/tracker/mal_service.dart';
+import 'package:hutatsu/core/tracker/simkl_service.dart';
+import 'package:hutatsu/core/tv/tv_back_button.dart';
+import 'package:hutatsu/core/tv/tv_focusable.dart';
+import 'package:hutatsu/core/tv/tv_list_focusable.dart';
+import 'package:hutatsu/features/auth/auth_cubit.dart';
+import 'package:hutatsu/features/settings/settings_screen.dart';
+import 'package:hutatsu/l10n/app_localizations.dart';
 
 // ── Minimal stubs ─────────────────────────────────────────────────────────────
 
@@ -189,10 +189,10 @@ void main() {
     );
     await tester.pumpAndSettle();
 
-    expect(find.text('Zangetsu account'), findsOneWidget);
+    expect(find.text('Hutatsu account'), findsOneWidget);
     expect(find.text('Sign in'), findsNothing);
 
-    await tester.tap(find.text('Zangetsu account'));
+    await tester.tap(find.text('Hutatsu account'));
     await tester.pumpAndSettle();
 
     expect(find.text('Sign in'), findsOneWidget);
@@ -303,7 +303,7 @@ void main() {
   });
 
   testWidgets(
-    'TV SettingsScreen offers sync library only inside Zangetsu account',
+    'TV SettingsScreen offers sync library only inside Hutatsu account',
     (tester) async {
       _mockPathProvider(tester);
       await tester.binding.setSurfaceSize(const Size(1280, 2200));
@@ -328,7 +328,7 @@ void main() {
       expect(find.text('Backup & Restore'), findsNothing);
       await tester.tap(find.byType(TvBackButton));
       await tester.pumpAndSettle();
-      await tester.tap(find.text('Zangetsu account'));
+      await tester.tap(find.text('Hutatsu account'));
       await tester.pumpAndSettle();
 
       expect(find.text('Sync library to cloud'), findsOneWidget);

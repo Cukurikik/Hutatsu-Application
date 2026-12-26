@@ -9,7 +9,7 @@ Either way we call comments_private.link_identity(code, provider, id) as the lim
 Standard library only. Listens on 127.0.0.1; Caddy forwards /comments-verify/* here.
 
 Settings (environment, or systemd credentials for the secrets):
-  PUBLIC_BASE            e.g. https://sync.zangetsu.online/comments-verify
+  PUBLIC_BASE            e.g. https://sync.hutatsu.online/comments-verify
   DISCORD_CLIENT_ID      and secret in credential discord_client_secret
   TELEGRAM_BOT_TOKEN     credential telegram_bot_token; webhook secret in credential telegram_webhook_secret
   PGHOST / PGDATABASE / PGUSER   how to reach the database (PGUSER=comments_verifier)
@@ -29,12 +29,12 @@ CODE = re.compile(r'^[0-9a-f]{32}$')
 SNOWFLAKE = re.compile(r'^[0-9]{5,25}$')
 MAX_BODY = 64 * 1024
 PAGE = ('<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
-        '<title>Zangetsu</title><body style="font-family:sans-serif;text-align:center;margin-top:20vh">'
+        '<title>Hutatsu</title><body style="font-family:sans-serif;text-align:center;margin-top:20vh">'
         '<h2>{title}</h2><p>{text}</p></body>')
 MESSAGES = {
-    'ok': ('Verified', 'You can go back to Zangetsu now.'),
+    'ok': ('Verified', 'You can go back to Hutatsu now.'),
     'LINK_CODE_INVALID': ('This link has expired', 'Go back to the app and start again.'),
-    'IDENTITY_TAKEN': ('Already used', 'That account is already linked to another Zangetsu account.'),
+    'IDENTITY_TAKEN': ('Already used', 'That account is already linked to another Hutatsu account.'),
     'cancelled': ('Cancelled', 'Nothing was linked. Go back to the app to try again.'),
     'error': ('Something went wrong', 'Please go back to the app and try again in a minute.'),
 }
@@ -76,10 +76,10 @@ def discord_user_id(oauth_code, config):
                           'grant_type': 'authorization_code', 'code': oauth_code,
                           'redirect_uri': config['base'] + '/discord/callback'}).encode()
         with urlopen(Request('https://discord.com/api/oauth2/token', body,
-                             {'Content-Type': 'application/x-www-form-urlencoded', 'User-Agent': 'zangetsu-comments'}), timeout=10) as r:
+                             {'Content-Type': 'application/x-www-form-urlencoded', 'User-Agent': 'hutatsu-comments'}), timeout=10) as r:
             token = json.loads(r.read(MAX_BODY))['access_token']
         with urlopen(Request('https://discord.com/api/users/@me',
-                             headers={'Authorization': 'Bearer ' + token, 'User-Agent': 'zangetsu-comments'}), timeout=10) as r:
+                             headers={'Authorization': 'Bearer ' + token, 'User-Agent': 'hutatsu-comments'}), timeout=10) as r:
             found = str(json.loads(r.read(MAX_BODY)).get('id', ''))
         return found if SNOWFLAKE.match(found) else None
     except (URLError, OSError, ValueError, KeyError):

@@ -1,5 +1,5 @@
 import 'package:hive/hive.dart';
-import 'package:watch_app/core/hive/hive_key.dart';
+import 'package:hutatsu/core/hive/hive_key.dart';
 
 /// Backs up the user's library — My List, watch history, manga/novel reading
 /// progress, episode positions, tracker match fixes, per-title reader settings

@@ -2,8 +2,8 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:watch_app/features/sources/sources_ui.dart';
-import 'package:watch_app/l10n/l10n.dart';
+import 'package:hutatsu/features/sources/sources_ui.dart';
+import 'package:hutatsu/l10n/l10n.dart';
 
 void main() {
   testWidgets('a tab button grows with the tab and is not flashed in passing', (

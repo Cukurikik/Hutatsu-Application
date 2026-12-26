@@ -2,11 +2,11 @@ import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hive/hive.dart';
-import 'package:watch_app/core/di/injector.dart';
-import 'package:watch_app/core/download/chapter_download.dart';
-import 'package:watch_app/core/download/chapter_download_store.dart';
-import 'package:watch_app/core/download/download_prefs.dart';
-import 'package:watch_app/core/mode/content_mode.dart';
+import 'package:hutatsu/core/di/injector.dart';
+import 'package:hutatsu/core/download/chapter_download.dart';
+import 'package:hutatsu/core/download/chapter_download_store.dart';
+import 'package:hutatsu/core/download/download_prefs.dart';
+import 'package:hutatsu/core/mode/content_mode.dart';
 
 void main() {
   late Directory dir;
@@ -175,11 +175,11 @@ void main() {
       chapterUrl: 'u',
       mode: ContentMode.novel,
       status: ChapterDownloadStatus.done,
-      textPath: '/dl/Zangetsu/Show/Chapter 1/text.html',
+      textPath: '/dl/Hutatsu/Show/Chapter 1/text.html',
     );
     expect(
       ChapterDownloadStore.ownedFolder(novel)?.path,
-      '/dl/Zangetsu/Show/Chapter 1',
+      '/dl/Hutatsu/Show/Chapter 1',
     );
 
     final manga = ChapterDownload(
@@ -192,7 +192,7 @@ void main() {
       chapterUrl: 'u',
       mode: ContentMode.manga,
       status: ChapterDownloadStatus.done,
-      archivePath: '/dl/Zangetsu/Show/Chapter 1.cbz',
+      archivePath: '/dl/Hutatsu/Show/Chapter 1.cbz',
     );
     expect(
       ChapterDownloadStore.ownedFolder(manga),

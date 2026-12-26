@@ -49,7 +49,7 @@ final class LocalFilesBridge: NSObject, UIDocumentPickerDelegate {
 
   init(messenger: FlutterBinaryMessenger) {
     super.init()
-    FlutterMethodChannel(name: "com.spyou.watch_app/device", binaryMessenger: messenger)
+    FlutterMethodChannel(name: "com.hutatsu.app/device", binaryMessenger: messenger)
       .setMethodCallHandler { [weak self] call, result in self?.handle(call, result: result) }
     // Continue where the last run left off, without the Local tab being opened.
     scanning.async { [weak self] in

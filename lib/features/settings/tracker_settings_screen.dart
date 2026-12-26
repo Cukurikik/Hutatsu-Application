@@ -7,11 +7,11 @@ import '../../l10n/l10n.dart';
 import '../../core/tracker/tracker.dart';
 import '../../core/ui/app_dialog.dart';
 import '../../core/ui/settings_widgets.dart';
-import 'package:watch_app/core/ui/sized_cached_image.dart';
+import 'package:hutatsu/core/ui/sized_cached_image.dart';
 
 /// Connect / disconnect any [Tracker] (AniList, MyAnimeList, Simkl) and toggle
 /// its auto-sync. Connecting opens the provider's OAuth consent in the browser;
-/// the token returns via the `zangetsu://…` deep link captured by the service.
+/// the token returns via the `hutatsu://…` deep link captured by the service.
 class TrackerSettingsScreen extends StatefulWidget {
   const TrackerSettingsScreen({super.key, required this.tracker});
 

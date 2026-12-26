@@ -1,12 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:watch_app/core/di/injector.dart';
-import 'package:watch_app/core/models/provider_info.dart';
-import 'package:watch_app/features/comments/comments_api.dart';
-import 'package:watch_app/features/comments/comments_cubit.dart';
-import 'package:watch_app/features/comments/comments_models.dart';
-import 'package:watch_app/features/comments/comments_subject.dart';
-import 'package:watch_app/features/comments/comments_tab.dart';
+import 'package:hutatsu/core/di/injector.dart';
+import 'package:hutatsu/core/models/provider_info.dart';
+import 'package:hutatsu/features/comments/comments_api.dart';
+import 'package:hutatsu/features/comments/comments_cubit.dart';
+import 'package:hutatsu/features/comments/comments_models.dart';
+import 'package:hutatsu/features/comments/comments_subject.dart';
+import 'package:hutatsu/features/comments/comments_tab.dart';
 
 import 'comments_cubit_test.dart' show FakeApi;
 

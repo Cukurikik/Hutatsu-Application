@@ -2,24 +2,24 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-import 'package:watch_app/core/app_mode.dart';
-import 'package:watch_app/core/di/injector.dart';
-import 'package:watch_app/core/mode/content_mode.dart';
-import 'package:watch_app/core/mode/content_mode_cubit.dart';
-import 'package:watch_app/core/models/media_item.dart';
-import 'package:watch_app/core/models/provider_info.dart';
-import 'package:watch_app/core/models/watch_status.dart';
-import 'package:watch_app/core/playback/category_store.dart';
-import 'package:watch_app/core/playback/list_status_store.dart';
-import 'package:watch_app/core/playback/my_list.dart';
-import 'package:watch_app/core/playback/series_groups.dart';
-import 'package:watch_app/core/supabase/auth_user.dart';
-import 'package:watch_app/core/tracker/tracker_hub.dart';
-import 'package:watch_app/core/ui/dock_visibility.dart';
-import 'package:watch_app/core/ui/nav_prefs.dart';
-import 'package:watch_app/core/ui/poster_card.dart';
-import 'package:watch_app/features/auth/auth_cubit.dart';
-import 'package:watch_app/features/home/my_list_screen.dart';
+import 'package:hutatsu/core/app_mode.dart';
+import 'package:hutatsu/core/di/injector.dart';
+import 'package:hutatsu/core/mode/content_mode.dart';
+import 'package:hutatsu/core/mode/content_mode_cubit.dart';
+import 'package:hutatsu/core/models/media_item.dart';
+import 'package:hutatsu/core/models/provider_info.dart';
+import 'package:hutatsu/core/models/watch_status.dart';
+import 'package:hutatsu/core/playback/category_store.dart';
+import 'package:hutatsu/core/playback/list_status_store.dart';
+import 'package:hutatsu/core/playback/my_list.dart';
+import 'package:hutatsu/core/playback/series_groups.dart';
+import 'package:hutatsu/core/supabase/auth_user.dart';
+import 'package:hutatsu/core/tracker/tracker_hub.dart';
+import 'package:hutatsu/core/ui/dock_visibility.dart';
+import 'package:hutatsu/core/ui/nav_prefs.dart';
+import 'package:hutatsu/core/ui/poster_card.dart';
+import 'package:hutatsu/features/auth/auth_cubit.dart';
+import 'package:hutatsu/features/home/my_list_screen.dart';
 
 /// End-to-end remove flow on the own list: long-press → Remove → ash →
 /// commit → slot glides shut. No poster flash, no empty slot, no blink — the
@@ -277,7 +277,7 @@ void main() {
     expect(find.text('Beta Show'), findsNothing);
     expect(find.text('Gamma Show'), findsOneWidget);
     // Back to the normal header, select mode over.
-    expect(find.text('Zangetsu List'), findsOneWidget);
+    expect(find.text('Hutatsu List'), findsOneWidget);
     expect(t.takeException(), isNull);
   });
 
@@ -304,7 +304,7 @@ void main() {
     await t.tap(find.byIcon(Icons.close_rounded));
     await t.pumpAndSettle();
     expect(find.byType(PosterCard), findsNWidgets(3));
-    expect(find.text('Zangetsu List'), findsOneWidget);
+    expect(find.text('Hutatsu List'), findsOneWidget);
   });
 
   testWidgets('Back leaves select mode first and hands Back to the shell after', (
@@ -321,7 +321,7 @@ void main() {
     await t.binding.handlePopRoute();
     await t.pumpAndSettle();
 
-    expect(find.text('Zangetsu List'), findsOneWidget);
+    expect(find.text('Hutatsu List'), findsOneWidget);
     expect(find.byType(PosterCard), findsNWidgets(2));
     expect(shellBackIntercepted.value, isFalse);
   });
@@ -337,7 +337,7 @@ void main() {
     tab.value = DockTab.home;
     await t.pumpAndSettle();
 
-    expect(find.text('Zangetsu List'), findsOneWidget);
+    expect(find.text('Hutatsu List'), findsOneWidget);
     expect(shellBackIntercepted.value, isFalse);
   });
 }

@@ -1,8 +1,8 @@
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:watch_app/core/provider/cloudstream_provider.dart';
-import 'package:watch_app/features/player/anime_enhance.dart';
+import 'package:hutatsu/core/provider/cloudstream_provider.dart';
+import 'package:hutatsu/features/player/anime_enhance.dart';
 
 List<String> files(bool upscale, bool sharpen, String mode) =>
     AnimeEnhance.files(upscale: upscale, sharpen: sharpen, mode: mode);

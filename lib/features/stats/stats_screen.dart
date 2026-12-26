@@ -85,7 +85,7 @@ class _StatsViewState extends State<_StatsView> {
     super.didChangeDependencies();
     // Ready before the share sheet opens.
     precacheImage(
-      const AssetImage('assets/brand/zangetsu-logo-for-dark.png'),
+      const AssetImage('assets/brand/hutatsu-logo-for-dark.png'),
       context,
     );
   }
@@ -96,7 +96,7 @@ class _StatsViewState extends State<_StatsView> {
     try {
       await Future.wait([
         precacheImage(
-          const AssetImage('assets/brand/zangetsu-logo-for-dark.png'),
+          const AssetImage('assets/brand/hutatsu-logo-for-dark.png'),
           context,
         ),
         if (photo != null && photo.isNotEmpty && !isKlipyAvatarReference(photo))
@@ -1204,7 +1204,7 @@ class _ShareCard extends StatelessWidget {
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                   Image.asset(
-                    'assets/brand/zangetsu-logo-for-dark.png',
+                    'assets/brand/hutatsu-logo-for-dark.png',
                     height: 28,
                   ),
                   Text('MY STATS', style: t(10.5, c: _dim, ls: 1.3)),
@@ -1318,7 +1318,7 @@ class _ShareCard extends StatelessWidget {
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                   Text('LAST 12 WEEKS', style: t(10, c: _dim, ls: 1)),
-                  Text('ZANGETSU.ONLINE', style: t(10, c: _dim, ls: 1)),
+                  Text('HUTATSU.ONLINE', style: t(10, c: _dim, ls: 1)),
                 ],
               ),
             ],
@@ -1458,7 +1458,7 @@ class _ShareSheetState extends State<_ShareSheet> {
   }
 
   Future<void> _save() => _run((png) async {
-    final name = 'Zangetsu_stats_${DateTime.now().millisecondsSinceEpoch}';
+    final name = 'Hutatsu_stats_${DateTime.now().millisecondsSinceEpoch}';
     try {
       await Gal.putImageBytes(png, name: name);
     } on GalException {
@@ -1470,7 +1470,7 @@ class _ShareSheetState extends State<_ShareSheet> {
 
   Future<void> _sharePng() => _run((png) async {
     final dir = await getTemporaryDirectory();
-    final file = File('${dir.path}/zangetsu-stats.png');
+    final file = File('${dir.path}/hutatsu-stats.png');
     await file.writeAsBytes(png);
     await SharePlus.instance.share(ShareParams(files: [XFile(file.path)]));
   });

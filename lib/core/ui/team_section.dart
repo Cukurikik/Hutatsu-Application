@@ -34,10 +34,10 @@ class TeamMember {
 /// "Community Contributors" automatically.
 const List<TeamMember> kCoreTeam = [
   TeamMember(
-    name: 'Spyou',
+    name: 'Cukurikik',
     role: 'Lead Developer',
-    github: 'spyou',
-    link: 'https://github.com/spyou',
+    github: 'cukurikik',
+    link: 'https://github.com/cukurikik',
   ),
   TeamMember(
     name: 'NeighborhoodNerd',
@@ -56,7 +56,7 @@ const List<TeamMember> kCoreTeam = [
 /// GitHub logins NOT shown under Community Contributors: the curated core (they
 /// already appear above) and known ghost / bot accounts.
 const Set<String> kExcludedFromCommunity = {
-  'spyou',
+  'cukurikik',
   'ombryal',
   'neighborhoodnerd',
   'chatgptkrylor',
@@ -95,7 +95,7 @@ List<TeamMember> parseCommunity(List<dynamic> json) {
 Future<List<TeamMember>> fetchCommunity() async {
   try {
     final resp = await Dio().get<List<dynamic>>(
-      'https://api.github.com/repos/Spyou/Zangetsu/contributors',
+      'https://api.github.com/repos/Cukurikik/Hutatsu/contributors',
       queryParameters: const {'per_page': 100, 'anon': 0},
       options: Options(
         responseType: ResponseType.json,

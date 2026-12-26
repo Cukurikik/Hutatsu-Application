@@ -36,10 +36,10 @@ bool get _isIPhone => defaultTargetPlatform == TargetPlatform.iOS;
 
 /// Where downloads go when no folder was chosen.
 String defaultDownloadFolder(AppLocalizations l10n) =>
-    _isIPhone ? l10n.insideTheApp : l10n.downloadsZangetsu;
+    _isIPhone ? l10n.insideTheApp : l10n.downloadsHutatsu;
 
 /// Lets the user choose the one folder downloads go to, or go back to the
-/// default Downloads › Zangetsu.
+/// default Downloads › Hutatsu.
 class DownloadLocationScreen extends StatefulWidget {
   const DownloadLocationScreen({super.key});
 

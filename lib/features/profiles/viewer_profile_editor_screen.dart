@@ -27,7 +27,7 @@ import '../comments/comments_cubit.dart';
 import '../comments/comments_gate.dart';
 import '../comments/comments_models.dart';
 import 'klipy_gif_picker.dart';
-import 'package:watch_app/core/ui/sized_cached_image.dart';
+import 'package:hutatsu/core/ui/sized_cached_image.dart';
 
 /// Move [profileId] on or off the main profile's source list. Leaving it gives
 /// the profile a list of its own, which starts empty; going back keeps that list

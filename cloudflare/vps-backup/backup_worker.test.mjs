@@ -3,7 +3,7 @@ import { test } from "node:test";
 import worker from "./src/index.js";
 
 const token = "test-token";
-const filename = `zangetsu-sync-stage-2026-10-19T031500Z-${"a".repeat(64)}.dump`;
+const filename = `hutatsu-sync-stage-2026-10-19T031500Z-${"a".repeat(64)}.dump`;
 
 function storage() {
   const objects = new Map();
@@ -80,7 +80,7 @@ test("rejects unauthenticated and malformed uploads", async () => {
 test("accepts an accounts-database backup name", async () => {
   const r2 = storage();
   const bytes = new TextEncoder().encode("accounts");
-  const name = `zangetsu-auth-2026-10-19T033000Z-${"a".repeat(64)}.dump`;
+  const name = `hutatsu-auth-2026-10-19T033000Z-${"a".repeat(64)}.dump`;
   const put = await worker.fetch(
     putRequest(`https://backup.test/v1/backup/${name}`, {
       Authorization: `Bearer ${token}`,

@@ -2073,13 +2073,13 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "1.10.2"
-  spyou_mpv:
+  cukurikik_mpv:
     dependency: "direct main"
     description:
       path: "."
       ref: bf508c8d1408026993dcf06d2e5cf67441e419ba
       resolved-ref: bf508c8d1408026993dcf06d2e5cf67441e419ba
-      url: "https://github.com/Spyou/Spyou-MPV.git"
+      url: "https://github.com/Cukurikik/Cukurikik-MPV.git"
     source: git
     version: "0.0.1"
   sqflite:
@@ -2585,20 +2585,20 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "3.1.0"
-  zangetsu_ios_hls:
+  hutatsu_ios_hls:
     dependency: "direct main"
     description:
-      path: "packages/zangetsu_ios_hls"
+      path: "packages/hutatsu_ios_hls"
       relative: true
     source: path
     version: "0.0.1"
-  zangetsu_source_bridge:
+  hutatsu_source_bridge:
     dependency: "direct main"
     description:
       path: "."
       ref: "497fef226ae49f3a7334b57c92d121873c4ceb9b"
       resolved-ref: "497fef226ae49f3a7334b57c92d121873c4ceb9b"
-      url: "https://github.com/Spyou/Zangetsu-Source-Bridge.git"
+      url: "https://github.com/Cukurikik/Hutatsu-Application-Source-Bridge.git"
     source: git
     version: "0.1.0"
 sdks:

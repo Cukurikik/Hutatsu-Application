@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:watch_app/core/di/injector.dart';
-import 'package:watch_app/features/comments/admin_panel.dart';
-import 'package:watch_app/features/comments/comments_cubit.dart';
-import 'package:watch_app/features/comments/comments_models.dart';
-import 'package:watch_app/features/comments/moderation.dart';
+import 'package:hutatsu/core/di/injector.dart';
+import 'package:hutatsu/features/comments/admin_panel.dart';
+import 'package:hutatsu/features/comments/comments_cubit.dart';
+import 'package:hutatsu/features/comments/comments_models.dart';
+import 'package:hutatsu/features/comments/moderation.dart';
 
 import 'comments_cubit_test.dart' show FakeApi;
 import 'moderation_test.dart' show FakeMod;
@@ -75,7 +75,7 @@ void main() {
   }
 
   Future<void> openStaff(WidgetTester tester) async {
-    final tab = find.text('Zangetsu Staff');
+    final tab = find.text('Hutatsu Staff');
     await tester.ensureVisible(tab);
     await tester.tap(tab);
     await tester.pumpAndSettle();
@@ -129,7 +129,7 @@ void main() {
   testWidgets('a moderator has no Log tab', (tester) async {
     await openModeration(tester, 'mod');
     expect(find.text('Log'), findsNothing);
-    expect(find.text('Zangetsu Staff'), findsOneWidget);
+    expect(find.text('Hutatsu Staff'), findsOneWidget);
   });
 
   testWidgets('staff: admins and moderators first, comment controls last', (

@@ -111,7 +111,7 @@ class IdentityTest(Base):
         u = self.user(username=False)
         for bad in ('ab', 'a' * 21, '_start', 'end_', 'has space', 'né', 'two..dots', 'a__b'):
             self.assertIn('USERNAME_INVALID', self.set_name(u, bad, ok=False), bad)
-        for bad in ('admin', 'xxAdminxx', 'ZangetsuTeam', 'support_guy', 'captain', 'moderator1'):
+        for bad in ('admin', 'xxAdminxx', 'HutatsuTeam', 'support_guy', 'captain', 'moderator1'):
             self.assertIn('USERNAME_NOT_ALLOWED', self.set_name(u, bad, ok=False), bad)
         n = 'modest.' + uuid.uuid4().hex[:8]
         self.assertEqual(self.set_name(u, n)['username'], n)      # 'mod' only blocks the exact name

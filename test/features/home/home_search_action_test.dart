@@ -3,11 +3,11 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hive/hive.dart';
-import 'package:watch_app/core/di/injector.dart';
-import 'package:watch_app/core/ui/nav_prefs.dart';
-import 'package:watch_app/core/zmode/zmode_prefs.dart';
-import 'package:watch_app/features/home/home_screen.dart';
-import 'package:watch_app/features/home/search_screen.dart';
+import 'package:hutatsu/core/di/injector.dart';
+import 'package:hutatsu/core/ui/nav_prefs.dart';
+import 'package:hutatsu/core/zmode/zmode_prefs.dart';
+import 'package:hutatsu/features/home/home_screen.dart';
+import 'package:hutatsu/features/home/search_screen.dart';
 
 /// Search left the dock (task 17) — this header icon, beside
 /// [HomeBrowseSourcesAction], is the primary way in now. Unlike the sources

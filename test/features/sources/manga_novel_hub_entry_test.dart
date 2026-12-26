@@ -1,13 +1,13 @@
-// Task E3 originally gave manga/novel sources their own "Zangetsu Manga" hub
+// Task E3 originally gave manga/novel sources their own "Hutatsu Manga" hub
 // row and a "Manga & Novel" Settings entry. BOTH were later removed —
 // (and the Sozo Read recommended-repo suggestion, tested elsewhere) was
-// dropped: that Zangetsu JS reading-source row duplicated the still-live
+// dropped: that Hutatsu JS reading-source row duplicated the still-live
 // Settings entry, and those JS sources are search-only (no popular/latest),
 // so selecting one left Home with nothing to render. The Settings entry
-// itself is unaffected and still opens the same scoped Zangetsu screen.
+// itself is unaffected and still opens the same scoped Hutatsu screen.
 //
 // What's under test now:
-//  - ProvidersHubScreen (phone view) has no "Zangetsu Manga" row / section —
+//  - ProvidersHubScreen (phone view) has no "Hutatsu Manga" row / section —
 //    the other rows are unaffected.
 //  - Settings → Sources no longer has a "Manga & Novel" entry.
 import 'dart:io';
@@ -18,26 +18,26 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:get_it/get_it.dart';
 import 'package:hive/hive.dart';
-import 'package:watch_app/core/anilist/anilist_service.dart';
-import 'package:watch_app/core/app_mode.dart';
-import 'package:watch_app/core/download/download_prefs.dart';
-import 'package:watch_app/core/mihon/mihon_manager.dart';
-import 'package:watch_app/core/playback/playback_prefs.dart';
-import 'package:watch_app/core/playback/search_prefs.dart';
-import 'package:watch_app/core/provider/cloudstream_provider.dart';
-import 'package:watch_app/core/provider/provider_manager.dart';
-import 'package:watch_app/core/provider/provider_registry.dart';
-import 'package:watch_app/core/profiles/viewer_profile.dart';
-import 'package:watch_app/core/provider/provider_repo_registry.dart';
-import 'package:watch_app/core/state/active_source_cubit.dart';
-import 'package:watch_app/core/supabase/supabase_service.dart';
-import 'package:watch_app/core/theme/theme_controller.dart';
-import 'package:watch_app/core/torrent/torrent_prefs.dart';
-import 'package:watch_app/core/tracker/mal_service.dart';
-import 'package:watch_app/core/tracker/simkl_service.dart';
-import 'package:watch_app/features/auth/auth_cubit.dart';
-import 'package:watch_app/features/settings/settings_screen.dart';
-import 'package:watch_app/features/sources/providers_hub_screen.dart';
+import 'package:hutatsu/core/anilist/anilist_service.dart';
+import 'package:hutatsu/core/app_mode.dart';
+import 'package:hutatsu/core/download/download_prefs.dart';
+import 'package:hutatsu/core/mihon/mihon_manager.dart';
+import 'package:hutatsu/core/playback/playback_prefs.dart';
+import 'package:hutatsu/core/playback/search_prefs.dart';
+import 'package:hutatsu/core/provider/cloudstream_provider.dart';
+import 'package:hutatsu/core/provider/provider_manager.dart';
+import 'package:hutatsu/core/provider/provider_registry.dart';
+import 'package:hutatsu/core/profiles/viewer_profile.dart';
+import 'package:hutatsu/core/provider/provider_repo_registry.dart';
+import 'package:hutatsu/core/state/active_source_cubit.dart';
+import 'package:hutatsu/core/supabase/supabase_service.dart';
+import 'package:hutatsu/core/theme/theme_controller.dart';
+import 'package:hutatsu/core/torrent/torrent_prefs.dart';
+import 'package:hutatsu/core/tracker/mal_service.dart';
+import 'package:hutatsu/core/tracker/simkl_service.dart';
+import 'package:hutatsu/features/auth/auth_cubit.dart';
+import 'package:hutatsu/features/settings/settings_screen.dart';
+import 'package:hutatsu/features/sources/providers_hub_screen.dart';
 
 // ---------------------------------------------------------------------------
 // Shared fakes
@@ -71,7 +71,7 @@ class _FakeProviderRegistry implements ProviderRegistry {
   @override
   String? typeOf(String sourceId) => _types[sourceId];
 
-  // SourcesBloc (built when ZangetsuSourcesScreen is pushed) subscribes to
+  // SourcesBloc (built when HutatsuSourcesScreen is pushed) subscribes to
   // this on construction.
   @override
   Stream<BoxEvent> watch() => const Stream<BoxEvent>.empty();
@@ -140,28 +140,28 @@ void main() {
       await tester.pumpAndSettle();
     }
 
-    // The dedicated "Zangetsu Manga" hub row and its MANGA & NOVEL section
+    // The dedicated "Hutatsu Manga" hub row and its MANGA & NOVEL section
     // are gone — those JS reading sources are search-only, so selecting one
     // left Home with nothing to render. Reading sources are still reachable
     // through Settings → Manga & Novel (unaffected, tested elsewhere), just
     // not from this hub. Inverse assertion so the row can't silently
     // reappear.
-    testWidgets('has no Zangetsu Manga row or MANGA & NOVEL section', (
+    testWidgets('has no Hutatsu Manga row or MANGA & NOVEL section', (
       tester,
     ) async {
       await pump(tester);
 
-      expect(find.text('Zangetsu Manga'), findsNothing);
+      expect(find.text('Hutatsu Manga'), findsNothing);
       expect(find.text('Manga & Novels'), findsNothing);
     });
 
-    testWidgets('the existing Zangetsu row is unchanged — same title and '
+    testWidgets('the existing Hutatsu row is unchanged — same title and '
         'unfiltered total (reading sources still count toward it, as today)', (
       tester,
     ) async {
       await pump(tester);
 
-      expect(find.text('Zangetsu'), findsOneWidget);
+      expect(find.text('Hutatsu'), findsOneWidget);
       // All 3, unfiltered: on its row and as the page's total.
       expect(find.text('3 sources'), findsNWidgets(2));
     });
@@ -189,11 +189,11 @@ void main() {
     });
 
     testWidgets(
-      'tapping Zangetsu shows every provider',
+      'tapping Hutatsu shows every provider',
       (tester) async {
         await pump(tester);
 
-        await tester.tap(find.text('Zangetsu'));
+        await tester.tap(find.text('Hutatsu'));
         await tester.pumpAndSettle();
 
         expect(find.text('Anime One'), findsOneWidget);

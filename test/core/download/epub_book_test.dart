@@ -1,8 +1,8 @@
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:watch_app/core/download/epub_book.dart';
-import 'package:watch_app/core/export/epub_writer.dart';
+import 'package:hutatsu/core/download/epub_book.dart';
+import 'package:hutatsu/core/export/epub_writer.dart';
 
 void main() {
   late Directory temp;

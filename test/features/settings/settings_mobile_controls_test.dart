@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:watch_app/core/theme/app_colors.dart';
-import 'package:watch_app/core/ui/settings_search_target.dart';
-import 'package:watch_app/core/ui/settings_widgets.dart';
-import 'package:watch_app/features/settings/settings_controls.dart';
-import 'package:watch_app/features/settings/settings_scaffold.dart';
+import 'package:hutatsu/core/theme/app_colors.dart';
+import 'package:hutatsu/core/ui/settings_search_target.dart';
+import 'package:hutatsu/core/ui/settings_widgets.dart';
+import 'package:hutatsu/features/settings/settings_controls.dart';
+import 'package:hutatsu/features/settings/settings_scaffold.dart';
 
 void main() {
   for (final brightness in Brightness.values) {

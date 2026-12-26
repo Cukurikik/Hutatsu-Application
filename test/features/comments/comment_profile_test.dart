@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:watch_app/features/comments/comments_models.dart';
+import 'package:hutatsu/features/comments/comments_models.dart';
 
 void main() {
   test('profile reads the card fields, missing ones fall back', () {

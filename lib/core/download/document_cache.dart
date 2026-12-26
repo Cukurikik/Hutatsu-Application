@@ -10,7 +10,7 @@ import 'download_info.dart';
 Future<bool> copyDocument(String uri, String destPath) async {
   try {
     return await const MethodChannel(
-          'com.spyou.watch_app/device',
+          'com.hutatsu.app/device',
         ).invokeMethod<bool>('copyDocument', {
           'uri': uri,
           'destPath': destPath,

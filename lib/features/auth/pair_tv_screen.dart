@@ -13,7 +13,7 @@ import '../../core/ui/floating_glass_header.dart';
 import '../../l10n/l10n.dart';
 
 /// Phone: approve a TV pairing. Enter the code shown on the TV (or arrive here
-/// via the pairing QR — `zangetsu://pair?code=…`, or an https `/pair/` link
+/// via the pairing QR — `hutatsu://pair?code=…`, or an https `/pair/` link
 /// forwarded to that deeplink), confirm the device, and sign the TV into this
 /// account. Requires the phone to be signed in.
 class PairTvScreen extends StatefulWidget {
@@ -152,7 +152,7 @@ class _PairTvScreenState extends State<PairTvScreen> {
       Text(context.l10n.enterTheCodeFromYourTV, style: AppText.largeTitle),
       const SizedBox(height: 8),
       Text(
-        context.l10n.openZangetsuOnYourTVAndSignInWithYourPhoneToSeeIt,
+        context.l10n.openHutatsuOnYourTVAndSignInWithYourPhoneToSeeIt,
         style: AppText.body,
       ),
       const SizedBox(height: 28),

@@ -6,13 +6,13 @@ import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hive_flutter/hive_flutter.dart';
 import 'package:local_auth/local_auth.dart';
-import 'package:watch_app/core/backup/library_backup.dart';
-import 'package:watch_app/core/backup/settings_backup.dart';
-import 'package:watch_app/core/profiles/profile_local_data.dart';
-import 'package:watch_app/core/profiles/profile_scope.dart';
-import 'package:watch_app/core/profiles/profile_lock_remote.dart';
-import 'package:watch_app/core/profiles/synced_profile_lock_store.dart';
-import 'package:watch_app/core/profiles/profile_lock_store.dart';
+import 'package:hutatsu/core/backup/library_backup.dart';
+import 'package:hutatsu/core/backup/settings_backup.dart';
+import 'package:hutatsu/core/profiles/profile_local_data.dart';
+import 'package:hutatsu/core/profiles/profile_scope.dart';
+import 'package:hutatsu/core/profiles/profile_lock_remote.dart';
+import 'package:hutatsu/core/profiles/synced_profile_lock_store.dart';
+import 'package:hutatsu/core/profiles/profile_lock_store.dart';
 
 class _Storage extends FlutterSecureStorage {
   final values = <String, String>{};

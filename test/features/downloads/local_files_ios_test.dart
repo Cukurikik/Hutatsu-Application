@@ -6,16 +6,16 @@ import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:get_it/get_it.dart';
 import 'package:hive/hive.dart';
-import 'package:watch_app/core/download/cbz_image.dart';
-import 'package:watch_app/core/download/download_prefs.dart';
-import 'package:watch_app/core/download/local_files_ios.dart';
-import 'package:watch_app/core/download/local_videos.dart';
-import 'package:watch_app/core/playback/resume_store.dart';
-import 'package:watch_app/features/downloads/local_list_ui.dart';
-import 'package:watch_app/features/downloads/local_videos_tab.dart';
+import 'package:hutatsu/core/download/cbz_image.dart';
+import 'package:hutatsu/core/download/download_prefs.dart';
+import 'package:hutatsu/core/download/local_files_ios.dart';
+import 'package:hutatsu/core/download/local_videos.dart';
+import 'package:hutatsu/core/playback/resume_store.dart';
+import 'package:hutatsu/features/downloads/local_list_ui.dart';
+import 'package:hutatsu/features/downloads/local_videos_tab.dart';
 
 void main() {
-  const channel = MethodChannel('com.spyou.watch_app/device');
+  const channel = MethodChannel('com.hutatsu.app/device');
   late String photos;
 
   setUp(() async {
@@ -104,13 +104,13 @@ void main() {
     );
   });
 
-  test('a picked Zangetsu folder gets no second one inside it', () {
-    expect(pathInFolder('/a/Files', 'Zangetsu/Show'), '/a/Files/Zangetsu/Show');
-    expect(pathInFolder('/a/Zangetsu', 'Zangetsu/Show'), '/a/Zangetsu/Show');
+  test('a picked Hutatsu folder gets no second one inside it', () {
+    expect(pathInFolder('/a/Files', 'Hutatsu/Show'), '/a/Files/Hutatsu/Show');
+    expect(pathInFolder('/a/Hutatsu', 'Hutatsu/Show'), '/a/Hutatsu/Show');
   });
 
   test('knows a picked folder from the app storage', () {
-    expect(inPickedFolderIos('/private/var/Files/Zangetsu/S/e.mp4'), isTrue);
+    expect(inPickedFolderIos('/private/var/Files/Hutatsu/S/e.mp4'), isTrue);
     expect(
       inPickedFolderIos(
         '/var/mobile/Containers/Data/Application/1/Documents/e.mp4',
@@ -122,7 +122,7 @@ void main() {
   test('a folder out of reach never counts as deleted downloads', () async {
     final dir = await Directory.systemTemp.createTemp('picked');
     addTearDown(() => dir.delete(recursive: true));
-    final show = '${dir.path}/Zangetsu/Show';
+    final show = '${dir.path}/Hutatsu/Show';
     await Directory(show).create(recursive: true);
     await File('$show/here.mp4').writeAsString('v');
     await File('$show/.cloud.mp4.icloud').writeAsString('');
@@ -131,11 +131,11 @@ void main() {
     expect(await deletedFromPickedFolder('$show/cloud.mp4'), isFalse);
     expect(await deletedFromPickedFolder('$show/gone.mp4'), isTrue);
     expect(
-      await deletedFromPickedFolder('${dir.path}/Zangetsu/Old/gone.mp4'),
+      await deletedFromPickedFolder('${dir.path}/Hutatsu/Old/gone.mp4'),
       isTrue,
     );
     expect(
-      await deletedFromPickedFolder('/no/such/Zangetsu/Show/e.mp4'),
+      await deletedFromPickedFolder('/no/such/Hutatsu/Show/e.mp4'),
       isFalse,
     );
   });

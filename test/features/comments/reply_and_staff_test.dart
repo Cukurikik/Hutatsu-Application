@@ -2,17 +2,17 @@ import 'dart:ui' as ui;
 
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:watch_app/core/di/injector.dart';
-import 'package:watch_app/core/models/provider_info.dart';
-import 'package:watch_app/features/comments/comment_thread_tree.dart';
-import 'package:watch_app/features/comments/comment_tile.dart';
-import 'package:watch_app/features/comments/comments_api.dart';
-import 'package:watch_app/features/comments/comments_cubit.dart';
-import 'package:watch_app/features/comments/comments_models.dart';
-import 'package:watch_app/features/comments/comments_subject.dart';
-import 'package:watch_app/features/comments/comments_tab.dart';
-import 'package:watch_app/features/comments/moderation.dart';
-import 'package:watch_app/features/comments/phone_comments_bridge.dart';
+import 'package:hutatsu/core/di/injector.dart';
+import 'package:hutatsu/core/models/provider_info.dart';
+import 'package:hutatsu/features/comments/comment_thread_tree.dart';
+import 'package:hutatsu/features/comments/comment_tile.dart';
+import 'package:hutatsu/features/comments/comments_api.dart';
+import 'package:hutatsu/features/comments/comments_cubit.dart';
+import 'package:hutatsu/features/comments/comments_models.dart';
+import 'package:hutatsu/features/comments/comments_subject.dart';
+import 'package:hutatsu/features/comments/comments_tab.dart';
+import 'package:hutatsu/features/comments/moderation.dart';
+import 'package:hutatsu/features/comments/phone_comments_bridge.dart';
 
 import 'comments_cubit_test.dart' show FakeApi, make;
 import 'moderation_test.dart' show FakeMod;

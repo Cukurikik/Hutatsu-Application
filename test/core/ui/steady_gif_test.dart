@@ -1,7 +1,7 @@
 import 'dart:ui' as ui;
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:watch_app/core/ui/steady_gif.dart';
+import 'package:hutatsu/core/ui/steady_gif.dart';
 
 class _Frame extends Fake implements ui.FrameInfo {
   @override

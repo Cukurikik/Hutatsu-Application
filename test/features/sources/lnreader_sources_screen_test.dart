@@ -6,12 +6,12 @@ import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hive/hive.dart';
-import 'package:watch_app/core/di/injector.dart' show sl;
-import 'package:watch_app/core/lnreader/lnreader_extension_service.dart';
-import 'package:watch_app/core/lnreader/lnreader_manager.dart';
-import 'package:watch_app/core/lnreader/novel_lang_prefs.dart';
-import 'package:watch_app/core/state/active_source_cubit.dart';
-import 'package:watch_app/features/sources/lnreader_sources_screen.dart';
+import 'package:hutatsu/core/di/injector.dart' show sl;
+import 'package:hutatsu/core/lnreader/lnreader_extension_service.dart';
+import 'package:hutatsu/core/lnreader/lnreader_manager.dart';
+import 'package:hutatsu/core/lnreader/novel_lang_prefs.dart';
+import 'package:hutatsu/core/state/active_source_cubit.dart';
+import 'package:hutatsu/features/sources/lnreader_sources_screen.dart';
 
 const _repo =
     'https://raw.githubusercontent.com/alice/novels/main/plugins.min.json';

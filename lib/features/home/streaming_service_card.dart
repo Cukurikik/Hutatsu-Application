@@ -8,7 +8,7 @@ import '../../core/theme/app_text.dart';
 import '../../core/tv/tv_focusable.dart';
 import 'streaming_logo_tint.dart';
 import 'package:cached_network_image/cached_network_image.dart';
-import 'package:watch_app/core/cache/app_image_cache.dart';
+import 'package:hutatsu/core/cache/app_image_cache.dart';
 
 /// One service card.
 ///

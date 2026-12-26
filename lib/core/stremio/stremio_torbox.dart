@@ -1,4 +1,4 @@
-import 'package:zangetsu_source_bridge/stremio.dart';
+import 'package:hutatsu_source_bridge/stremio.dart';
 
 import '../debrid/torbox_instant_service.dart';
 import '../debrid/torbox_prefs.dart';
