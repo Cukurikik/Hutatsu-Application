@@ -372,26 +372,23 @@ class _ScheduleBodyState extends State<ScheduleBody>
         final toggle = () =>
             controller.isOpen ? controller.close() : controller.open();
         if (compact) {
-          return IconButton(
+          return FloatingGlassClusterAction(
             tooltip: selectedName,
             onPressed: toggle,
-            padding: EdgeInsets.zero,
-            constraints: const BoxConstraints.tightFor(width: 42, height: 42),
+            iconColor: selected ? AppColors.accent : AppColors.textSecondary,
+            iconSize: 20,
             icon: loading
+                ? null
+                : state.myListOnly
+                ? Icons.bookmark_rounded
+                : Icons.filter_list_rounded,
+            child: loading
                 ? const SizedBox(
                     width: 18,
                     height: 18,
                     child: CircularProgressIndicator(strokeWidth: 1.8),
                   )
-                : Icon(
-                    state.myListOnly
-                        ? Icons.bookmark_rounded
-                        : Icons.filter_list_rounded,
-                    size: 20,
-                    color: selected
-                        ? AppColors.accent
-                        : AppColors.textSecondary,
-                  ),
+                : null,
           );
         }
         return InkWell(
