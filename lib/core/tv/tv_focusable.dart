@@ -448,25 +448,32 @@ class _TvFocusableState extends State<TvFocusable> {
                 widget.autofocus && (ModalRoute.isCurrentOf(context) ?? true),
             onKeyEvent: _onKey,
             onFocusChange: (f) {
+              if (!mounted) return;
               setState(() => _focused = f);
               if (f) {
-                final margin = widget.focusScrollEdgeMargin;
-                if (margin == null) {
-                  Scrollable.ensureVisible(
-                    context,
-                    alignment: widget.focusScrollAlignment,
-                    duration: widget.focusScrollDuration,
-                    curve: widget.focusScrollCurve,
-                  );
-                } else {
-                  tvRevealInRow(
-                    context,
-                    edgeMargin: margin,
-                    verticalAlignment: widget.focusScrollAlignment,
-                    duration: widget.focusScrollDuration,
-                    curve: widget.focusScrollCurve,
-                  );
-                }
+                // Focus can change while this element is deactivated during
+                // unmount; ancestor lookups then throw. Defer the reveal to
+                // post-frame and re-check mounted.
+                WidgetsBinding.instance.addPostFrameCallback((_) {
+                  if (!mounted) return;
+                  final margin = widget.focusScrollEdgeMargin;
+                  if (margin == null) {
+                    Scrollable.ensureVisible(
+                      context,
+                      alignment: widget.focusScrollAlignment,
+                      duration: widget.focusScrollDuration,
+                      curve: widget.focusScrollCurve,
+                    );
+                  } else {
+                    tvRevealInRow(
+                      context,
+                      edgeMargin: margin,
+                      verticalAlignment: widget.focusScrollAlignment,
+                      duration: widget.focusScrollDuration,
+                      curve: widget.focusScrollCurve,
+                    );
+                  }
+                });
               } else {
                 _okHeld = false;
                 _cancelLongPressTimer();

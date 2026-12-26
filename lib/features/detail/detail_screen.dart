@@ -694,8 +694,9 @@ class _DetailViewState extends State<_DetailView>
   /// The banner zooms with it, then eases back when the finger lifts.
   final ValueNotifier<double> _pull = ValueNotifier<double>(0);
   double _pullFrom = 0;
-  late final AnimationController _pullBack =
-      AnimationController(
+  AnimationController? _pullBackController;
+  AnimationController get _pullBack =>
+      _pullBackController ??= AnimationController(
         vsync: this,
         duration: const Duration(milliseconds: 280),
       )..addListener(() {
@@ -942,7 +943,7 @@ class _DetailViewState extends State<_DetailView>
     _prefetchTimer?.cancel();
     // Back to generic "Browsing" when leaving the detail.
     if (sl.isRegistered<DiscordRpc>()) sl<DiscordRpc>().setBrowsing();
-    _pullBack.dispose();
+    _pullBackController?.dispose();
     _pull.dispose();
     _scrollController.dispose();
     _tint.removeListener(_onTintChanged);

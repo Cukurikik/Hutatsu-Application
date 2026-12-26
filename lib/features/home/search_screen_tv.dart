@@ -165,9 +165,14 @@ class _SearchScreenTvState extends State<SearchScreenTv> {
     setState(() {});
   }
 
+  TvShellTabScope? _shellScope;
+
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
+    // Cache the scope here: listeners can fire while this element is
+    // deactivated during unmount, when ancestor lookups throw.
+    _shellScope = context.dependOnInheritedWidgetOfExactType<TvShellTabScope>();
     _syncShellBackIntercept(context.read<SearchBloc>().state);
   }
 
@@ -176,7 +181,7 @@ class _SearchScreenTvState extends State<SearchScreenTv> {
   /// [IndexedStack] child on Android TV, so rebuilding Search while Home is
   /// visible was freezing the UI for seconds.
   bool get _isActiveShellTab {
-    final scope = TvShellTabScope.maybeOf(context);
+    final scope = _shellScope;
     if (scope == null) return true; // pushed route, not an idle shell tab
     return scope.activeIndex == TvShellTab.search;
   }

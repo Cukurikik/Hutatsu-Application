@@ -140,6 +140,9 @@ class _FakeSearchPrefs extends ChangeNotifier implements SearchPrefs {
   Future<bool> ensureSourceLoaded(String sourceId) async => true;
 
   @override
+  String get tvSearchStyle => 'classic';
+
+  @override
   SearchLayout get layout => SearchLayout.vertical;
 
   @override
