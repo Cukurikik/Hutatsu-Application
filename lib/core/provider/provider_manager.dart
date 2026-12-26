@@ -393,6 +393,28 @@ class _JsHost {
     }
   }
 
+  /// `__callProvider` resolves with `JSON.stringify(result)`, and every
+  /// caller here `jsonDecode`s what a call returns — so the return value
+  /// must stay JSON text. Some providers return a JSON *string* holding an
+  /// object/array (double-encoded); unwrap exactly that one level so those
+  /// callers still decode a Map/List. A plain string result stays quoted
+  /// (`'"one"'`): unquoting it would hand callers bare non-JSON text, which
+  /// broke string-returning methods (e.g. `getText` chapter HTML) at their
+  /// `jsonDecode`.
+  static String _unwrapDoubleEncodedJson(String s) {
+    if (!s.startsWith('"') || !s.endsWith('"')) return s;
+    try {
+      final inner = jsonDecode(s);
+      if (inner is! String) return s;
+      final trimmed = inner.trimLeft();
+      if (!trimmed.startsWith('{') && !trimmed.startsWith('[')) return s;
+      final decoded = jsonDecode(inner);
+      return decoded is Map || decoded is List ? inner : s;
+    } catch (_) {
+      return s;
+    }
+  }
+
   Future<String> _runCall(
     String sourceId,
     String method,
@@ -436,17 +458,11 @@ class _JsHost {
         }
         throw JsRuntimeException(msg);
       }
-      var s = resolved.value;
+      final s = resolved.value;
       if (s.isEmpty || s == 'null') {
         throw JsRuntimeException('$sourceId.$method returned null');
       }
-      if (s.startsWith('"') && s.endsWith('"')) {
-        try {
-          final u = jsonDecode(s);
-          if (u is String) s = u;
-        } catch (_) {}
-      }
-      return s;
+      return _unwrapDoubleEncodedJson(s);
     } finally {
       _suppressCfSolve = wasSuppress;
     }
@@ -531,7 +547,9 @@ class _JsHost {
       if (result.value.isNotEmpty) {
         final payload = jsonDecode(result.value) as Map<String, dynamic>;
         if (payload['ok'] == true) {
-          return (payload['value'] ?? '').toString();
+          return _unwrapDoubleEncodedJson(
+            (payload['value'] ?? '').toString(),
+          );
         }
         final error = (payload['error'] ?? 'unknown provider error').toString();
         throw JsRuntimeException(error);

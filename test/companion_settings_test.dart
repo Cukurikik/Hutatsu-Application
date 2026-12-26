@@ -224,16 +224,12 @@ void main() {
     await font.load();
     AppText.fontFamily = 'Nunito';
     addTearDown(() => AppText.fontFamily = AppText.defaultFontFamily);
+    // Load the icon font from the asset bundle, not a path inside the
+    // Flutter SDK checkout: that layout moved between SDK versions
+    // (materialicons-regular.otf is gone in 3.50), while the bundle key
+    // is stable — same route tv_search_style_test.dart uses.
     final icons = FontLoader('MaterialIcons')
-      ..addFont(
-        Future.value(
-          ByteData.sublistView(
-            File(
-              '${Platform.environment['FLUTTER_ROOT'] ?? '../flutter'}/bin/cache/artifacts/material_fonts/materialicons-regular.otf',
-            ).readAsBytesSync(),
-          ),
-        ),
-      );
+      ..addFont(rootBundle.load('fonts/MaterialIcons-Regular.otf'));
     await icons.load();
     await tester.pumpWidget(
       RepaintBoundary(key: const Key('preview'), child: panel([], inTab: true)),

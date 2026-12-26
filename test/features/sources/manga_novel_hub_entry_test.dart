@@ -281,7 +281,10 @@ void main() {
         // silently returning.
         expect(find.text('Manga & Novel'), findsNothing);
 
-        for (final t in const ['Providers', 'Source health']) {
+        // The mobile Sources landing titles the providers row "Manage
+        // sources" (settingsManageSources); "Providers" is the TV/entry
+        // title and never renders on this phone layout.
+        for (final t in const ['Manage sources', 'Source health']) {
           expect(find.text(t), findsOneWidget, reason: 'tile: $t');
         }
         expect(find.text('Active source'), findsNothing);
@@ -289,7 +292,7 @@ void main() {
         expect(find.text('Auto-update extensions'), findsNothing);
 
         // The surviving entries keep their original relative order.
-        final providersY = tester.getTopLeft(find.text('Providers')).dy;
+        final providersY = tester.getTopLeft(find.text('Manage sources')).dy;
         final healthY = tester.getTopLeft(find.text('Source health')).dy;
         expect(providersY, lessThan(healthY));
       },
@@ -300,7 +303,14 @@ void main() {
     ) async {
       await pumpSettings(tester);
 
-      await tester.enterText(find.byType(TextField), 'manga');
+      // Mobile Settings keeps search behind its header button; the field
+      // only exists once that pill opens.
+      await tester.tap(find.byKey(const ValueKey('settings-search-button')));
+      await tester.pumpAndSettle();
+      await tester.enterText(
+        find.byKey(const ValueKey('settings-search-field')),
+        'manga',
+      );
       await tester.pumpAndSettle();
 
       expect(find.text('Manga & Novel'), findsNothing);

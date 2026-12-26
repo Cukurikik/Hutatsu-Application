@@ -9,7 +9,12 @@ import 'package:cached_network_image/cached_network_image.dart';
 import 'package:cue/cue.dart';
 import 'package:flutter/cupertino.dart' show CupertinoPicker;
 import 'package:flutter/foundation.dart'
-    show ValueListenable, defaultTargetPlatform, TargetPlatform, listEquals;
+    show
+        ValueListenable,
+        defaultTargetPlatform,
+        TargetPlatform,
+        listEquals,
+        visibleForTesting;
 import 'package:flutter/rendering.dart' show RenderRepaintBoundary;
 import 'package:flutter/material.dart';
 import 'package:flutter/cupertino.dart' show CupertinoIcons;
@@ -414,6 +419,12 @@ SearchScreen detailTitleSearchScreen({
       ? stremioSourceId
       : null,
 );
+
+/// Test seam for the iOS-only player warmup on the detail page: CI hosts
+/// are never iOS, so without this the deferred-warmup behaviour could not be
+/// exercised at all. Null (the default) means "ask the platform".
+@visibleForTesting
+bool? debugDetailPlayerWarmupIsIosOverride;
 
 class DetailScreen extends StatelessWidget {
   const DetailScreen({
@@ -831,7 +842,7 @@ class _DetailViewState extends State<_DetailView>
       final prefs = sl<PlaybackPrefs>();
       if (prefs.externalPlayerPackage.isNotEmpty) return;
       // Android phones play on the native mpv screen; only iOS still uses this Flutter core.
-      if (!Platform.isIOS) return;
+      if (!(debugDetailPlayerWarmupIsIosOverride ?? Platform.isIOS)) return;
       _playerWarmupPool = sl<MpvPlayerPool>();
       _playerWarmupPool!.warmUp(libass: prefs.styledSubtitles);
     });

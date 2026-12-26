@@ -1,6 +1,7 @@
 import 'package:flutter/services.dart';
 import 'package:flutter_js/flutter_js.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:hutatsu/core/provider/quickjs_host_lib.dart';
 
 /// LNReader plugins are written for React Native, which hands them a
 /// browser-ish environment for free. This runtime is QuickJS, which ships
@@ -16,6 +17,10 @@ void main() {
   setUpAll(() async {
     final bundle = await rootBundle.loadString('assets/js/lnreader_cheerio.js');
     final harness = await rootBundle.loadString('assets/js/lnreader_harness.js');
+    // On a Linux test host flutter_js cannot dlopen its bridge by bare
+    // soname; preload the pub-cache copy first (no-op elsewhere), exactly
+    // as LnReaderRuntime does before creating its runtime.
+    ensureQuickJsHostLibrary();
     rt = getJavascriptRuntime(xhr: false);
     expect(rt.evaluate(bundle).isError, isFalse);
     expect(rt.evaluate(harness).isError, isFalse);

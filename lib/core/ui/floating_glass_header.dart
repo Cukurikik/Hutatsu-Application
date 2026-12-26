@@ -397,6 +397,19 @@ class FloatingGlassActionGroup extends StatelessWidget {
   final double scrollProgress;
   final EdgeInsetsGeometry padding;
 
+  /// Whether the single child is an icon-sized action, the only shape the
+  /// exact-circle width below is safe for. A labelled action (Schedule's
+  /// filter menu, say) is wider than [height]; forcing it into a circle
+  /// squeezed its Row into a 42px box, overflowing and pushing its tap
+  /// target off the glass.
+  bool get _singleIconAction {
+    if (children.length != 1) return false;
+    final child = children.single;
+    return child is FloatingGlassClusterAction ||
+        child is FloatingGlassCircleButton ||
+        (child is SizedBox && (child.width ?? height) <= height);
+  }
+
   @override
   Widget build(BuildContext context) {
     if (children.isEmpty) return const SizedBox.shrink();
@@ -413,7 +426,7 @@ class FloatingGlassActionGroup extends StatelessWidget {
             child: _flatSurface(
               context,
               height: height,
-              width: children.length == 1 ? height : null,
+              width: _singleIconAction ? height : null,
               radius: height / 2,
               child: Row(mainAxisSize: MainAxisSize.min, children: children),
             ),
@@ -423,8 +436,9 @@ class FloatingGlassActionGroup extends StatelessWidget {
           scrollProgress: scrollProgress,
           child: GlassButton.custom(
             useOwnLayer: !_SharedGlassLayer.of(context),
-            // One action: an exact circle, not a 44x44 capsule's near-oval.
-            width: children.length == 1 ? height : null,
+            // One icon action: an exact circle, not a 44x44 capsule's
+            // near-oval. A wider labelled action sizes the capsule itself.
+            width: _singleIconAction ? height : null,
             height: height,
             quality: style.quality,
             settings: style.settings,

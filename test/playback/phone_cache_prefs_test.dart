@@ -42,8 +42,14 @@ void main() {
     final prefs = PlaybackPrefs();
     await prefs.setPhoneNativeCacheMb(1000000);
     await prefs.setPhoneDiskCacheGb(-1);
-    expect(prefs.phoneNativeCacheMb, 512);
+    // 2000 MB is the ceiling PlaybackPrefs and the buffer/cache screen
+    // share (native memory follows the phone's RAM up to that).
+    expect(prefs.phoneNativeCacheMb, 2000);
     expect(prefs.phoneDiskCacheGb, 1);
+    await Hive.box<dynamic>(
+      PlaybackPrefs.boxName,
+    ).put('phoneNativeCacheMb', 1000000);
+    expect(prefs.phoneNativeCacheMb, 2000);
     await Hive.box<dynamic>(
       PlaybackPrefs.boxName,
     ).put('phoneNativeCacheMb', 'bad');

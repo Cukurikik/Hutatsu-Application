@@ -11,6 +11,22 @@ import 'package:hutatsu/core/ui/poster_card.dart';
 import 'package:hutatsu/features/home/home_screen_tv.dart';
 import 'package:hutatsu/features/home/see_all_screen.dart';
 
+/// The artwork URL a [PosterCard] actually loads. The card draws through an
+/// [Image] over a resized [CachedNetworkImageProvider] (not a
+/// [CachedNetworkImage] widget), so unwrap the provider the same way
+/// poster_card_customization_test.dart does.
+String? artworkUrl(WidgetTester tester) {
+  final image = tester.widget<Image>(
+    find.descendant(
+      of: find.byType(ClipRSuperellipse),
+      matching: find.byType(Image),
+    ),
+  );
+  final provider = image.image;
+  final network = provider is ResizeImage ? provider.imageProvider : provider;
+  return (network as CachedNetworkImageProvider).url;
+}
+
 MediaItem item(String? shape, {String source = 'stremio'}) => MediaItem(
   id: 'a',
   title: 'Title',
@@ -117,12 +133,7 @@ void main() {
           ),
         ),
       );
-      expect(
-        tester
-            .widget<CachedNetworkImage>(find.byType(CachedNetworkImage))
-            .imageUrl,
-        'https://img.example/poster',
-      );
+      expect(artworkUrl(tester), 'https://img.example/poster');
     },
   );
   testWidgets(
@@ -144,12 +155,7 @@ void main() {
           ),
         ),
       );
-      expect(
-        tester
-            .widget<CachedNetworkImage>(find.byType(CachedNetworkImage))
-            .imageUrl,
-        'https://img.example/poster.jpg',
-      );
+      expect(artworkUrl(tester), 'https://img.example/poster.jpg');
     },
   );
   test('only known Stremio poster shapes override the existing layout', () {

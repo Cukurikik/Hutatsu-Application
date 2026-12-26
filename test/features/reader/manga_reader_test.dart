@@ -2781,6 +2781,11 @@ void main() {
       expect(platform.recognizeCalls, 4);
       expect(onlineTranslationCalls, 3);
 
+      // The page images go through flutter_cache_manager, whose CacheStore
+      // schedules a one-shot 10s cleanup timer when it first reads its
+      // database. Let it fire here, or the binding fails the test for a
+      // timer still pending after disposal.
+      await tester.pump(const Duration(seconds: 11));
       await disposeHarness(tester);
       await tester.runAsync(() => testFilesDir.delete(recursive: true));
     });

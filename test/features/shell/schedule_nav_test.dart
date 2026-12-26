@@ -29,6 +29,8 @@ import 'package:hutatsu/core/models/home_section.dart';
 import 'package:hutatsu/core/models/media_item.dart';
 import 'package:hutatsu/core/playback/list_status_store.dart';
 import 'package:hutatsu/core/playback/my_list.dart';
+import 'package:hutatsu/core/playback/resume_store.dart';
+import 'package:hutatsu/core/playback/series_groups.dart';
 import 'package:hutatsu/core/playback/playback_prefs.dart';
 import 'package:hutatsu/core/playback/search_history.dart';
 import 'package:hutatsu/core/playback/search_prefs.dart';
@@ -327,6 +329,22 @@ class _FakeAnnouncementService extends AnnouncementService {
   Future<List<Announcement>> check() async => const [];
 }
 
+/// MyListScreen builds its cubit from this store (phone and TV alike);
+/// without a registration the BlocProvider create throws and the cast on
+/// unmount fails. Same fake root_shell_tv_test.dart registers.
+class _FakeSeriesGroupStore implements SeriesGroupStore {
+  @override
+  final ValueNotifier<int> revision = ValueNotifier<int>(0);
+  @override
+  List<SeriesGroup> all() => const [];
+  @override
+  SeriesGroup? groupOf(String key) => null;
+  @override
+  Future<void> purgeTitle(String key) async {}
+  @override
+  noSuchMethod(Invocation i) => super.noSuchMethod(i);
+}
+
 // ── Test ─────────────────────────────────────────────────────────────────
 
 void main() {
@@ -393,6 +411,11 @@ void main() {
     sl.registerSingleton<SourceRepository>(fakeRepo);
     sl.registerSingleton<CatalogueRepository>(fakeRepo);
     sl.registerSingleton<MyListStore>(_FakeMyListStore());
+    sl.registerSingleton<SeriesGroupStore>(_FakeSeriesGroupStore());
+    // The TV Downloads page reads this in build; the phone pages never do,
+    // which is why only the TV shell test tripped over its absence.
+    await ResumeStore.init();
+    sl.registerSingleton<ResumeStore>(ResumeStore());
     sl.registerSingleton<SearchHistory>(_FakeSearchHistory());
     sl.registerSingleton<SearchPrefs>(_FakeSearchPrefs());
     sl.registerSingleton<SearchSourcePrefs>(_FakeSearchSourcePrefs());
@@ -445,6 +468,12 @@ void main() {
     of: find.byType(AnimatedSlide),
     matching: find.text(label),
   );
+
+  // The liquid tab bar's indicator renders a second, selected copy of the
+  // tabs near the active one, so a label can exist twice in the dock.
+  // Interactions aim at the first (the tab itself); existence assertions
+  // keep using dockLabel above.
+  Finder dockTap(String label) => dockLabel(label).first;
 
   for (final style in NavBarStyle.values) {
     testWidgets('Stremio hides only the mode dock (${style.name})', (
@@ -499,11 +528,22 @@ void main() {
       expect(modes, findsNothing);
       expect(navigation, findsOneWidget);
       if (style == NavBarStyle.liquid) {
-        expect(tester.getSize(navigation).width, closeTo(expandedWidth, 1));
+        // Hiding the mode dock also drops its reserved slot from the bar:
+        // the open bar keeps the missing button's 56px + 8px gap (and the
+        // 4px menu-side padding) out, and the collapsed bar drops the
+        // 12px gap + 50px button. That compacting is the design
+        // (_LiquidGlassTabBar); pin the exact amounts so it can't drift.
+        expect(
+          tester.getSize(navigation).width,
+          closeTo(expandedWidth - 68, 1),
+        );
         dockCollapsedByScroll.value = true;
         await tester.pump();
         await tester.pump(const Duration(milliseconds: 500));
-        expect(tester.getSize(navigation).width, closeTo(collapsedWidth!, 1));
+        expect(
+          tester.getSize(navigation).width,
+          closeTo(collapsedWidth! - 62, 1),
+        );
         DockScrollCollapse.reset();
         await tester.pump();
         await tester.pump(const Duration(milliseconds: 500));
@@ -554,17 +594,20 @@ void main() {
       await tester.pumpWidget(wrap(const RootShell()));
       await tester.pump(const Duration(milliseconds: 250));
 
+      // No universal search bar sits above the dock — search lives in the
+      // Home header (and as an opt-in dock tab), so nothing keyed that way
+      // may appear on any tab.
       expect(
         find.byKey(const ValueKey('shell-universal-search')),
-        findsOneWidget,
+        findsNothing,
       );
 
-      await tester.tap(dockLabel('My List'));
+      await tester.tap(dockTap('My List'));
       await tester.pump(const Duration(milliseconds: 300));
       expect(find.byType(MyListScreen), findsOneWidget);
       expect(find.byType(SettingsScreen), findsNothing);
 
-      await tester.tap(dockLabel('Profile'));
+      await tester.tap(dockTap('Profile'));
       await tester.pump(const Duration(milliseconds: 300));
 
       final settings = tester.widget<SettingsScreen>(
@@ -585,18 +628,21 @@ void main() {
         isFalse,
       );
 
-      await tester.tap(dockLabel('My List'));
+      await tester.tap(dockTap('My List'));
       await tester.pump(const Duration(milliseconds: 300));
       expect(find.byType(MyListScreen), findsOneWidget);
       expect(
         find.byKey(const ValueKey('shell-universal-search')),
-        findsOneWidget,
+        findsNothing,
       );
     },
   );
 
+  // There is no universal search bar above the dock (search lives in the
+  // Home header / opt-in Search tab); what morphs on scroll at 360dp is
+  // the liquid dock itself, beside the 56px mode menu.
   testWidgets(
-    'universal search bar morphs to bottom-left 56x56 on 360dp scroll',
+    'liquid dock morphs compact beside the mode menu on 360dp scroll',
     (tester) async {
       tester.view.physicalSize = const Size(360, 800);
       tester.view.devicePixelRatio = 1;
@@ -608,34 +654,33 @@ void main() {
       await tester.pumpWidget(wrap(const RootShell()));
       await tester.pump(const Duration(milliseconds: 250));
 
-      final searchFinder = find.byKey(const ValueKey('shell-universal-search'));
       final barFinder = find.byType(GlassTabBar);
       final menuFinder = find.byType(GlassMenu);
-      expect(searchFinder, findsOneWidget);
+      expect(
+        find.byKey(const ValueKey('shell-universal-search')),
+        findsNothing,
+      );
       expect(barFinder, findsOneWidget);
       expect(menuFinder, findsOneWidget);
-      expect(tester.getSize(searchFinder), const Size(336, 54));
-      expect(
-        tester.getRect(searchFinder).bottom,
-        lessThan(tester.getRect(barFinder).top),
-      );
+      // 360 - 12 (left) - 8 (menu side) wide, 60 tall expanded.
+      expect(tester.getSize(barFinder), const Size(340, 60));
+      expect(tester.getSize(menuFinder), const Size(56, 56));
 
       dockCollapsedByScroll.value = true;
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 350));
 
-      final searchRect = tester.getRect(searchFinder);
-      final barRect = tester.getRect(barFinder);
-      final menuRect = tester.getRect(menuFinder);
-      expect(searchRect.size, const Size(56, 56));
-      expect(menuRect.size, const Size(56, 56));
-      expect(searchRect.right, lessThanOrEqualTo(barRect.left + 0.1));
-      expect(barRect.right, lessThanOrEqualTo(menuRect.left + 0.1));
+      // Collapsed: four 52px tabs + 8 padding + 12 gap + 50 menu button,
+      // 50 tall; the menu keeps its 56px box.
+      expect(tester.getSize(barFinder), const Size(278, 50));
+      expect(tester.getSize(menuFinder), const Size(56, 56));
       expect(tester.takeException(), isNull);
 
-      await tester.tap(searchFinder);
-      await tester.pump(const Duration(milliseconds: 400));
-      expect(find.byType(SearchScreen), findsOneWidget);
+      DockScrollCollapse.reset();
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 350));
+      expect(tester.getSize(barFinder), const Size(340, 60));
+      expect(tester.takeException(), isNull);
     },
   );
 
@@ -661,6 +706,15 @@ void main() {
   // purely visual change quietly broke, and would break again:
   testWidgets('every dock tab keeps a tappable box and a name', (tester) async {
     sl.registerSingleton<AppMode>(const AppMode(isTv: false));
+    // This pins the classic frosted dock (dockPill); the default style is
+    // liquid now, so ask for dock explicitly like the Stremio test does.
+    final nav = NavPrefs();
+    sl.registerSingleton<NavPrefs>(nav);
+    await tester.runAsync(() async {
+      await NavPrefs.init();
+      await nav.setStyle(NavBarStyle.dock);
+      await nav.setKeepDockExpanded(false);
+    });
     await tester.pumpWidget(wrap(const RootShell()));
     await tester.pumpAndSettle();
 
@@ -730,7 +784,9 @@ void main() {
 
     await tester.pumpWidget(wrap(const RootShell()));
     await tester.pumpAndSettle();
-    await tester.longPress(dockLabel('Profile'));
+    await tester.longPress(
+      find.byKey(const ValueKey('dock-profile-tab')).first,
+    );
     await tester.pumpAndSettle();
 
     expect(
@@ -762,7 +818,9 @@ void main() {
 
     await tester.pumpWidget(wrap(const RootShell()));
     await tester.pumpAndSettle();
-    await tester.longPress(dockLabel('Profile'));
+    await tester.longPress(
+      find.byKey(const ValueKey('dock-profile-tab')).first,
+    );
     await tester.pumpAndSettle();
 
     final sheet = find.byKey(const ValueKey('profile-switcher-sheet'));
@@ -869,11 +927,11 @@ void main() {
     await pumpHomeAnimations(tester);
     expect(myList, findsNothing);
 
-    await tester.tap(dockLabel('My List'));
+    await tester.tap(dockTap('My List'));
     await pumpHomeAnimations(tester);
     final myListElement = tester.element(myList);
 
-    await tester.tap(dockLabel('Home'));
+    await tester.tap(dockTap('Home'));
     await pumpHomeAnimations(tester);
     expect(tester.element(myList), same(myListElement));
   });
@@ -888,12 +946,12 @@ void main() {
     final myList = find.byType(MyListScreen, skipOffstage: false);
     final homeWidget = tester.widget(home);
 
-    await tester.tap(dockLabel('My List'));
+    await tester.tap(dockTap('My List'));
     await pumpHomeAnimations(tester);
     expect(tester.widget(home), same(homeWidget));
     final myListWidget = tester.widget(myList);
 
-    await tester.tap(dockLabel('Home'));
+    await tester.tap(dockTap('Home'));
     await pumpHomeAnimations(tester);
     expect(tester.widget(home), same(homeWidget));
     expect(tester.widget(myList), same(myListWidget));

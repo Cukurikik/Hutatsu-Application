@@ -20,6 +20,7 @@ import 'package:hutatsu/core/repository/catalogue_repository.dart';
 import 'package:hutatsu/core/repository/source_repository.dart';
 import 'package:hutatsu/core/search/title_suggestion_service.dart';
 import 'package:hutatsu/core/state/active_source_cubit.dart';
+import 'package:hutatsu/core/ui/floating_glass_header.dart';
 import 'package:hutatsu/core/zmode/zmode_prefs.dart';
 import 'package:hutatsu/features/home/search_screen.dart';
 import 'package:hutatsu/features/search/bloc/search_bloc.dart';
@@ -247,21 +248,17 @@ void main() {
     await t.pumpWidget(harness('stremio'));
     await t.pump(const Duration(milliseconds: 300));
 
-    final fieldDecorations = t.widgetList<DecoratedBox>(
+    // The rounded field is the floating glass pill now (the radius-26
+    // DecoratedBox only renders when the glass header is off): a 44-tall
+    // pill whose corner radius defaults to half its height.
+    final pill = t.widget<FloatingGlassPill>(
       find.ancestor(
         of: find.byType(TextField),
-        matching: find.byType(DecoratedBox),
+        matching: find.byType(FloatingGlassPill),
       ),
     );
-    expect(
-      fieldDecorations.any(
-        (box) =>
-            box.decoration is BoxDecoration &&
-            (box.decoration as BoxDecoration).borderRadius ==
-                BorderRadius.circular(26),
-      ),
-      isTrue,
-    );
+    expect(pill.height, 44);
+    expect(pill.borderRadius ?? pill.height! / 2, 22);
     expect(find.text('Source stremio'), findsNothing);
     expect(find.byIcon(Icons.tune_rounded), findsOneWidget);
 

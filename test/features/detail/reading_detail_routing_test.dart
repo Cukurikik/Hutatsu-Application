@@ -637,6 +637,10 @@ void main() {
           ? 'reading detail does not prepare a video player'
           : 'external player selection does not prepare mpv',
       (tester) async {
+        // Warmup is iOS-only in production; pretend to be iOS so this
+        // proves the reading/external guards, not the CI host's platform.
+        debugDetailPlayerWarmupIsIosOverride = true;
+        addTearDown(() => debugDetailPlayerWarmupIsIosOverride = null);
         final pool = _WarmupPool();
         sl.registerSingleton<MpvPlayerPool>(pool);
         if (!reading) {
@@ -669,6 +673,10 @@ void main() {
   testWidgets('video preparation is deferred and freed when detail closes', (
     tester,
   ) async {
+    // Warmup is iOS-only in production (Android plays on the native mpv
+    // screen); pretend to be iOS so the deferred warmup runs on CI hosts.
+    debugDetailPlayerWarmupIsIosOverride = true;
+    addTearDown(() => debugDetailPlayerWarmupIsIosOverride = null);
     final pool = _WarmupPool();
     sl.registerSingleton<MpvPlayerPool>(pool);
     final stub = _StubSourceRepository(_animeDetail);

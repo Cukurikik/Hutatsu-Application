@@ -715,6 +715,10 @@ class _LiquidNavDock extends StatelessWidget {
     DockTab tab, {
     required bool selected,
   }) => GestureDetector(
+    // The liquid tab bar renders the label itself with no per-tab gesture,
+    // so this icon is the whole long-press target; the key lets tests aim
+    // at it instead of the inert label.
+    key: const ValueKey('dock-profile-tab'),
     behavior: HitTestBehavior.opaque,
     onTap: () => onSelected(tab),
     onLongPress: () => unawaited(openProfileSwitcher(context)),

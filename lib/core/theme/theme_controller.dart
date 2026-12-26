@@ -186,7 +186,13 @@ class ThemeController {
 
   /// Clamps a pick to a dark tone, keeping its hue and saturation. Only the
   /// value changes, so a vivid red still reads as red — just a background red.
+  ///
+  /// The stock Sakura Glass background passes through untouched: it is light
+  /// by design with dark ink text on it, so it is already safe, and the
+  /// picker's Reset hands exactly this colour back — darkening it turned a
+  /// reset into a grey background instead of the stock one.
   static Color darkened(Color colour) {
+    if (colour == AppColors.defaultBg) return colour;
     final hsv = HSVColor.fromColor(colour);
     return hsv.value <= maxBackgroundValue
         ? colour
