@@ -48,6 +48,7 @@ import 'package:hutatsu/core/supabase/supabase_service.dart';
 import 'package:hutatsu/core/tracker/tracker_hub.dart';
 import 'package:hutatsu/core/trailer/trailer_service.dart';
 import 'package:hutatsu/features/detail/detail_screen.dart';
+import 'package:hutatsu/features/player/episode_player_route.dart';
 import 'package:hutatsu/features/player/player_screen.dart';
 import 'package:hutatsu/features/player/mpv_player_pool.dart';
 import 'package:hutatsu/features/reader/novel_reader_screen.dart';
@@ -106,6 +107,12 @@ class _StubSourceRepository implements SourceRepository {
       VideoSource(url: 'https://test/video.m3u8', quality: '1080p'),
     ];
   }
+
+  @override
+  Future<({List<VideoSource> sources, bool done})> polledSources(
+    String episodeUrl, {
+    String? sourceId,
+  }) async => (sources: const [], done: true);
 
   @override
   void prefetch(String url, {String? sourceId}) {
@@ -537,9 +544,8 @@ const _animeDetail = MediaDetail(
 /// fires synchronously as part of `Navigator.push`, before any rebuild, so
 /// checking it right after `tester.tap()` (with no follow-up `pump()`) never
 /// triggers the destination route's build. Storing the route (not just a
-/// count) lets the test call its `builder` directly afterward — that
-/// constructs the `PlayerScreen` WIDGET (a plain field-holding object) without
-/// ever creating its `State`, so it's safe to assert the concrete type.
+/// count) lets the test call `EpisodePlayerRoute.buildContent` directly
+/// afterward — constructing the pushed content without creating its State.
 class _RecordingNavigatorObserver extends NavigatorObserver {
   final List<Route<dynamic>> pushed = [];
 
@@ -1292,15 +1298,13 @@ void main() {
       await tester.tap(find.text('Play').first);
       expect(observer.pushed.length, before + 1);
 
-      // Precise, not just "something got pushed": build the pushed route's
-      // widget (never its State — see the class doc above) and assert it's
-      // actually PlayerScreen, so a refactor that pushed some other route
-      // would fail this test.
-      final pushedRoute = observer.pushed.last as MaterialPageRoute;
-      final pushedWidget = pushedRoute.builder(
+      // Verify the custom route contains PlayerScreen without mounting its
+      // State, which would initialize media_kit in this lightweight test.
+      final pushedRoute = observer.pushed.last as EpisodePlayerRoute;
+      final pushedContent = pushedRoute.buildContent(
         tester.element(find.byType(DetailScreen)),
-      );
-      expect(pushedWidget, isA<PlayerScreen>());
+      ) as KeyedSubtree;
+      expect(pushedContent.child, isA<PlayerScreen>());
       expect(sourceRepository.sourceCalls, isEmpty);
     });
   }

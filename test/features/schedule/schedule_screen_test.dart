@@ -195,7 +195,8 @@ void main() {
       ),
       const Size(24, 24),
     );
-    expect(find.text('All'), findsNWidgets(2));
+    expect(find.text('All'), findsOneWidget);
+    expect(find.byTooltip('All'), findsOneWidget);
     expect(find.text('My List'), findsOneWidget);
     expect(find.text('AniList'), findsOneWidget);
     expect(find.text('MAL'), findsOneWidget);

@@ -2787,6 +2787,7 @@ void main() {
       expect(onlineTranslationCalls, 3);
 
       await disposeHarness(tester);
+      await tester.pump(const Duration(seconds: 10));
       await tester.runAsync(() => testFilesDir.delete(recursive: true));
     });
 
