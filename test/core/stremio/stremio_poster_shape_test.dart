@@ -14,7 +14,7 @@ import 'package:hutatsu/features/home/see_all_screen.dart';
 String _posterImageUrl(WidgetTester tester) {
   final image = tester.widget<Image>(find.byType(Image));
   final provider = image.image;
-  final source = provider is ResizeImage ? provider.image : provider;
+  final source = provider is ResizeImage ? provider.imageProvider : provider;
   return (source as CachedNetworkImageProvider).url;
 }
 
