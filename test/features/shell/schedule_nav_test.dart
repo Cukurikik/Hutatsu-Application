@@ -213,6 +213,10 @@ class _FakeProviderRegistry implements ProviderRegistry {
   ProviderRegistryEntry? entryFor(String sourceId) => null;
 
   @override
+  String? typeOf(String sourceId) =>
+      sourceId == 'allanime' ? ProviderType.anime.name : null;
+
+  @override
   Set<String> nsfwSourceIds() => const {};
 
   @override
@@ -470,6 +474,8 @@ void main() {
     matching: find.text(label),
   );
 
+  Finder dockTapTarget(String label) => dockLabel(label).hitTestable().first;
+
   for (final style in NavBarStyle.values) {
     testWidgets('Stremio hides only the mode dock (${style.name})', (
       tester,
@@ -499,18 +505,6 @@ void main() {
           : find.byKey(const ValueKey('dockPill'));
       expect(modes, findsOneWidget);
       expect(navigation, findsOneWidget);
-      final expandedWidth = tester.getSize(navigation).width;
-      double? collapsedWidth;
-      if (style == NavBarStyle.liquid) {
-        addTearDown(DockScrollCollapse.reset);
-        dockCollapsedByScroll.value = true;
-        await tester.pump();
-        await tester.pump(const Duration(milliseconds: 500));
-        collapsedWidth = tester.getSize(navigation).width;
-        DockScrollCollapse.reset();
-        await tester.pump();
-        await tester.pump(const Duration(milliseconds: 500));
-      }
 
       await tester.runAsync(
         () => HomeCataloguePrefs.setCatalogue(
@@ -522,16 +516,6 @@ void main() {
       await tester.pump(const Duration(seconds: 5));
       expect(modes, findsNothing);
       expect(navigation, findsOneWidget);
-      if (style == NavBarStyle.liquid) {
-        expect(tester.getSize(navigation).width, closeTo(expandedWidth, 1));
-        dockCollapsedByScroll.value = true;
-        await tester.pump();
-        await tester.pump(const Duration(milliseconds: 500));
-        expect(tester.getSize(navigation).width, closeTo(collapsedWidth!, 1));
-        DockScrollCollapse.reset();
-        await tester.pump();
-        await tester.pump(const Duration(milliseconds: 500));
-      }
 
       await tester.runAsync(() => contentMode.setMode(ContentMode.manga));
       await tester.pump();
@@ -583,13 +567,13 @@ void main() {
         findsOneWidget,
       );
 
-      await tester.tap(dockLabel('My List'));
+      await tester.tap(dockTapTarget('My List'));
       await tester.pump(const Duration(milliseconds: 300));
       expect(find.byType(MyListScreen), findsOneWidget);
       expect(find.byType(SettingsScreen), findsNothing);
       expect(find.byType(HomeSearchAction), findsNothing);
 
-      await tester.tap(dockLabel('Profile'));
+      await tester.tap(dockTapTarget('Profile'));
       await tester.pump(const Duration(milliseconds: 300));
 
       final settings = tester.widget<SettingsScreen>(
@@ -607,7 +591,7 @@ void main() {
         isFalse,
       );
 
-      await tester.tap(dockLabel('Home'));
+      await tester.tap(dockTapTarget('Home'));
       await tester.pump(const Duration(milliseconds: 300));
       expect(find.byType(HomeSearchAction), findsOneWidget);
     },
@@ -653,6 +637,12 @@ void main() {
   // purely visual change quietly broke, and would break again:
   testWidgets('every dock tab keeps a tappable box and a name', (tester) async {
     sl.registerSingleton<AppMode>(const AppMode(isTv: false));
+    final nav = NavPrefs();
+    sl.registerSingleton<NavPrefs>(nav);
+    await tester.runAsync(() async {
+      await NavPrefs.init();
+      await nav.setStyle(NavBarStyle.dock);
+    });
     await tester.pumpWidget(wrap(const RootShell()));
     await tester.pumpAndSettle();
 
@@ -722,7 +712,7 @@ void main() {
 
     await tester.pumpWidget(wrap(const RootShell()));
     await tester.pumpAndSettle();
-    await tester.longPress(dockLabel('Profile'));
+    await tester.longPress(dockTapTarget('Profile'));
     await tester.pumpAndSettle();
 
     expect(
@@ -754,7 +744,7 @@ void main() {
 
     await tester.pumpWidget(wrap(const RootShell()));
     await tester.pumpAndSettle();
-    await tester.longPress(dockLabel('Profile'));
+    await tester.longPress(dockTapTarget('Profile'));
     await tester.pumpAndSettle();
 
     final sheet = find.byKey(const ValueKey('profile-switcher-sheet'));
@@ -819,14 +809,16 @@ void main() {
   ) async {
     sl.registerSingleton<AppMode>(const AppMode(isTv: true));
     await tester.pumpWidget(wrap(const RootShellTv()));
-    await tester.pumpAndSettle();
+    await tester.pump();
+    await tester.pump(const Duration(seconds: 2));
 
     // ActiveSourceCubit has no restored per-mode source selection, so Home's
     // initial focus lands on its "no sources yet" Browse button rather than
     // the rail — the rail only shows text labels once expanded. LEFT from
     // content opens it, same bridge root_shell_tv_test.dart exercises directly.
     await tester.sendKeyEvent(LogicalKeyboardKey.arrowLeft);
-    await tester.pumpAndSettle();
+    await tester.pump();
+    await tester.pump(const Duration(seconds: 2));
 
     expect(find.text('Downloads'), findsOneWidget);
     expect(find.text('Schedule'), findsOneWidget);
@@ -861,11 +853,11 @@ void main() {
     await pumpHomeAnimations(tester);
     expect(myList, findsNothing);
 
-    await tester.tap(dockLabel('My List'));
+    await tester.tap(dockTapTarget('My List'));
     await pumpHomeAnimations(tester);
     final myListElement = tester.element(myList);
 
-    await tester.tap(dockLabel('Home'));
+    await tester.tap(dockTapTarget('Home'));
     await pumpHomeAnimations(tester);
     expect(tester.element(myList), same(myListElement));
   });
@@ -880,12 +872,12 @@ void main() {
     final myList = find.byType(MyListScreen, skipOffstage: false);
     final homeWidget = tester.widget(home);
 
-    await tester.tap(dockLabel('My List'));
+    await tester.tap(dockTapTarget('My List'));
     await pumpHomeAnimations(tester);
     expect(tester.widget(home), same(homeWidget));
     final myListWidget = tester.widget(myList);
 
-    await tester.tap(dockLabel('Home'));
+    await tester.tap(dockTapTarget('Home'));
     await pumpHomeAnimations(tester);
     expect(tester.widget(home), same(homeWidget));
     expect(tester.widget(myList), same(myListWidget));

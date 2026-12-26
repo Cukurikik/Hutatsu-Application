@@ -13,6 +13,11 @@ on:
         description: "Optional test file or directory; empty runs the full suite"
         required: false
         type: string
+      update_goldens:
+        description: "Update goldens for the selected test target"
+        required: false
+        default: false
+        type: boolean
 
 concurrency:
   group: build-test-${{ github.workflow }}-${{ github.ref }}
@@ -24,6 +29,7 @@ permissions:
 jobs:
   analyze:
     name: Analyze
+    if: github.event_name != 'workflow_dispatch' || inputs.test_target == ''
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
@@ -64,12 +70,30 @@ jobs:
       - name: Run tests
         env:
           TEST_TARGET: ${{ inputs.test_target }}
+          UPDATE_GOLDENS: ${{ inputs.update_goldens }}
         run: |
-          if [ -n "$TEST_TARGET" ]; then
+          if [ "$UPDATE_GOLDENS" = "true" ]; then
+            if [ "$TEST_TARGET" != "test/companion_settings_test.dart" ]; then
+              echo "Golden updates require test/companion_settings_test.dart." >&2
+              exit 1
+            fi
+            flutter test --update-goldens "$TEST_TARGET"
+          elif [ -n "$TEST_TARGET" ]; then
             flutter test "$TEST_TARGET"
           else
             flutter test
           fi
+
+      - name: Upload updated Flutter goldens
+        if: inputs.update_goldens
+        uses: actions/upload-artifact@v4
+        with:
+          name: updated-flutter-goldens
+          path: |
+            test/goldens/remote.png
+            test/goldens/remote_idle.png
+          if-no-files-found: error
+          retention-days: 7
 
       - name: Upload Flutter test failure artifacts
         if: failure()
@@ -82,6 +106,7 @@ jobs:
 
   build:
     name: Build Android APK
+    if: github.event_name != 'workflow_dispatch' || inputs.test_target == ''
     runs-on: ubuntu-latest
     timeout-minutes: 60
     env:
