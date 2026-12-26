@@ -2,10 +2,10 @@ import 'package:flutter/material.dart';
 
 abstract class AppColors {
   /// The default near-black background.
-  static const Color defaultBg = Color(0xFF0B0B0F);
+  static const Color defaultBg = Color(0xFF141013);
 
-  static const Color defaultSurface = Color(0xFF16161C);
-  static const Color defaultSurface2 = Color(0xFF20212A);
+  static const Color defaultSurface = Color(0xFF20181B);
+  static const Color defaultSurface2 = Color(0xFF2B2024);
 
   /// Background + card surfaces. Runtime-mutable for the AMOLED (pure-black)
   /// toggle: set by [ThemeController] at startup. Default to the original
@@ -20,11 +20,18 @@ abstract class AppColors {
   /// even darker (closer to the background) or toward 1 for lighter.
   static Color get settingsCard => Color.lerp(bg, surface, 0.5)!;
   static const textPrimary = Color(0xFFFFFFFF);
-  static const textSecondary = Color(0xFFA7A7B2);
-  static const textTertiary = Color(0xFF6E6E78);
+  static const textSecondary = Color(0xFFC9BBAE);
+  static const textTertiary = Color(0xFF9A8A7E);
   static const hairline = Color(0x14FFFFFF);
 
-  /// The original coral-red signature — the default accent.
+  /// Torii palette (owner-picked mark): vermilion gate, cream ground, warm ink.
+  static const Color cream = Color(0xFFF7EFE0);
+  static const Color vermilion = Color(0xFFE34234);
+  static const Color vermilionDeep = Color(0xFFB92C1E);
+  static const Color gold = Color(0xFFD9A441);
+  static const Color ink = Color(0xFF141013);
+
+  /// Vermilion torii signature — the default accent.
   static const Color defaultAccent = Color(0xFFE34234);
 
   /// The app-wide accent. Runtime-mutable so it can be themed: set once at
@@ -41,7 +48,7 @@ abstract class AppColors {
   static const scrim = LinearGradient(
     begin: Alignment.bottomCenter,
     end: Alignment.topCenter,
-    colors: [Color(0xF20B0B0F), Color(0x000B0B0F)],
+    colors: [Color(0xF2141013), Color(0x00141013)],
     stops: [0.0, 0.65],
   );
 }

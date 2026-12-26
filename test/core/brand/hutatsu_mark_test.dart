@@ -58,14 +58,14 @@ void main() {
       }
     });
 
-    test('the blade really is the long thin one', () {
-      // The splash throws the blade along its own axis and reveals the rest in
-      // its wake; if these two were ever swapped the animation would be
-      // nonsense, and the shapes are the only thing that says which is which.
-      final blade = HutatsuMark.blade.getBounds();
-      final crescent = HutatsuMark.crescent.getBounds();
-      expect(blade.longestSide / blade.shortestSide, greaterThan(1.2));
-      expect(blade.longestSide, greaterThan(crescent.longestSide * 0.9));
+    test('torii parts have their shapes', () {
+      final frame = HutatsuMark.frame.getBounds();
+      final play = HutatsuMark.play.getBounds();
+      final beam = HutatsuMark.beam.getBounds();
+      expect(frame.width, greaterThan(200));
+      expect(play.width, lessThan(frame.width));
+      expect(beam.width, greaterThan(frame.width));
+      expect(identical(HutatsuMark.crescent, HutatsuMark.frame), isTrue);
     });
 
     test('paths are cached, not reparsed on every frame', () {
