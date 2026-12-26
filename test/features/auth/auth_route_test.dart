@@ -76,7 +76,7 @@ void main() {
 
   test('selects and caches VPS endpoint and public key together', () async {
     final decision = await resolver(manifest()).resolve();
-    expect(decision.route.url, 'https://sb.hutatsu.online');
+    expect(decision.route.url, Environment.vpsAuthUrl);
     expect(decision.route.anonKey, anonKey());
     expect(decision.changed, isTrue);
     expect(prefs.getString(AuthRouteResolver.cacheKey), isNotNull);

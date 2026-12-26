@@ -152,7 +152,12 @@ void main() {
       find.byKey(const ValueKey('schedule-filter-source')),
       findsOneWidget,
     );
-    await tester.tap(find.byKey(const ValueKey('schedule-filter-source')));
+    await tester.tap(
+      find.descendant(
+        of: find.byKey(const ValueKey('schedule-filter-source')),
+        matching: find.byType(InkWell),
+      ),
+    );
     await tester.pumpAndSettle();
     final filterRect = tester.getRect(
       find.byKey(const ValueKey('schedule-filter-source')),

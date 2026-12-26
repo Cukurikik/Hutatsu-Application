@@ -2,8 +2,12 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:flutter_js/flutter_js.dart';
 import 'package:flutter/services.dart';
 
+import 'package:hutatsu/core/provider/quickjs_host_lib.dart';
+
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
+  ensureQuickJsHostLibrary();
+
   test('committed cheerio bundle parses HTML in QuickJS', () async {
     final bundle = await rootBundle.loadString('assets/js/lnreader_cheerio.js');
     final rt = getJavascriptRuntime(xhr: false);

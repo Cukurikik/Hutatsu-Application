@@ -2,6 +2,8 @@ import 'package:flutter/services.dart';
 import 'package:flutter_js/flutter_js.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import 'package:hutatsu/core/provider/quickjs_host_lib.dart';
+
 /// LNReader plugins are written for React Native, which hands them a
 /// browser-ish environment for free. This runtime is QuickJS, which ships
 /// almost none of it — so every global a plugin assumes has to be polyfilled
@@ -10,6 +12,7 @@ import 'package:flutter_test/flutter_test.dart';
 /// "decryption error" for a missing TextEncoder), so they're pinned here.
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
+  ensureQuickJsHostLibrary();
 
   late JavascriptRuntime rt;
 

@@ -1,11 +1,11 @@
 // Task 11: the Detail screen routes reading-type (manga/novel) titles to the
 // reader instead of the video player.
 //
-// Harness mirrors detail_screen_tv_test.dart's lightweight GetIt stubs (no
-// Hive, no platform channels), but pumps the PHONE DetailScreen with
-// AppMode(isTv: false). Unlike DetailScreenTv (which reads a DetailCubit from
-// an ancestor BlocProvider), DetailScreen builds its own cubit internally, so
-// we just pump DetailScreen(item:) directly and let it load.
+// Harness mirrors detail_screen_tv_test.dart's lightweight GetIt stubs and
+// isolated Hive boxes, but pumps the PHONE DetailScreen with AppMode(isTv:
+// false). Unlike DetailScreenTv (which reads a DetailCubit from an ancestor
+// BlocProvider), DetailScreen builds its own cubit internally, so we just pump
+// DetailScreen(item:) directly and let it load.
 
 import 'dart:io';
 
@@ -40,6 +40,7 @@ import 'package:hutatsu/core/provider/base_provider.dart';
 import 'package:hutatsu/core/provider/provider_registry.dart';
 import 'package:hutatsu/core/reading/read_history.dart';
 import 'package:hutatsu/core/reading/read_store.dart';
+import 'package:hutatsu/core/reading/reader_overrides.dart';
 import 'package:hutatsu/core/reading/reader_prefs.dart';
 import 'package:hutatsu/core/repository/catalogue_repository.dart';
 import 'package:hutatsu/core/repository/source_repository.dart';
@@ -572,6 +573,9 @@ void main() {
         );
 
     await sl.reset();
+    readerPrefsDir = await Directory.systemTemp.createTemp('reader_prefs_test');
+    Hive.init(readerPrefsDir.path);
+    await ViewerProfileStore.init();
     sl.registerSingleton<AppMode>(const AppMode(isTv: false));
     sl.registerSingleton<ViewerProfileStore>(ViewerProfileStore());
     sl.registerSingleton<AuthCubit>(_FakeAuthCubit());
@@ -589,9 +593,11 @@ void main() {
     // novel reader reads a growing list of its getters (comfort, typography,
     // pagination…) on mount, and every one already has a sensible default.
     // Same disposable-Hive pattern as read_history_test.dart.
-    readerPrefsDir = await Directory.systemTemp.createTemp('reader_prefs_test');
-    Hive.init(readerPrefsDir.path);
     await ReaderPrefs.init();
+    // These are also initialized by app bootstrap; reader/detail paths can
+    // reach their boxes through inherited store behavior and reader defaults.
+    await ReaderOverrideStore.init();
+    await ReadStore.init();
     sl.registerSingleton<ReaderPrefs>(ReaderPrefs());
     // Chapter downloads: the per-chapter download icon reads both on build.
     // The downloader is lazy because it needs the SourceRepository each test

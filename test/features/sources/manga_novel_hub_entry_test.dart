@@ -281,7 +281,7 @@ void main() {
         // silently returning.
         expect(find.text('Manga & Novel'), findsNothing);
 
-        for (final t in const ['Providers', 'Source health']) {
+        for (final t in const ['Manage sources', 'Source health']) {
           expect(find.text(t), findsOneWidget, reason: 'tile: $t');
         }
         expect(find.text('Active source'), findsNothing);
@@ -300,7 +300,14 @@ void main() {
     ) async {
       await pumpSettings(tester);
 
-      await tester.enterText(find.byType(TextField), 'manga');
+      await tester.tap(
+        find.byKey(const ValueKey('settings-search-button')),
+      );
+      await tester.pumpAndSettle();
+      await tester.enterText(
+        find.byKey(const ValueKey('settings-search-field')),
+        'manga',
+      );
       await tester.pumpAndSettle();
 
       expect(find.text('Manga & Novel'), findsNothing);

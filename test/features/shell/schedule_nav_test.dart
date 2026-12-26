@@ -80,8 +80,7 @@ class _FakeSourceRepository implements SourceRepository {
   Future<List<HomeSection>> home({
     String category = 'sub',
     String? sourceId,
-  }) async =>
-      throw UnimplementedError('_FakeSourceRepository.home — caught upstream');
+  }) async => const [HomeSection(title: 'Test', items: [])];
 
   @override
   String displayName(String sourceId) => sourceId;
