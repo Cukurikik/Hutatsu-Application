@@ -2323,8 +2323,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get haveTheApp => 'アプリをお持ちですか？';
 
   @override
-  String get openHutatsuOnYourNphoneAndScan =>
-      'スマホで Hutatsu を開き、\\nスキャンしてください';
+  String get openHutatsuOnYourNphoneAndScan => 'スマホで Hutatsu を開き、\\nスキャンしてください';
 
   @override
   String get noApp => 'アプリがありませんか？';

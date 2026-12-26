@@ -18,13 +18,14 @@ class _InstantTransitions extends PageTransitionsBuilder {
   ) => child;
 }
 
-/// Hutatsu torii theme: warm ink ground, cream text, vermilion accent.
+/// Hutatsu Sakura Glass theme (design.md): lavender-to-sakura gradient
+/// ground, glass surfaces, indigo text, sakura/vermilion accents.
 /// One central theme drives every Material surface (cards, chips, buttons,
 /// inputs, navigation, dialogs, sheets) so the whole UI changes together
 /// without touching feature logic.
 ThemeData buildAppTheme() {
   final accent = AppColors.accent;
-  final scheme = ColorScheme.dark(
+  final scheme = ColorScheme.light(
     surface: AppColors.bg,
     surfaceContainerLowest: AppColors.ink,
     surfaceContainerLow: AppColors.surface,
@@ -33,22 +34,22 @@ ThemeData buildAppTheme() {
     surfaceContainerHighest: AppColors.surface2,
     primary: accent,
     onPrimary: AppColors.cream,
-    primaryContainer: AppColors.vermilionDeep,
+    primaryContainer: AppColors.sakuraDeep,
     onPrimaryContainer: AppColors.cream,
-    secondary: AppColors.gold,
-    onSecondary: AppColors.ink,
+    secondary: AppColors.violet,
+    onSecondary: AppColors.cream,
     secondaryContainer: AppColors.surface2,
     onSecondaryContainer: AppColors.cream,
-    tertiary: AppColors.cream,
-    onTertiary: AppColors.ink,
+    tertiary: AppColors.vermilion,
+    onTertiary: AppColors.cream,
     error: const Color(0xFFFF6B5E),
-    onError: AppColors.ink,
+    onError: AppColors.cream,
     onSurface: AppColors.textPrimary,
     onSurfaceVariant: AppColors.textSecondary,
     outline: AppColors.hairline,
     outlineVariant: AppColors.hairline,
   );
-  final radius = BorderRadius.circular(16);
+  final radius = BorderRadius.circular(20);
   return ThemeData(
     useMaterial3: true,
     fontFamily: AppText.fontFamily,
@@ -89,7 +90,7 @@ ThemeData buildAppTheme() {
       titleTextStyle: AppText.barTitle,
     ),
     cardTheme: CardThemeData(
-      color: AppColors.surface,
+      color: AppColors.glassFill,
       surfaceTintColor: Colors.transparent,
       elevation: 0,
       margin: EdgeInsets.zero,
@@ -129,7 +130,7 @@ ThemeData buildAppTheme() {
     ),
     outlinedButtonTheme: OutlinedButtonThemeData(
       style: OutlinedButton.styleFrom(
-        foregroundColor: AppColors.cream,
+        foregroundColor: AppColors.sakuraDeep,
         side: BorderSide(color: accent.withValues(alpha: 0.7)),
         textStyle: AppText.button,
         padding: const EdgeInsets.symmetric(horizontal: 22, vertical: 14),
@@ -152,7 +153,7 @@ ThemeData buildAppTheme() {
     ),
     inputDecorationTheme: InputDecorationTheme(
       filled: true,
-      fillColor: AppColors.surface,
+      fillColor: AppColors.glassFill,
       hintStyle: AppText.body.copyWith(color: AppColors.textTertiary),
       labelStyle: AppText.caption,
       contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
@@ -170,7 +171,7 @@ ThemeData buildAppTheme() {
       ),
     ),
     navigationBarTheme: NavigationBarThemeData(
-      backgroundColor: AppColors.surface.withValues(alpha: 0.92),
+      backgroundColor: AppColors.glassFill,
       surfaceTintColor: Colors.transparent,
       indicatorColor: accent.withValues(alpha: 0.22),
       elevation: 0,
@@ -178,7 +179,7 @@ ThemeData buildAppTheme() {
       labelTextStyle: WidgetStateProperty.resolveWith(
         (states) => AppText.caption.copyWith(
           color: states.contains(WidgetState.selected)
-              ? AppColors.cream
+              ? AppColors.sakuraDeep
               : AppColors.textTertiary,
           fontWeight: states.contains(WidgetState.selected)
               ? FontWeight.w700
@@ -199,11 +200,11 @@ ThemeData buildAppTheme() {
       indicatorColor: accent.withValues(alpha: 0.22),
       selectedIconTheme: IconThemeData(color: accent),
       unselectedIconTheme: const IconThemeData(color: AppColors.textSecondary),
-      selectedLabelTextStyle: AppText.caption.copyWith(color: AppColors.cream),
+      selectedLabelTextStyle: AppText.caption.copyWith(color: AppColors.sakuraDeep),
       unselectedLabelTextStyle: AppText.caption,
     ),
     tabBarTheme: TabBarThemeData(
-      labelColor: AppColors.cream,
+      labelColor: AppColors.sakuraDeep,
       unselectedLabelColor: AppColors.textTertiary,
       indicatorColor: accent,
       indicatorSize: TabBarIndicatorSize.label,
@@ -220,7 +221,7 @@ ThemeData buildAppTheme() {
       contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
     ),
     dialogTheme: DialogThemeData(
-      backgroundColor: AppColors.surface,
+      backgroundColor: AppColors.glassFill,
       surfaceTintColor: Colors.transparent,
       elevation: 0,
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(24)),
@@ -236,7 +237,7 @@ ThemeData buildAppTheme() {
     ),
     snackBarTheme: SnackBarThemeData(
       backgroundColor: AppColors.surface2,
-      contentTextStyle: AppText.body.copyWith(color: AppColors.cream),
+      contentTextStyle: AppText.body.copyWith(color: AppColors.textPrimary),
       actionTextColor: accent,
       behavior: SnackBarBehavior.floating,
       shape: RoundedRectangleBorder(borderRadius: radius),
@@ -244,7 +245,7 @@ ThemeData buildAppTheme() {
     sliderTheme: SliderThemeData(
       activeTrackColor: accent,
       inactiveTrackColor: AppColors.surface2,
-      thumbColor: AppColors.cream,
+      thumbColor: AppColors.sakura,
       overlayColor: accent.withValues(alpha: 0.18),
       trackHeight: 4,
     ),
@@ -290,7 +291,7 @@ ThemeData buildAppTheme() {
         color: AppColors.surface2,
         borderRadius: BorderRadius.circular(10),
       ),
-      textStyle: AppText.caption.copyWith(color: AppColors.cream),
+      textStyle: AppText.caption.copyWith(color: AppColors.textPrimary),
     ),
     popupMenuTheme: PopupMenuThemeData(
       color: AppColors.surface,

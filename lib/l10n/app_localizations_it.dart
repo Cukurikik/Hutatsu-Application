@@ -7432,8 +7432,7 @@ class AppLocalizationsIt extends AppLocalizations {
       'Impossibile leggere questa cartella. Prova a sceglierla di nuovo.';
 
   @override
-  String get filesStayAfterUninstall =>
-      'I file restano se disinstalli Hutatsu';
+  String get filesStayAfterUninstall => 'I file restano se disinstalli Hutatsu';
 
   @override
   String get uninstallDeletesDownloads =>

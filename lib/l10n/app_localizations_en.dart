@@ -7375,8 +7375,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get noDownloadsInFolder =>
-      'No Hutatsu downloads found in this folder';
+  String get noDownloadsInFolder => 'No Hutatsu downloads found in this folder';
 
   @override
   String get couldNotReadFolder =>
