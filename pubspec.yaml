@@ -37,10 +37,10 @@ dependencies:
     sdk: flutter
   cue: ^0.4.0
   liquid_glass_widgets: ^1.15.0
+  # Vendored in-repo (packages/hutatsu_source_bridge) so the bridge is
+  # Hutatsu-owned code, not a git dependency on another repository.
   hutatsu_source_bridge:
-    git:
-      url: https://github.com/Cukurikik/Hutatsu-Application-Source-Bridge.git
-      ref: 497fef226ae49f3a7334b57c92d121873c4ceb9b
+    path: packages/hutatsu_source_bridge
   flutter_localizations:
     sdk: flutter
   intl: any
@@ -96,10 +96,9 @@ dependencies:
 
   # Video engine for Android and iOS: libmpv, shipped inside the plugin
   # (see lib/features/player/engine).
+  # Vendored in-repo (packages/cukurikik_mpv), Hutatsu-owned plugin code.
   cukurikik_mpv:
-    git:
-      url: https://github.com/Cukurikik/Cukurikik-MPV.git
-      ref: bf508c8d1408026993dcf06d2e5cf67441e419ba
+    path: packages/cukurikik_mpv
 
   file_picker: ^12.1.2
 
