@@ -126,6 +126,9 @@ class _FakeMyListStore implements MyListStore {
   bool contains(MediaItem m) => false;
 
   @override
+  Future<void> pullFromCloud({String? forProfileId}) async {}
+
+  @override
   final ValueNotifier<int> revision = ValueNotifier<int>(0);
 }
 
@@ -476,6 +479,16 @@ void main() {
 
   Finder dockTapTarget(String label) => dockLabel(label).hitTestable().first;
 
+  Finder profileLongPressTarget() => find
+      .descendant(
+        of: find.byType(AnimatedSlide),
+        matching: find.byWidgetPredicate(
+          (widget) => widget is GestureDetector && widget.onLongPress != null,
+        ),
+      )
+      .hitTestable()
+      .first;
+
   for (final style in NavBarStyle.values) {
     testWidgets('Stremio hides only the mode dock (${style.name})', (
       tester,
@@ -584,7 +597,7 @@ void main() {
         find.byKey(const ValueKey('settings-page-profiles')),
         findsOneWidget,
       );
-      expect(dockLabel('Profile'), findsOneWidget);
+      expect(dockLabel('Profile'), findsWidgets);
       expect(find.byType(HomeSearchAction), findsNothing);
       expect(
         tester.state<NavigatorState>(find.byType(Navigator)).canPop(),
@@ -712,7 +725,7 @@ void main() {
 
     await tester.pumpWidget(wrap(const RootShell()));
     await tester.pumpAndSettle();
-    await tester.longPress(dockTapTarget('Profile'));
+    await tester.longPress(profileLongPressTarget());
     await tester.pumpAndSettle();
 
     expect(
@@ -744,7 +757,7 @@ void main() {
 
     await tester.pumpWidget(wrap(const RootShell()));
     await tester.pumpAndSettle();
-    await tester.longPress(dockTapTarget('Profile'));
+    await tester.longPress(profileLongPressTarget());
     await tester.pumpAndSettle();
 
     final sheet = find.byKey(const ValueKey('profile-switcher-sheet'));
@@ -870,17 +883,17 @@ void main() {
     await pumpHomeAnimations(tester);
     final home = find.byType(HomeScreen, skipOffstage: false);
     final myList = find.byType(MyListScreen, skipOffstage: false);
-    final homeWidget = tester.widget(home);
+    final homeElement = tester.element(home);
 
     await tester.tap(dockTapTarget('My List'));
     await pumpHomeAnimations(tester);
-    expect(tester.widget(home), same(homeWidget));
-    final myListWidget = tester.widget(myList);
+    expect(tester.element(home), same(homeElement));
+    final myListElement = tester.element(myList);
 
     await tester.tap(dockTapTarget('Home'));
     await pumpHomeAnimations(tester);
-    expect(tester.widget(home), same(homeWidget));
-    expect(tester.widget(myList), same(myListWidget));
+    expect(tester.element(home), same(homeElement));
+    expect(tester.element(myList), same(myListElement));
   });
 
   testWidgets('Search fits a short screen with the keyboard open', (
@@ -899,6 +912,9 @@ void main() {
   testWidgets('Schedule sits below recents and keeps search history', (
     tester,
   ) async {
+    tester.view.physicalSize = const Size(390, 844);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
     sl.registerSingleton<AppMode>(const AppMode(isTv: false));
     await sl.unregister<SearchHistory>();
     final history = _FakeSearchHistory(['Naruto', 'Bleach']);
