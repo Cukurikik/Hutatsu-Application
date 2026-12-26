@@ -26,7 +26,7 @@ void main() {
 
   String eval(String js) {
     final r = rt.evaluate(js);
-    expect(r.isError, isFalse, reason: js);
+    expect(r.isError, isFalse, reason: '$js\n${r.stringResult}');
     return r.stringResult;
   }
 
@@ -123,9 +123,15 @@ void main() {
   test('AES-GCM decrypts what it encrypts, the way WTR-LAB drives it', () {
     expect(
       eval("""
-        var key = new TextEncoder().encode('0123456789abcdef0123456789abcdef');
-        var c = globalThis.__aesGcm(key, new Uint8Array(12));
-        new TextDecoder().decode(c.decrypt(c.encrypt(new TextEncoder().encode('{"ok":true}'))));
+        var key = Uint8Array.from([
+          0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15,
+          16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31
+        ]);
+        var nonce = new Uint8Array(12);
+        var plaintext = Uint8Array.from([123, 34, 111, 107, 34, 58, 116, 114, 117, 101, 125]);
+        var gcm = __require('@libs/aes').gcm;
+        var encrypted = gcm(key, nonce).encrypt(plaintext);
+        new TextDecoder().decode(gcm(key, nonce).decrypt(encrypted));
       """),
       '{"ok":true}',
     );

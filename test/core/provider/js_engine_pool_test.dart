@@ -187,12 +187,17 @@ void main() {
 
     manager.remove('a');
     await Future<void>.delayed(const Duration(milliseconds: 50));
-    for (final f in [
+    // Observe each rejection before starting the next call. Starting both
+    // rejected futures together can leave the second error unhandled while
+    // the first expectation is still being matched.
+    await expectLater(
       manager.debugCall('a', 'search', const []),
+      throwsA(isA<JsRuntimeException>()),
+    );
+    await expectLater(
       manager.debugCall('a', 'search', const []),
-    ]) {
-      await expectLater(f, throwsA(isA<JsRuntimeException>()));
-    }
+      throwsA(isA<JsRuntimeException>()),
+    );
   });
 
   test(

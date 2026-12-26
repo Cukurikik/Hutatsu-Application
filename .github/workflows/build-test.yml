@@ -53,9 +53,6 @@ jobs:
           channel: stable
           cache: true
 
-      - name: Precache Flutter universal artifacts
-        run: flutter precache --universal
-
       - name: Install dependencies
         run: flutter pub get
 

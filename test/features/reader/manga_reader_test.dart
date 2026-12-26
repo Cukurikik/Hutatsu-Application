@@ -2507,6 +2507,7 @@ void main() {
 
       await tester.runAsync(() => tempDir.delete(recursive: true));
       await disposeHarness(tester);
+      await tester.pump(const Duration(seconds: 10));
     });
 
     testWidgets('floating translation checks Gemini key before OCR', (

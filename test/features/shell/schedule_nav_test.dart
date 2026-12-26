@@ -27,12 +27,15 @@ import 'package:hutatsu/core/mode/content_mode.dart';
 import 'package:hutatsu/core/mode/content_mode_cubit.dart';
 import 'package:hutatsu/core/models/home_section.dart';
 import 'package:hutatsu/core/models/media_item.dart';
+import 'package:hutatsu/core/models/provider_info.dart';
 import 'package:hutatsu/core/playback/list_status_store.dart';
 import 'package:hutatsu/core/playback/my_list.dart';
 import 'package:hutatsu/core/playback/playback_prefs.dart';
+import 'package:hutatsu/core/playback/resume_store.dart';
 import 'package:hutatsu/core/playback/search_history.dart';
 import 'package:hutatsu/core/playback/search_prefs.dart';
 import 'package:hutatsu/core/playback/search_source_prefs.dart';
+import 'package:hutatsu/core/playback/series_groups.dart';
 import 'package:hutatsu/core/profiles/profile_shell_scope.dart';
 import 'package:hutatsu/core/profiles/viewer_profile.dart';
 import 'package:hutatsu/features/profiles/viewer_profiles_screen.dart';
@@ -66,6 +69,14 @@ import 'package:hutatsu/features/settings/settings_screen.dart';
 // ── Minimal fakes (same shape as root_shell_tv_test.dart's harness) ────────
 
 class _FakeSourceRepository implements SourceRepository {
+  static const _homeItem = MediaItem(
+    id: 'test-title',
+    title: 'Test title',
+    url: 'https://test/title',
+    type: ProviderType.anime,
+    sourceId: 'allanime',
+  );
+
   @override
   noSuchMethod(Invocation i) => super.noSuchMethod(i);
   // Added with the on-demand resolver: SourceMatcher now asks whether a JS
@@ -80,7 +91,9 @@ class _FakeSourceRepository implements SourceRepository {
   Future<List<HomeSection>> home({
     String category = 'sub',
     String? sourceId,
-  }) async => const [HomeSection(title: 'Test', items: [])];
+  }) async => const [
+    HomeSection(title: 'Trending', items: [_homeItem]),
+  ];
 
   @override
   String displayName(String sourceId) => sourceId;
@@ -89,10 +102,12 @@ class _FakeSourceRepository implements SourceRepository {
   String get sourceId => 'allanime';
 
   @override
-  List<({String id, String name})> get loadedSources => const [];
+  List<({String id, String name})> get loadedSources => const [
+    (id: 'allanime', name: 'Test source'),
+  ];
 
   @override
-  bool hasSource(String sourceId) => false;
+  bool hasSource(String sourceId) => sourceId == 'allanime';
 }
 
 class _FakeMyListStore implements MyListStore {
@@ -360,6 +375,9 @@ void main() {
     // waits on it directly. MyListScreen's header similarly needs a TrackerHub
     // (IndexedStack builds every tab eagerly, TrackerHub included).
     await Hive.openBox(PlaybackPrefs.boxName);
+    await ListStatusStore.init();
+    await ResumeStore.init();
+    await SeriesGroupStore.init();
 
     final dio = Dio();
     final fakeRepo = _FakeSourceRepository();
@@ -389,6 +407,8 @@ void main() {
     sl.registerSingleton<ContentModeCubit>(contentMode);
     sl.registerSingleton<PlaybackPrefs>(PlaybackPrefs());
     sl.registerSingleton<TrackerHub>(TrackerHub(const []));
+    sl.registerSingleton<ResumeStore>(ResumeStore());
+    sl.registerSingleton<SeriesGroupStore>(SeriesGroupStore());
     sl.registerSingleton<SourceRepository>(fakeRepo);
     sl.registerSingleton<CatalogueRepository>(fakeRepo);
     sl.registerSingleton<MyListStore>(_FakeMyListStore());
@@ -554,7 +574,7 @@ void main() {
       await tester.pump(const Duration(milliseconds: 250));
 
       expect(
-        find.byKey(const ValueKey('shell-universal-search')),
+        find.byType(HomeSearchAction),
         findsOneWidget,
       );
 
@@ -562,6 +582,7 @@ void main() {
       await tester.pump(const Duration(milliseconds: 300));
       expect(find.byType(MyListScreen), findsOneWidget);
       expect(find.byType(SettingsScreen), findsNothing);
+      expect(find.byType(HomeSearchAction), findsNothing);
 
       await tester.tap(dockLabel('Profile'));
       await tester.pump(const Duration(milliseconds: 300));
@@ -574,67 +595,34 @@ void main() {
         find.byKey(const ValueKey('settings-page-profiles')),
         findsOneWidget,
       );
-      expect(find.byType(GlassTabBar), findsOneWidget);
-      expect(
-        find.byKey(const ValueKey('shell-universal-search')),
-        findsNothing,
-      );
+      expect(dockLabel('Profile'), findsOneWidget);
+      expect(find.byType(HomeSearchAction), findsNothing);
       expect(
         tester.state<NavigatorState>(find.byType(Navigator)).canPop(),
         isFalse,
       );
 
-      await tester.tap(dockLabel('My List'));
+      await tester.tap(dockLabel('Home'));
       await tester.pump(const Duration(milliseconds: 300));
-      expect(find.byType(MyListScreen), findsOneWidget);
-      expect(
-        find.byKey(const ValueKey('shell-universal-search')),
-        findsOneWidget,
-      );
+      expect(find.byType(HomeSearchAction), findsOneWidget);
     },
   );
 
   testWidgets(
-    'universal search bar morphs to bottom-left 56x56 on 360dp scroll',
+    'Home search remains in the header on a narrow phone',
     (tester) async {
       tester.view.physicalSize = const Size(360, 800);
       tester.view.devicePixelRatio = 1;
       addTearDown(tester.view.reset);
-      addTearDown(DockScrollCollapse.reset);
 
       sl.registerSingleton<AppMode>(const AppMode(isTv: false));
-      await tester.runAsync(() => ZModePrefs.setEnabled(true));
       await tester.pumpWidget(wrap(const RootShell()));
       await tester.pump(const Duration(milliseconds: 250));
 
-      final searchFinder = find.byKey(const ValueKey('shell-universal-search'));
-      final barFinder = find.byType(GlassTabBar);
-      final menuFinder = find.byType(GlassMenu);
+      final searchFinder = find.byType(HomeSearchAction);
       expect(searchFinder, findsOneWidget);
-      expect(barFinder, findsOneWidget);
-      expect(menuFinder, findsOneWidget);
-      expect(tester.getSize(searchFinder), const Size(336, 54));
-      expect(
-        tester.getRect(searchFinder).bottom,
-        lessThan(tester.getRect(barFinder).top),
-      );
-
-      dockCollapsedByScroll.value = true;
-      await tester.pump();
-      await tester.pump(const Duration(milliseconds: 350));
-
-      final searchRect = tester.getRect(searchFinder);
-      final barRect = tester.getRect(barFinder);
-      final menuRect = tester.getRect(menuFinder);
-      expect(searchRect.size, const Size(56, 56));
-      expect(menuRect.size, const Size(56, 56));
-      expect(searchRect.right, lessThanOrEqualTo(barRect.left + 0.1));
-      expect(barRect.right, lessThanOrEqualTo(menuRect.left + 0.1));
+      expect(dockLabel('Search'), findsNothing);
       expect(tester.takeException(), isNull);
-
-      await tester.tap(searchFinder);
-      await tester.pump(const Duration(milliseconds: 400));
-      expect(find.byType(SearchScreen), findsOneWidget);
     },
   );
 
@@ -828,10 +816,10 @@ void main() {
     await tester.pumpWidget(wrap(const RootShellTv()));
     await tester.pumpAndSettle();
 
-    // This fixture has zero loaded sources, so Home's initial focus lands on
-    // its own "no sources yet" Browse button rather than the rail — the rail
-    // only shows its text labels once expanded. LEFT from content opens it,
-    // same bridge root_shell_tv_test.dart exercises directly.
+    // ActiveSourceCubit has no restored per-mode source selection, so Home's
+    // initial focus lands on its "no sources yet" Browse button rather than
+    // the rail — the rail only shows text labels once expanded. LEFT from
+    // content opens it, same bridge root_shell_tv_test.dart exercises directly.
     await tester.sendKeyEvent(LogicalKeyboardKey.arrowLeft);
     await tester.pumpAndSettle();
 

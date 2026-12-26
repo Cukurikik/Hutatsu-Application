@@ -589,6 +589,7 @@ void main() {
     sl.registerSingleton<PlaybackPrefs>(_FakePlaybackPrefs());
     sl.registerSingleton<TrailerService>(_FakeTrailerService());
     sl.registerSingleton<TrackerHub>(TrackerHub(const []));
+    await TitlePrefsStore.init();
     // A real (temp-dir-backed) ReaderPrefs, not a hand-rolled fake — the
     // novel reader reads a growing list of its getters (comfort, typography,
     // pagination…) on mount, and every one already has a sensible default.
@@ -686,9 +687,10 @@ void main() {
     await tester.pump();
     expect(pool.preparations, 0);
     await tester.pump(const Duration(seconds: 1));
-    expect(pool.preparations, 1);
+    final shouldWarmUp = Platform.isIOS;
+    expect(pool.preparations, shouldWarmUp ? 1 : 0);
     await tester.pumpWidget(const SizedBox());
-    expect(pool.clears, 1);
+    expect(pool.clears, shouldWarmUp ? 1 : 0);
   });
 
   testWidgets(

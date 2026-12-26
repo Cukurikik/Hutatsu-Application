@@ -72,6 +72,9 @@ class _FakeTracker extends ChangeNotifier implements Tracker {
 
 void main() {
   testWidgets('renders Anime timeline + Movies & TV segment', (tester) async {
+    await tester.binding.setSurfaceSize(const Size(1000, 900));
+    addTearDown(() => tester.binding.setSurfaceSize(null));
+
     // Key the seed to today's local midnight so the selected day matches.
     final n = DateTime.now();
     final today = DateTime(n.year, n.month, n.day);
@@ -152,11 +155,13 @@ void main() {
       find.byKey(const ValueKey('schedule-filter-source')),
       findsOneWidget,
     );
+    final filterLabel = find.descendant(
+      of: find.byKey(const ValueKey('schedule-filter-source')),
+      matching: find.text('All'),
+    );
+    await tester.ensureVisible(filterLabel);
     await tester.tap(
-      find.descendant(
-        of: find.byKey(const ValueKey('schedule-filter-source')),
-        matching: find.byType(InkWell),
-      ),
+      filterLabel,
     );
     await tester.pumpAndSettle();
     final filterRect = tester.getRect(

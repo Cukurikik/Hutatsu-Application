@@ -289,9 +289,11 @@ void main() {
         expect(find.text('Auto-update extensions'), findsNothing);
 
         // The surviving entries keep their original relative order.
-        final providersY = tester.getTopLeft(find.text('Providers')).dy;
+        final manageSourcesY = tester
+            .getTopLeft(find.text('Manage sources'))
+            .dy;
         final healthY = tester.getTopLeft(find.text('Source health')).dy;
-        expect(providersY, lessThan(healthY));
+        expect(manageSourcesY, lessThan(healthY));
       },
     );
 
