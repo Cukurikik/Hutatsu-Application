@@ -208,12 +208,14 @@ void main() {
       remote.rows = [_row('g', 'Old')];
       final store = newStore();
       await store.pullFromCloud();
+      remote.failWrites = true;
       remote.duringRead = () async {
         await store.rename('g', 'New');
         await pumpEventQueue();
       };
       await store.pullFromCloud();
       expect(store.all().single.title, 'New');
+      await pumpEventQueue(times: 10);
     });
 
     test('another account never receives these groups', () async {

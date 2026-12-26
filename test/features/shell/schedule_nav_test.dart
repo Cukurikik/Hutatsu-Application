@@ -36,6 +36,7 @@ import 'package:hutatsu/core/playback/search_history.dart';
 import 'package:hutatsu/core/playback/search_prefs.dart';
 import 'package:hutatsu/core/playback/search_source_prefs.dart';
 import 'package:hutatsu/core/playback/series_groups.dart';
+import 'package:hutatsu/core/playback/watch_history.dart';
 import 'package:hutatsu/core/profiles/profile_shell_scope.dart';
 import 'package:hutatsu/core/profiles/viewer_profile.dart';
 import 'package:hutatsu/features/profiles/viewer_profiles_screen.dart';
@@ -378,6 +379,7 @@ void main() {
     await ListStatusStore.init();
     await ResumeStore.init();
     await SeriesGroupStore.init();
+    await WatchHistory.init();
 
     final dio = Dio();
     final fakeRepo = _FakeSourceRepository();
@@ -409,6 +411,9 @@ void main() {
     sl.registerSingleton<TrackerHub>(TrackerHub(const []));
     sl.registerSingleton<ResumeStore>(ResumeStore());
     sl.registerSingleton<SeriesGroupStore>(SeriesGroupStore());
+    sl.registerSingleton<WatchHistory>(
+      WatchHistory(SupabaseService(), () => null),
+    );
     sl.registerSingleton<SourceRepository>(fakeRepo);
     sl.registerSingleton<CatalogueRepository>(fakeRepo);
     sl.registerSingleton<MyListStore>(_FakeMyListStore());

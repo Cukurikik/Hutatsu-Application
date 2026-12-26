@@ -2564,6 +2564,7 @@ void main() {
 
       await tester.pump(const Duration(seconds: 3));
       await disposeHarness(tester);
+      await tester.pump(const Duration(seconds: 10));
     });
 
     testWidgets('page translation starts only after explicit user action', (

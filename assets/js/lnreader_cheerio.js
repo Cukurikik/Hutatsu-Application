@@ -10399,9 +10399,21 @@
     abool(isLE2);
     const num = new Uint8Array(16);
     const view = createView(num);
-    view.setBigUint64(0, BigInt(aadLength), isLE2);
-    view.setBigUint64(8, BigInt(dataLength), isLE2);
+    setUint64(view, 0, aadLength, isLE2);
+    setUint64(view, 8, dataLength, isLE2);
     return num;
+  }
+  // Uint8Array lengths fit exactly in Number; avoid BigInt for QuickJS builds.
+  function setUint64(view, offset, value, isLE2) {
+    const high = Math.floor(value / 4294967296);
+    const low = value >>> 0;
+    if (isLE2) {
+      view.setUint32(offset, low, true);
+      view.setUint32(offset + 4, high, true);
+    } else {
+      view.setUint32(offset, high, false);
+      view.setUint32(offset + 4, low, false);
+    }
   }
   function isAligned32(bytes) {
     return bytes.byteOffset % 4 === 0;
@@ -10728,7 +10740,7 @@
       } else {
         const nonceLen = EMPTY_BLOCK.slice();
         const view = createView(nonceLen);
-        view.setBigUint64(8, BigInt(nonce.length * 8), false);
+        setUint64(view, 8, nonce.length * 8, false);
         const g = ghash.create(authKey).update(nonce).update(nonceLen);
         g.digestInto(counter);
         g.destroy();

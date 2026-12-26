@@ -576,6 +576,7 @@ void main() {
     readerPrefsDir = await Directory.systemTemp.createTemp('reader_prefs_test');
     Hive.init(readerPrefsDir.path);
     await ViewerProfileStore.init();
+    await Hive.openBox(PlaybackPrefs.boxName);
     sl.registerSingleton<AppMode>(const AppMode(isTv: false));
     sl.registerSingleton<ViewerProfileStore>(ViewerProfileStore());
     sl.registerSingleton<AuthCubit>(_FakeAuthCubit());
