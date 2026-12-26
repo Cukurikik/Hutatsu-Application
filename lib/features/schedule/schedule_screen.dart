@@ -264,7 +264,10 @@ class _ScheduleBodyState extends State<ScheduleBody>
       return FloatingGlassHeaderBar(
         title: context.l10n.schedule,
         showBack: canPop,
-        actions: [if (_tab == 0) _scheduleFilterMenu(context, state, cubit)],
+        actions: [
+          if (_tab == 0)
+            _scheduleFilterMenu(context, state, cubit, compact: true),
+        ],
       );
     }
     return Padding(
@@ -301,8 +304,9 @@ class _ScheduleBodyState extends State<ScheduleBody>
   Widget _scheduleFilterMenu(
     BuildContext context,
     ScheduleState state,
-    ScheduleCubit cubit,
-  ) {
+    ScheduleCubit cubit, {
+    bool compact = false,
+  }) {
     final selectedName = state.myListOnly
         ? context.l10n.myList
         : state.trackerFilterName == null
@@ -364,64 +368,95 @@ class _ScheduleBodyState extends State<ScheduleBody>
             },
           ),
       ],
-      builder: (context, controller, _) => InkWell(
-        borderRadius: BorderRadius.circular(20),
-        onTap: () => controller.isOpen ? controller.close() : controller.open(),
-        child: Container(
-          padding: const EdgeInsets.fromLTRB(10, 6, 10, 6),
-          decoration: useMobileGlassHeader
-              ? null
-              : BoxDecoration(
-                  color: selected
-                      ? AppColors.accent.withValues(alpha: 0.14)
-                      : AppColors.surface2,
-                  borderRadius: BorderRadius.circular(20),
-                  border: Border.all(
+      builder: (context, controller, _) {
+        final toggle = () =>
+            controller.isOpen ? controller.close() : controller.open();
+        if (compact) {
+          return IconButton(
+            tooltip: selectedName,
+            onPressed: toggle,
+            padding: EdgeInsets.zero,
+            constraints: const BoxConstraints.tightFor(width: 42, height: 42),
+            icon: loading
+                ? const SizedBox(
+                    width: 18,
+                    height: 18,
+                    child: CircularProgressIndicator(strokeWidth: 1.8),
+                  )
+                : Icon(
+                    state.myListOnly
+                        ? Icons.bookmark_rounded
+                        : Icons.filter_list_rounded,
+                    size: 20,
                     color: selected
-                        ? AppColors.accent.withValues(alpha: 0.4)
-                        : Colors.transparent,
+                        ? AppColors.accent
+                        : AppColors.textSecondary,
                   ),
-                ),
-          child: Row(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Icon(
-                state.myListOnly
-                    ? Icons.bookmark_rounded
-                    : Icons.filter_list_rounded,
-                size: 16,
-                color: selected ? AppColors.accent : AppColors.textSecondary,
-              ),
-              const SizedBox(width: 5),
-              Text(
-                selectedName,
-                style: AppText.caption.copyWith(
-                  fontWeight: FontWeight.w600,
-                  color: selected ? AppColors.accent : AppColors.textSecondary,
-                ),
-              ),
-              const SizedBox(width: 4),
-              if (loading)
-                SizedBox(
-                  width: 13,
-                  height: 13,
-                  child: CircularProgressIndicator(
-                    strokeWidth: 1.8,
-                    color: AppColors.accent,
+          );
+        }
+        return InkWell(
+          borderRadius: BorderRadius.circular(20),
+          onTap: toggle,
+          child: Container(
+            padding: const EdgeInsets.fromLTRB(10, 6, 10, 6),
+            decoration: useMobileGlassHeader
+                ? null
+                : BoxDecoration(
+                    color: selected
+                        ? AppColors.accent.withValues(alpha: 0.14)
+                        : AppColors.surface2,
+                    borderRadius: BorderRadius.circular(20),
+                    border: Border.all(
+                      color: selected
+                          ? AppColors.accent.withValues(alpha: 0.4)
+                          : Colors.transparent,
+                    ),
                   ),
-                )
-              else
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
                 Icon(
-                  controller.isOpen
-                      ? Icons.keyboard_arrow_up_rounded
-                      : Icons.keyboard_arrow_down_rounded,
-                  size: 17,
+                  state.myListOnly
+                      ? Icons.bookmark_rounded
+                      : Icons.filter_list_rounded,
+                  size: 16,
                   color: selected ? AppColors.accent : AppColors.textSecondary,
                 ),
-            ],
+                const SizedBox(width: 5),
+                Text(
+                  selectedName,
+                  style: AppText.caption.copyWith(
+                    fontWeight: FontWeight.w600,
+                    color: selected
+                        ? AppColors.accent
+                        : AppColors.textSecondary,
+                  ),
+                ),
+                const SizedBox(width: 4),
+                if (loading)
+                  SizedBox(
+                    width: 13,
+                    height: 13,
+                    child: CircularProgressIndicator(
+                      strokeWidth: 1.8,
+                      color: AppColors.accent,
+                    ),
+                  )
+                else
+                  Icon(
+                    controller.isOpen
+                        ? Icons.keyboard_arrow_up_rounded
+                        : Icons.keyboard_arrow_down_rounded,
+                    size: 17,
+                    color: selected
+                        ? AppColors.accent
+                        : AppColors.textSecondary,
+                  ),
+              ],
+            ),
           ),
-        ),
-      ),
+        );
+      },
     );
   }
 
