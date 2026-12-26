@@ -518,6 +518,8 @@ void main() {
         await _openMenuOf(tester, 'comment 7');
         await tester.tap(find.text('Delete comment'));
         await tester.pumpAndSettle();
+        await tester.tap(find.text('Delete').last);
+        await tester.pumpAndSettle();
         expect(mod.calls, ['delete7']);
         await _toastGone(tester);
         expect(find.text('comment 7'), findsNothing);

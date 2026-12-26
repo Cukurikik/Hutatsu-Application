@@ -11,6 +11,7 @@ import 'package:hutatsu/core/models/provider_info.dart';
 import 'package:hutatsu/core/stremio/stremio_provider.dart';
 import 'package:hutatsu/core/stremio/stremio_manager.dart';
 import 'package:hutatsu/core/stremio/stremio_ref.dart';
+import 'package:hutatsu/core/ui/floating_glass_header.dart';
 import 'package:hutatsu_source_bridge/stremio.dart';
 import 'package:hutatsu/core/playback/my_list.dart';
 import 'package:hutatsu/core/playback/search_history.dart';
@@ -253,13 +254,22 @@ void main() {
         matching: find.byType(DecoratedBox),
       ),
     );
+    final glassFields = t.widgetList<FloatingGlassPill>(
+      find.ancestor(
+        of: find.byType(TextField),
+        matching: find.byType(FloatingGlassPill),
+      ),
+    );
     expect(
       fieldDecorations.any(
-        (box) =>
-            box.decoration is BoxDecoration &&
-            (box.decoration as BoxDecoration).borderRadius ==
-                BorderRadius.circular(26),
-      ),
+            (box) =>
+                box.decoration is BoxDecoration &&
+                (box.decoration as BoxDecoration).borderRadius ==
+                    BorderRadius.circular(26),
+          ) ||
+          glassFields.any(
+            (pill) => (pill.borderRadius ?? (pill.height ?? 44) / 2) >= 20,
+          ),
       isTrue,
     );
     expect(find.text('Source stremio'), findsNothing);

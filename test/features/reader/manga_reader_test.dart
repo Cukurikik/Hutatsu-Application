@@ -2221,6 +2221,9 @@ void main() {
       expect(tiled.imageWidth, 2);
       expect(tiled.imageHeight, 64);
       await disposeHarness(tester);
+      // flutter_cache_manager schedules a one-shot cleanup ten seconds after
+      // its first database lookup; let it fire before the widget test ends.
+      await tester.pump(const Duration(seconds: 10));
     });
 
     testWidgets('a displayed page stays visible while zoom detail loads', (

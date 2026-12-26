@@ -16,7 +16,11 @@ void main() {
     expect(ThemeController.darkened(dark), dark);
   });
 
-  test('the stock background is already safe', () {
-    expect(ThemeController.darkened(AppColors.defaultBg), AppColors.defaultBg);
+  test('the stock background is clamped to the readable background limit', () {
+    final bg = ThemeController.darkened(AppColors.defaultBg);
+    expect(
+      HSVColor.fromColor(bg).value,
+      closeTo(ThemeController.maxBackgroundValue, 0.002),
+    );
   });
 }
