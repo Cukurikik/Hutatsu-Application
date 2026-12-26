@@ -4,6 +4,8 @@ import 'dart:convert';
 import 'package:flutter/services.dart';
 import 'package:flutter_js/flutter_js.dart';
 
+import '../provider/quickjs_host_lib.dart';
+
 /// A single HTTP response as seen by an LNReader plugin's fetchApi/@libs/fetch.
 class LnReaderHttpResponse {
   const LnReaderHttpResponse({
@@ -59,6 +61,7 @@ class LnReaderRuntime {
 
   Future<void> _build() async {
     try {
+      ensureQuickJsHostLibrary();
       final rt = getJavascriptRuntime(xhr: false);
       final cheerio = await rootBundle.loadString(
         'assets/js/lnreader_cheerio.js',

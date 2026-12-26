@@ -8,6 +8,7 @@ import 'package:http/http.dart' as http;
 import 'html.dart';
 import 'cloudflare_http.dart';
 import 'models.dart';
+import 'quickjs_host_lib.dart';
 
 class JsSourceRuntime {
   JsSourceRuntime(
@@ -32,6 +33,7 @@ class JsSourceRuntime {
 
   void init() {
     if (_initialized) return;
+    ensureQuickJsHostLibrary();
     final rt = getJavascriptRuntime(xhr: false);
     _runtime = rt;
     _http = _JsHttp(rt, source)..init();

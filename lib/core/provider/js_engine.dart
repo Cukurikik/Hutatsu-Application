@@ -9,6 +9,7 @@ import 'package:flutter_js/flutter_js.dart';
 import '../error/exceptions.dart';
 import '../tv/low_end_device.dart';
 import 'js_bootstrap.dart';
+import 'quickjs_host_lib.dart';
 
 /// The four channels the bootstrap talks back on.
 const List<String> kJsChannels = ['fetch', 'console', 'crypto', 'timer'];
@@ -126,6 +127,7 @@ JavascriptRuntime _buildRuntime({
   required bool polling,
   required void Function(String channel, dynamic payload) onChannel,
 }) {
+  ensureQuickJsHostLibrary();
   final rt = xhr ? getJavascriptRuntime() : getJavascriptRuntime(xhr: false);
   rt.enableHandlePromises();
   for (final channel in kJsChannels) {
