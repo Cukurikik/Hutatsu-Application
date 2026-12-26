@@ -112,7 +112,7 @@ class _StubSourceRepository implements SourceRepository {
   Future<({List<VideoSource> sources, bool done})> polledSources(
     String episodeUrl, {
     String? sourceId,
-  }) async => (sources: const [], done: true);
+  }) async => (sources: const <VideoSource>[], done: true);
 
   @override
   void prefetch(String url, {String? sourceId}) {
