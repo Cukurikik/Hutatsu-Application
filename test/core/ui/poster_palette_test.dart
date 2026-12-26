@@ -130,9 +130,14 @@ void main() {
     addTearDown(() => AppColors.bg = previousBg);
     AppColors.bg = AppColors.defaultBg;
     final tint = tintFromDominant(const Color(0xFFFF0000));
-    expect(tint.r, closeTo((11 * 0.58 + 255 * 0.42) / 255, 0.001));
-    expect(tint.g, closeTo(11 * 0.58 / 255, 0.001));
-    expect(tint.b, closeTo(15 * 0.58 / 255, 0.001));
+    // Expected from the current (Sakura Glass) default background, not a
+    // hard-coded former dark background.
+    expect(
+      tint.r,
+      closeTo(AppColors.defaultBg.r * 0.58 + 0.42, 0.001),
+    );
+    expect(tint.g, closeTo(AppColors.defaultBg.g * 0.58, 0.001));
+    expect(tint.b, closeTo(AppColors.defaultBg.b * 0.58, 0.001));
 
     AppColors.bg = Colors.black;
     final amoledTint = tintFromDominant(const Color(0xFFFF0000));
@@ -177,10 +182,13 @@ void main() {
   );
 
   test('detail can use a softer blend than the home default', () {
+    final previousBg = AppColors.bg;
+    addTearDown(() => AppColors.bg = previousBg);
+    AppColors.bg = Colors.black;
     final home = tintFromDominant(const Color(0xFFFF0000));
     final detail = tintFromDominant(const Color(0xFFFF0000), blend: 0.36);
     expect(detail.computeLuminance(), lessThan(home.computeLuminance()));
-    expect(home.r, closeTo((11 * 0.58 + 255 * 0.42) / 255, 0.001));
+    expect(home.r, closeTo(0.42, 0.001));
   });
 
   test('adaptive tint retains artwork brightness instead of flattening it', () {
@@ -190,8 +198,11 @@ void main() {
   });
 
   test(
-    'white foreground stays readable across bright adaptive backgrounds',
+    'foreground stays readable across bright adaptive backgrounds',
     () {
+      final previousBg = AppColors.bg;
+      addTearDown(() => AppColors.bg = previousBg);
+      AppColors.bg = AppColors.defaultBg;
       for (final color in [
         Colors.white,
         Colors.red,
@@ -203,9 +214,10 @@ void main() {
         Colors.black,
       ]) {
         final tint = tintFromDominant(color);
+        // Sakura Glass foreground is indigo text on a light wash.
         final contrast =
-            (Colors.white.computeLuminance() + 0.05) /
-            (tint.computeLuminance() + 0.05);
+            (tint.computeLuminance() + 0.05) /
+            (AppColors.textPrimary.computeLuminance() + 0.05);
         expect(contrast, greaterThanOrEqualTo(4.5), reason: '$color');
       }
     },

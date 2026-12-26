@@ -160,7 +160,7 @@ void main() {
     _register(
       sl,
       aniConnected: true,
-      aniName: 'krishna',
+      aniName: 'andika',
       malConnected: false,
       simklConnected: false,
     );
@@ -168,7 +168,7 @@ void main() {
       const MaterialApp(home: ConnectedServicesScreen(isTv: true)),
     );
     await tester.pumpAndSettle();
-    expect(find.textContaining('krishna'), findsOneWidget);
+    expect(find.textContaining('andika'), findsOneWidget);
     expect(find.text('Disconnect'), findsOneWidget);
   });
 }

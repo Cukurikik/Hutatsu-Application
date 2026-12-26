@@ -360,7 +360,7 @@ Future<void> main() async {
       if (Platform.isAndroid) {
         unawaited(SystemChrome.setEnabledSystemUIMode(SystemUiMode.edgeToEdge));
       }
-      runApp(WatchApp(bootOffline: bootOffline));
+      runApp(HutatsuApp(bootOffline: bootOffline));
     },
     (error, stack) {
       AppLogger.instance.logError(error, stack);
@@ -427,18 +427,18 @@ Future<void> _retrySupabaseInit() async {
 /// real app with the global cubits provided ABOVE the [MaterialApp]'s Navigator
 /// so pushed routes (login, profile, …) can read them. Providing them below the
 /// Navigator would scope them out of any `Navigator.push`ed route.
-class WatchApp extends StatefulWidget {
-  const WatchApp({super.key, this.bootOffline = false});
+class HutatsuApp extends StatefulWidget {
+  const HutatsuApp({super.key, this.bootOffline = false});
 
   /// True when the pre-runApp probe found no connectivity: boot stays
   /// local-only instead of burning serial network timeouts on the splash.
   final bool bootOffline;
 
   @override
-  State<WatchApp> createState() => _WatchAppState();
+  State<HutatsuApp> createState() => _HutatsuAppState();
 }
 
-class _WatchAppState extends State<WatchApp> with WidgetsBindingObserver {
+class _HutatsuAppState extends State<HutatsuApp> with WidgetsBindingObserver {
   /// Startup, with a watchdog. NOT `late final` — Try again reassigns it.
   late Future<void> _boot = _startBoot();
   bool _bootReady = false;

@@ -137,10 +137,10 @@ void main() {
       await svc.importSession({
         'accessToken': 'tok',
         'refreshToken': 'ref',
-        'viewerName': 'krishna',
+        'viewerName': 'andika',
       });
       expect(svc.isConnected, isTrue);
-      expect(svc.viewerName, 'krishna');
+      expect(svc.viewerName, 'andika');
       final out = svc.exportSession();
       expect(out?['accessToken'], 'tok');
       expect(out?['refreshToken'], 'ref');

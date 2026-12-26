@@ -1,5 +1,5 @@
 /// Single source of truth for the product name. Final rename = one
-/// find/replace on the token `WATCH_APP` across the repo, plus a bundle-id
+/// find/replace on the token `HUTATSU` across the repo, plus a bundle-id
 /// rename (`flutter pub run rename` or manual android/ios edits).
 const String kAppName = 'Hutatsu';
 

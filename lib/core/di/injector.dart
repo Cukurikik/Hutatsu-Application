@@ -189,7 +189,7 @@ String? localSyncUserId(AuthState state, String? sessionUserId) {
 Future<void> Function()? _deferredAppleTvBoot;
 
 /// Runs work queued by [initDependencies] on TV. Call only after the splash
-/// gate ([WatchApp._boot]) has completed.
+/// gate ([HutatsuApp._boot]) has completed.
 Future<void> runDeferredAppleTvBootTasks() async {
   final task = _deferredAppleTvBoot;
   _deferredAppleTvBoot = null;
@@ -640,7 +640,7 @@ Future<void> initDependencies({bool Function()? isOffline}) async {
       // e.g. streamlare's anti-bot endpoint) so source resolution can't stall ~20s.
       connectTimeout: const Duration(seconds: 8),
       receiveTimeout: const Duration(seconds: 8),
-      headers: {'User-Agent': 'Mozilla/5.0 (WATCH_APP) Chrome/120.0'},
+      headers: {'User-Agent': 'Mozilla/5.0 (HUTATSU) Chrome/120.0'},
     ),
   );
   // TMDB v3 auth: attach our api_key to every TMDB request (the old keyless

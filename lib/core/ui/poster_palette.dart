@@ -138,7 +138,18 @@ Color tintFromDominant(Color dominant, {double blend = 0.42}) {
   final colour = hsl.saturation == 0
       ? dominant
       : hsl.withLightness(hsl.lightness.clamp(0.45, 0.8)).toColor();
-  return Color.lerp(AppColors.bg, colour, blend)!;
+  final tint = Color.lerp(AppColors.bg, colour, blend)!;
+  // Sakura Glass is a light theme with indigo foreground text: a dark
+  // dominant (e.g. black artwork) would blend to a mid-tone that neither
+  // indigo nor white text can read. Lift the wash on light backgrounds so
+  // foreground contrast stays >= 4.5; dark backgrounds keep the old tint.
+  if (AppColors.bg.computeLuminance() > 0.5) {
+    final tintHsl = HSLColor.fromColor(tint);
+    if (tintHsl.lightness < 0.72) {
+      return tintHsl.withLightness(0.72).toColor();
+    }
+  }
+  return tint;
 }
 
 /// Full-bleed animated colour wash for a screen's background. Sits as the
