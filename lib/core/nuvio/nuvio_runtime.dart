@@ -1,5 +1,7 @@
 import 'dart:async';
 import 'dart:convert';
+import 'dart:ffi';
+import 'dart:io';
 import 'dart:isolate';
 import 'dart:math';
 
@@ -51,7 +53,96 @@ class NuvioHttpResponse {
 const _maxBytes = 2 * 1024 * 1024;
 const _pumpInterval = Duration(milliseconds: 25);
 
-JavascriptRuntime _defaultRuntime() => getJavascriptRuntime(xhr: false);
+JavascriptRuntime _defaultRuntime() {
+  _preloadQuickJsBridge();
+  return getJavascriptRuntime(xhr: false);
+}
+
+bool _bridgePreloaded = false;
+
+/// flutter_js dlopens its QuickJS bridge by bare soname
+/// (`libquickjs_c_bridge_plugin.so`). A Linux app bundle puts that file in
+/// `lib/` next to the executable, where the loader finds it — but a Linux
+/// `flutter test` host has no bundle, so the open fails, every scrape
+/// silently returns null, and no Nuvio plugin can ever produce a stream
+/// there. The flutter_js package does ship a prebuilt bridge under
+/// `linux/shared/`; loading it once by absolute path registers its soname
+/// with the loader, after which flutter_js's own bare-soname open succeeds.
+/// No-op off Linux (Android/iOS/macOS resolve the bridge themselves) and
+/// when no candidate exists, leaving flutter_js to try — and fail — exactly
+/// as before.
+void _preloadQuickJsBridge() {
+  if (_bridgePreloaded || !Platform.isLinux) return;
+  _bridgePreloaded = true;
+  for (final path in _quickJsBridgeCandidates()) {
+    try {
+      DynamicLibrary.open(path);
+      return;
+    } catch (_) {
+      // Try the next candidate; a missing/unloadable file is not fatal here.
+    }
+  }
+}
+
+Iterable<String> _quickJsBridgeCandidates() sync* {
+  const bridge = 'libquickjs_c_bridge_plugin.so';
+  final env = Platform.environment;
+  for (final key in const ['LIBQUICKJSC_TEST_PATH', 'LIBQUICKJSC_PATH']) {
+    final value = env[key];
+    if (value != null && value.isNotEmpty) yield value;
+  }
+  // Linux bundle layout: <exe dir>/lib/<bridge>.
+  yield '${File(Platform.resolvedExecutable).parent.path}/lib/$bridge';
+  // The flutter_js package root, as recorded by pub in package_config.json
+  // (test hosts run with the package root as working directory).
+  var dir = Directory.current;
+  for (var depth = 0; depth < 6; depth++) {
+    final config = File('${dir.path}/.dart_tool/package_config.json');
+    if (config.existsSync()) {
+      try {
+        final packages =
+            (jsonDecode(config.readAsStringSync())
+                    as Map<String, dynamic>)['packages']
+                as List;
+        for (final package in packages.whereType<Map<String, dynamic>>()) {
+          if (package['name'] != 'flutter_js') continue;
+          final root = config.parent.uri.resolve(
+            package['rootUri'] as String,
+          );
+          yield root.resolve('linux/shared/$bridge').toFilePath();
+        }
+      } catch (_) {
+        // A malformed config just means this candidate is unavailable.
+      }
+      break;
+    }
+    final parent = dir.parent;
+    if (parent.path == dir.path) break;
+    dir = parent;
+  }
+  // Last resort: any flutter_js in the pub cache, newest version first.
+  final pubCache =
+      env['PUB_CACHE'] ??
+      (env['HOME'] == null ? null : '${env['HOME']}/.pub-cache');
+  if (pubCache != null) {
+    final hosted = Directory('$pubCache/hosted/pub.dev');
+    if (hosted.existsSync()) {
+      final versions =
+          hosted
+              .listSync()
+              .whereType<Directory>()
+              .where(
+                (entry) => entry.path.split('/').last.startsWith('flutter_js-'),
+              )
+              .map((entry) => entry.path)
+              .toList()
+            ..sort((a, b) => b.compareTo(a));
+      for (final version in versions) {
+        yield '$version/linux/shared/$bridge';
+      }
+    }
+  }
+}
 
 class NuvioRuntime {
   NuvioRuntime({
